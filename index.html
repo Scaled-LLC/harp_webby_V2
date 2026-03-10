@@ -171,11 +171,11 @@
         </span>
         Next Session: Sunday @ 7 PM EST
       </div>
-      <a href="#register" class="btn-glow cta-btn px-6 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider">
+      <button onclick="openRegModal()" class="btn-glow cta-btn px-6 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider">
         I'm In → Save My Spot
-      </a>
+      </button>
     </div>
-    <a href="#register" class="md:hidden cta-btn px-4 py-2 rounded-lg font-black text-xs uppercase">Save My Spot</a>
+    <button onclick="openRegModal()" class="md:hidden cta-btn px-4 py-2 rounded-lg font-black text-xs uppercase">Save My Spot</button>
   </div>
 </header>
 
@@ -844,6 +844,8 @@
   if (d1) d1.textContent = fmt;
   const d2 = document.getElementById('form-date-display');
   if (d2) d2.textContent = fmt + ' at 7 PM EST';
+  const d3 = document.getElementById('modal-date-display');
+  if (d3) d3.textContent = fmt + ' at 7 PM EST';
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function updateTimer() {
@@ -981,6 +983,122 @@
     });
   }
   // ─────────────────────────────────────────────────────────
+
+  // ── Registration Modal ───────────────────────────────────
+  function openRegModal() {
+    document.getElementById('reg-modal').classList.remove('hidden');
+    document.getElementById('reg-modal').classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    // Reinit intl-tel-input if not already done
+    if (!window._modalItiReady) initModalForm();
+  }
+  function closeRegModal() {
+    document.getElementById('reg-modal').classList.add('hidden');
+    document.getElementById('reg-modal').classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRegModal(); });
+
+  function initModalForm() {
+    window._modalItiReady = true;
+    const mp = document.getElementById('modal-phone');
+    const countries2 = window.intlTelInputGlobals.getCountryData();
+    countries2.forEach(c => { c.name = c.name.split(' (')[0]; });
+    const miti = window.intlTelInput(mp, {
+      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
+      separateDialCode: true, initialCountry: 'auto', nationalMode: true,
+      autoPlaceholder: 'aggressive', preferredCountries: ['us','gb','ca','au'],
+      geoIpLookup(cb) { fetch('https://ipapi.co/json').then(r=>r.json()).then(d=>cb(d.country_code)).catch(()=>cb('us')); }
+    });
+    const mErr = document.getElementById('modal-phone-error');
+    const errMap = ['Invalid number','Invalid country code','Too short','Too long','Invalid number'];
+    function mReset() { mp.classList.remove('input-error'); if(mErr){mErr.textContent='';mErr.classList.remove('visible');} }
+    mp.addEventListener('blur', () => { mReset(); if(mp.value.trim()&&!miti.isValidNumber()){mp.classList.add('input-error');if(mErr){mErr.textContent=errMap[miti.getValidationError()]||'Invalid number';mErr.classList.add('visible');}} });
+    mp.addEventListener('change', mReset); mp.addEventListener('keyup', mReset);
+
+    const mForm = document.getElementById('modal-optin-form');
+    const mBtn  = document.getElementById('modal-submit-btn');
+    mForm.addEventListener('submit', function(e) {
+      e.preventDefault(); mReset();
+      const fn = document.getElementById('modal-first_name').value.trim();
+      const ln = document.getElementById('modal-last_name').value.trim();
+      const em = document.getElementById('modal-email').value.trim();
+      if (!fn||!ln||!em) { if(!fn) document.getElementById('modal-first_name').reportValidity(); else if(!ln) document.getElementById('modal-last_name').reportValidity(); else document.getElementById('modal-email').reportValidity(); return; }
+      if (!miti.isValidNumber()) { mp.classList.add('input-error'); if(mErr){mErr.textContent='Please enter a valid phone number.';mErr.classList.add('visible');} mp.focus(); return; }
+      const orig = mBtn.innerHTML; mBtn.innerHTML='<span class="animate-pulse">Processing…</span>'; mBtn.disabled=true;
+      fetch(WEBHOOK_URL,{ method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ first_name:fn, last_name:ln, email:em, phone:miti.getNumber(), submitted_at:new Date().toISOString() })
+      }).then(()=>{ window.location.href=REDIRECT_URL; }).catch(()=>{ window.location.href=REDIRECT_URL; })
+        .finally(()=>{ mBtn.innerHTML=orig; mBtn.disabled=false; });
+    });
+  }
+  // ─────────────────────────────────────────────────────────
 </script>
+
+<!-- ── REGISTRATION MODAL ──────────────────────────────── -->
+<div id="reg-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick="if(event.target===this)closeRegModal()">
+  <div class="relative w-full max-w-md bg-[#1c1816] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+
+    <!-- Gold top bar -->
+    <div class="h-1 w-full bg-[#C5A059]"></div>
+
+    <!-- Close button -->
+    <button onclick="closeRegModal()" class="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors z-10">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <div class="p-8">
+      <div class="absolute top-6 left-1/2 -translate-x-1/2 bg-[#C5A059] text-[#1c1816] text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider whitespace-nowrap shadow-lg shadow-[#C5A059]/30">
+        ⚡ Limited to 500 Attendees
+      </div>
+
+      <h2 class="text-2xl font-black text-white text-center mt-8 mb-1">Secure Your Spot</h2>
+      <p class="text-[#C5A059] text-sm font-bold text-center mb-7" id="modal-date-display">Sunday at 7 PM EST</p>
+
+      <form id="modal-optin-form" class="space-y-4" novalidate>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="modal-first_name">First Name</label>
+            <input id="modal-first_name" type="text" required autocomplete="given-name" placeholder="Alex"
+              class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-[#C5A059] focus:border-[#C5A059] outline-none transition-all text-sm"/>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="modal-last_name">Last Name</label>
+            <input id="modal-last_name" type="text" required autocomplete="family-name" placeholder="Harp"
+              class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-[#C5A059] focus:border-[#C5A059] outline-none transition-all text-sm"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="modal-email">Email Address</label>
+          <input id="modal-email" type="email" required autocomplete="email" placeholder="best@email.com"
+            class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-[#C5A059] focus:border-[#C5A059] outline-none transition-all text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="modal-phone">Phone Number</label>
+          <input id="modal-phone" type="tel" required autocomplete="tel"
+            class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 py-3.5 focus:ring-2 focus:ring-[#C5A059] focus:border-[#C5A059] outline-none transition-all text-sm"/>
+          <span class="phone-error" id="modal-phone-error"></span>
+        </div>
+
+        <button id="modal-submit-btn" type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-[#C5A059]/20 uppercase tracking-wider">
+          I'm In → Save My Spot
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+
+        <p class="text-[10px] text-center text-zinc-500 leading-relaxed pt-1">
+          I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.
+        </p>
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px] text-green-500">lock</span>
+          <span class="text-xs font-bold text-zinc-400 uppercase tracking-widest">🔒 Secure SSL Registration</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

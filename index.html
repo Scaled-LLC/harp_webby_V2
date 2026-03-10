@@ -1,14 +1,742 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <title>Redirecting — Harp Media Company</title>
-  <meta http-equiv="refresh" content="0; url=/training"/>
-  <script>window.location.replace('/training');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Live Training: Scale Your Agency to $30K+ Months | Harp Media Company</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary":         "#C5A059",
+          "background-dark": "#1c1816",
+        },
+        fontFamily: { "display": ["Inter", "sans-serif"] },
+        borderRadius: {
+          "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(197,160,89,0.40), 0 0 40px rgba(197,160,89,0.12); }
+    50%       { box-shadow: 0 0 36px rgba(197,160,89,0.70), 0 0 72px rgba(197,160,89,0.25); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+
+  html { scroll-behavior: smooth; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #1c1816; }
+  ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 3px; }
+
+  .cinematic-gradient {
+    background: linear-gradient(180deg, rgba(28,24,22,0) 0%, rgba(28,24,22,0.85) 65%, rgba(28,24,22,1) 100%);
+  }
+
+  .fade-in-up  { animation: fadeInUp 0.65s ease forwards; }
+  .delay-1 { animation-delay: 0.12s; opacity: 0; }
+  .delay-2 { animation-delay: 0.24s; opacity: 0; }
+  .delay-3 { animation-delay: 0.36s; opacity: 0; }
+  .delay-4 { animation-delay: 0.50s; opacity: 0; }
+
+  .btn-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+  /* Gold shimmer CTA — dark text like the live site */
+  .cta-btn {
+    background: linear-gradient(90deg, #a8863a 0%, #C5A059 35%, #d9b96e 55%, #C5A059 75%, #a8863a 100%);
+    background-size: 220% auto;
+    animation: shimmer 3.5s linear infinite;
+    color: #1c1816;
+    transition: transform 0.2s ease;
+  }
+  .cta-btn:hover { transform: scale(1.04); }
+
+  .timer-digit { font-variant-numeric: tabular-nums; }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .card-hover { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(197,160,89,0.10);
+    border-color: rgba(197,160,89,0.35) !important;
+  }
+</style>
 </head>
-<body>
-  <p style="font-family:sans-serif;color:#888;text-align:center;margin-top:20vh">
-    Redirecting… <a href="/training">click here if not redirected</a>
-  </p>
+<body class="bg-background-dark text-slate-100 font-display antialiased selection:bg-primary/30">
+
+<!-- ── ANNOUNCEMENT BAR ──────────────────────────────────── -->
+<div class="bg-primary py-2.5 text-center text-xs sm:text-sm font-black text-background-dark tracking-wider uppercase">
+  🔴 &nbsp;Live Webinar — Limited Spots Available. Register Now Before They're Gone.
+</div>
+
+<!-- ── STICKY NAV ────────────────────────────────────────── -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-xl">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-background-dark shadow-lg shadow-primary/30">
+        <span class="material-symbols-outlined text-[18px]">analytics</span>
+      </div>
+      <span class="text-base font-black tracking-tight text-white">Harp Media Company</span>
+    </div>
+    <div class="hidden md:flex items-center gap-5">
+      <div class="flex items-center gap-2 text-sm text-slate-400">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+        </span>
+        Next Session: Sunday @ 7 PM EST
+      </div>
+      <a href="#register" class="btn-glow cta-btn px-6 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider">
+        I'm In → Save My Spot
+      </a>
+    </div>
+    <a href="#register" class="md:hidden cta-btn px-4 py-2 rounded-lg font-black text-xs uppercase">Save My Spot</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section class="relative pt-14 pb-24 overflow-hidden" id="hero">
+  <!-- Ambient warm glows -->
+  <div class="absolute -top-48 -left-48 w-[500px] h-[500px] bg-primary/6 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-1/3 right-[-100px] w-[400px] h-[400px] bg-primary/4 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row gap-14 items-center">
+
+      <!-- Left Content -->
+      <div class="flex-1 space-y-7">
+
+        <!-- Label badge -->
+        <div class="fade-in-up inline-flex items-center gap-2.5 bg-primary/10 border border-primary/30 backdrop-blur-md px-4 py-2 rounded-full">
+          <span class="size-2 rounded-full bg-primary animate-pulse flex-shrink-0"></span>
+          <span class="text-primary text-xs font-bold uppercase tracking-widest">Free Live Training</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="fade-in-up delay-1 text-4xl md:text-5xl xl:text-[3.5rem] font-black leading-[1.06] tracking-tight text-white">
+          How Agency Owners Are Scaling From
+          <span class="text-primary"> $5K to $30K+</span> Months
+          Using a System That Runs Without Them
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="fade-in-up delay-2 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed font-light">
+          The exact framework behind <strong class="text-white font-bold">200+ agency transformations</strong>... from offer restructuring to predictable client acquisition to fully removing yourself from operations.
+        </p>
+
+        <!-- Social proof strip -->
+        <div class="fade-in-up delay-2 flex items-center gap-4">
+          <div class="flex -space-x-2.5">
+            <div class="size-10 rounded-full border-2 border-background-dark bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-background-dark text-xs font-black">M</div>
+            <div class="size-10 rounded-full border-2 border-background-dark bg-gradient-to-br from-stone-400 to-stone-600 flex items-center justify-center text-white text-xs font-black">B</div>
+            <div class="size-10 rounded-full border-2 border-background-dark bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-background-dark text-xs font-black">L</div>
+            <div class="size-10 rounded-full border-2 border-background-dark bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-background-dark text-xs font-black">J</div>
+            <div class="size-10 rounded-full border-2 border-background-dark bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-background-dark text-xs font-black">S</div>
+            <div class="size-10 rounded-full border-2 border-background-dark bg-zinc-700 flex items-center justify-center text-slate-400 text-xs font-black">+</div>
+          </div>
+          <div>
+            <p class="text-white font-bold text-sm">Join 200+ Agency Owners Already Inside</p>
+            <div class="flex items-center gap-1 mt-0.5">
+              <span class="text-primary text-xs">★★★★★</span>
+              <span class="text-slate-500 text-xs ml-1">4.9 / 5 avg rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date / Time pills -->
+        <div class="fade-in-up delay-3 flex flex-wrap gap-3">
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10 backdrop-blur-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">calendar_today</span>
+            <div>
+              <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest">Date</p>
+              <p class="font-bold text-white text-sm" id="webinar-date-display">Sunday, Mar 15</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10 backdrop-blur-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">schedule</span>
+            <div>
+              <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest">Time</p>
+              <p class="font-bold text-white text-sm">7:00 PM EST</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10 backdrop-blur-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">people</span>
+            <div>
+              <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest">Capacity</p>
+              <p class="font-bold text-white text-sm">500 Max</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="fade-in-up delay-4">
+          <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest mb-3">Training starts in:</p>
+          <div class="flex gap-3" id="countdown-timer">
+            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
+              <span class="text-3xl font-black text-primary timer-digit" id="cd-days">05</span>
+              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Days</span>
+            </div>
+            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
+              <span class="text-3xl font-black text-primary timer-digit" id="cd-hours">14</span>
+              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Hrs</span>
+            </div>
+            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
+              <span class="text-3xl font-black text-primary timer-digit" id="cd-minutes">42</span>
+              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Min</span>
+            </div>
+            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
+              <span class="text-3xl font-black text-primary timer-digit" id="cd-seconds">08</span>
+              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Sec</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /left -->
+
+      <!-- ── Registration Card ── -->
+      <div class="w-full lg:max-w-[430px] fade-in-up delay-3" id="register">
+        <!-- Top accent bar — matches the modal on the live site -->
+        <div class="h-1 w-full bg-primary rounded-t-2xl"></div>
+        <div class="bg-zinc-900 border border-white/10 border-t-0 rounded-b-2xl p-8 shadow-2xl relative">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-background-dark text-[11px] font-black px-5 py-1.5 rounded-full uppercase tracking-wider whitespace-nowrap shadow-lg shadow-primary/30">
+            ⚡ Limited to 500 Attendees
+          </div>
+
+          <h2 class="text-2xl font-black text-white text-center mt-3 mb-1">Secure Your Spot</h2>
+          <p class="text-primary text-sm font-bold text-center mb-7" id="form-date-display">Sunday, [DATE] at 7 PM EST</p>
+
+          <form class="space-y-4" action="/training/thank-you" method="get">
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-1.5">First Name</label>
+              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="Enter your first name" type="text"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-1.5">Email Address</label>
+              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="best@email.com" type="email"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-1.5">Phone Number</label>
+              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="(555) 000-0000" type="tel"/>
+            </div>
+
+            <button type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-primary/20 uppercase tracking-wider">
+              I'm In → Save My Spot
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+
+            <p class="text-[10px] text-center text-zinc-500 leading-relaxed pt-1">
+              I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help.
+            </p>
+            <p class="text-[10px] text-center">
+              <a href="#" class="text-zinc-500 hover:text-primary underline transition-colors">Terms of Service</a>
+              <span class="text-zinc-700 mx-1">|</span>
+              <a href="#" class="text-zinc-500 hover:text-primary underline transition-colors">Privacy Policy</a>
+            </p>
+
+            <div class="flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px] text-green-500">lock</span>
+              <span class="text-xs font-bold text-zinc-400 uppercase tracking-widest">🔒 Secure SSL Registration</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Trust row -->
+        <div class="flex justify-center gap-5 mt-4 text-xs text-zinc-500">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-green-500 text-[14px]">verified</span>100% Free</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-green-500 text-[14px]">credit_card_off</span>No Credit Card</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-green-500 text-[14px]">block</span>No Spam</span>
+        </div>
+      </div><!-- /card -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROBLEM SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="py-24 bg-black/20 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+
+      <!-- Old Way -->
+      <div class="bg-red-950/20 border border-red-900/25 p-8 md:p-10 rounded-2xl card-hover">
+        <div class="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 px-3 py-1.5 rounded-full mb-6">
+          <span class="material-symbols-outlined text-red-400 text-[16px]">close</span>
+          <span class="text-red-400 text-xs font-bold uppercase tracking-widest">The Old Way</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-white mb-6">Everyone Else Is Teaching the Old Way</h2>
+        <div class="space-y-4 text-slate-300 leading-relaxed text-[15px]">
+          <p>Right now, every other "coach" in this space is telling you to post more content, cold DM strangers, and just "get on more sales calls." That worked a few years ago. It barely works now. And you already know this because you've probably tried all of it.</p>
+          <p>Here's what actually happens. You buy someone's course, get a Slack invite and a portal full of videos, watch three of them, and then realize you're completely on your own. Nobody's building anything for you. Nobody's jumping on a Zoom to help you set up your ads. Nobody's touching your CRM or your pitch deck. You're just... figuring it out. Again.</p>
+          <p class="text-white font-black text-lg">That's not scaling. That's just expensive Googling.</p>
+        </div>
+      </div>
+
+      <!-- This Isn't That -->
+      <div class="bg-primary/5 border border-primary/25 p-8 md:p-10 rounded-2xl card-hover">
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
+          <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+          <span class="text-primary text-xs font-bold uppercase tracking-widest">The New System</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-primary mb-6">This Isn't That</h2>
+        <div class="space-y-4 text-slate-300 leading-relaxed text-[15px]">
+          <p>What I built is the opposite of that. My team and I get inside your actual business and build the stuff alongside you. Your CRM? We build it for you. Pitch decks, sales scripts, your client dashboard, ads strategy? All of it either built with you on a Zoom or straight up handed to you done.</p>
+          <p>And here's the part that matters most. <strong class="text-white">I still run my own agency. Right now. Today.</strong> I'm not some dude who closed up shop three years ago to sell a course about how he used to do it. Everything I teach, I'm doing in real time. You're getting what's working <strong class="text-white">THIS month</strong>, not what worked in 2022.</p>
+          <p>I've helped over 200 agency owners plug this same system into their businesses. Video, marketing, AI, social media, you name it. The service you offer doesn't matter. <strong class="text-white">The engine underneath is identical.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Actual Step-by-Step Process -->
+    <div class="mt-14 text-center max-w-3xl mx-auto">
+      <h3 class="text-2xl md:text-3xl font-black text-white mb-4">The Actual Step-by-Step Process</h3>
+      <p class="text-slate-400 text-lg leading-relaxed mb-8 font-light">
+        On Sunday I'm breaking down the exact system that took me from $5K months to $75K months in about 14 months. The same system that's now running inside 200+ agencies. No recycled YouTube content. No watered-down advice. <strong class="text-white font-semibold">The real stuff I don't put anywhere else.</strong>
+      </p>
+      <a href="#register" class="btn-glow cta-btn inline-flex items-center gap-2 font-black px-12 py-4 rounded-xl text-base shadow-2xl shadow-primary/20 uppercase tracking-wider">
+        Claim Your Spot for Sunday @ 7 PM EST
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     BENEFITS
+═══════════════════════════════════════════════════════════ -->
+<section class="py-24 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Here's What You're Getting Live</h2>
+      <p class="text-slate-400 text-lg max-w-xl mx-auto font-light">Everything I wish someone showed me when I was stuck at $5K months doing everything myself.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
+        <div class="text-3xl mb-4">🎯</div>
+        <h4 class="font-black text-white text-lg mb-3">The Offer Fix</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Most agency owners have an offer that caps their revenue and they don't even realize it. I'll show you how we recraft offers so they actually scale. This is always step one, and it's the step every other program skips.</p>
+      </div>
+
+      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
+        <div class="text-3xl mb-4">💰</div>
+        <h4 class="font-black text-white text-lg mb-3">How to Land Clients Without Spending a Dime on Ads</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">The free methods we use to get agency owners their first 1 to 2 new clients before they ever turn on paid ads. You start making money before you spend money. That's how it should work.</p>
+      </div>
+
+      <div class="p-7 bg-zinc-900 border border-primary/25 rounded-2xl card-hover group shadow-lg shadow-primary/8 relative">
+        <div class="absolute top-4 right-4 bg-primary text-background-dark text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">100% Hit Rate</div>
+        <div class="text-3xl mb-4">📈</div>
+        <h4 class="font-black text-white text-lg mb-3">The Ads System That Has a 100% Hit Rate</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Every single agency owner who's used our paid ads strategy has landed at least one new client. The average is 4 to 6. I'll walk you through how it works and why it works when everything else you've tried hasn't.</p>
+      </div>
+
+      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
+        <div class="text-3xl mb-4">🤝</div>
+        <h4 class="font-black text-white text-lg mb-3">How to Close Deals Without Being Weird About It</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Pre-built pitch decks, sales scripts, and a close structure you can actually use. Michael used these templates and closed $27K in his first 5 days. No ads. Just the right tools and the right approach.</p>
+      </div>
+
+      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
+        <div class="text-3xl mb-4">⚙️</div>
+        <h4 class="font-black text-white text-lg mb-3">How to Remove Yourself From the Day-to-Day</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">The hiring playbook and SOPs that let you step back from doing everything yourself. How to go from being the bottleneck to working ON your business instead of being trapped IN it.</p>
+      </div>
+
+      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
+        <div class="text-3xl mb-4">📅</div>
+        <h4 class="font-black text-white text-lg mb-3">The Honest 30/60/90 Day Timeline</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">What actually happens at each stage based on real data from our clients. No hype. No made-up timelines. Just what's realistic and what you should expect if you show up and do the work.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     BONUSES
+═══════════════════════════════════════════════════════════ -->
+<section class="py-24 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="relative bg-gradient-to-br from-zinc-900 via-background-dark to-primary/8 border border-primary/25 rounded-3xl p-10 md:p-14 overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-primary/6 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-primary/4 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top accent bar -->
+      <div class="absolute top-0 left-0 right-0 h-0.5 bg-primary"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row gap-14 items-center">
+        <div class="flex-1">
+          <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">For Everyone Who Shows Up Live</p>
+          <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/25 px-4 py-2 rounded-full mb-6">
+            <span class="text-primary text-sm">🏆</span>
+            <span class="text-primary text-xs font-bold uppercase tracking-widest">Exclusive Attendee Bonuses</span>
+          </div>
+
+          <p class="text-slate-300 text-lg leading-relaxed mb-8 font-light">
+            Every live attendee gets the <strong class="text-white font-semibold">30/60/90 Day Agency Scaling Roadmap</strong> that maps out exactly what to focus on at each stage, the <strong class="text-white font-semibold">Client Retention Playbook</strong> we use to stop clients from dropping off, and a <strong class="text-white font-semibold">Live Q&amp;A</strong> where I'll answer your specific questions about your agency.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex gap-5 items-start">
+              <div class="size-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0 text-xl text-background-dark shadow-lg shadow-primary/25">📋</div>
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-1">
+                  <h4 class="font-black text-white">The 30/60/90 Day Agency Scaling Roadmap</h4>
+                  <span class="text-xs text-primary font-black bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-full">$497 Value</span>
+                </div>
+                <p class="text-slate-400 text-sm">Maps out exactly what to focus on at each stage of your agency's growth.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 items-start">
+              <div class="size-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0 text-xl text-background-dark shadow-lg shadow-primary/25">🛡️</div>
+              <div>
+                <h4 class="font-black text-white mb-1">Client Retention Playbook</h4>
+                <p class="text-slate-400 text-sm">Stop Losing Clients For Good — the exact system we use to keep clients for 12+ months.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 items-start">
+              <div class="size-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0 text-xl text-background-dark shadow-lg shadow-primary/25">💬</div>
+              <div>
+                <h4 class="font-black text-white mb-1">Live Q&amp;A: Your Specific Scaling Questions, Answered</h4>
+                <p class="text-slate-400 text-sm">Get your agency questions answered live by Alex in real time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:max-w-[280px] w-full">
+          <div class="bg-zinc-800/60 border border-white/10 rounded-2xl p-8 text-center">
+            <p class="text-slate-400 text-xs uppercase tracking-widest font-bold mb-3">Total Bonus Value</p>
+            <div class="text-5xl font-black text-primary mb-1">$1,497</div>
+            <div class="text-base font-bold text-zinc-500 line-through mb-2">Normally paid</div>
+            <div class="text-2xl font-black text-green-400 mb-7">FREE for Live Attendees</div>
+            <a href="#register" class="btn-glow cta-btn block w-full font-black py-4 rounded-xl text-center shadow-xl shadow-primary/20 uppercase tracking-wider">
+              Claim Your Spot →
+            </a>
+            <p class="text-zinc-500 text-xs mt-3">Must attend live to receive bonuses</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MID CTA STRIP ──────────────────────────────────────── -->
+<div class="py-5 reveal">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <a href="#register" class="btn-glow cta-btn inline-flex items-center gap-2 font-black px-12 py-4 rounded-xl text-base shadow-2xl shadow-primary/20 uppercase tracking-wider">
+      Claim Your Spot for Sunday @ 7 PM EST →
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     INSTRUCTOR
+═══════════════════════════════════════════════════════════ -->
+<section class="py-24 bg-black/20 reveal">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="text-primary text-xs font-bold uppercase tracking-widest mb-2">The Instructor</p>
+      <h2 class="text-3xl md:text-4xl font-black text-white">Alex Harp</h2>
+      <p class="text-slate-400 mt-3">Revenue Helped Generate: <span class="text-primary font-bold">~$5M+ across 200+ agencies</span></p>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-14 items-start">
+      <!-- Photo + stats -->
+      <div class="flex-shrink-0 flex flex-col items-center">
+        <div class="relative">
+          <div class="w-52 h-52 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-2xl shadow-primary/15">
+            <img alt="Alex Harp — Agency Growth Expert" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiVcimGOBU1sXWFIVFbvFIN9ht3pXm7PRP_KNhImMvPaAep8ukq4Y-IZkuv77aOQ6ef2BH5AlWgD-V22cYmFv4uWxxlfCKH6yDOYgnqoZUUpnXXj0JouE-D4GjDkdqPMXIrvsfNEGcsxPTqQ7pAG4ahy9g-ADPxToMIF9wYdX9FawTPPv1WPxLEqYOzDvrQT3Bm79IibOtvq3bUix-Qrgy-fDbnvlZgo2_goHyTIy27RQ8xLUgAiWErBJSaAuCg6T4WZMRmuWC7-m5"/>
+          </div>
+          <div class="absolute -bottom-3 -right-3 bg-primary text-background-dark rounded-full p-2 shadow-lg">
+            <span class="material-symbols-outlined text-[16px]">verified</span>
+          </div>
+        </div>
+        <div class="mt-8 space-y-3 w-full min-w-[220px]">
+          <div class="flex items-center justify-between bg-zinc-900 border border-white/8 rounded-xl px-4 py-3">
+            <span class="text-slate-400 text-sm">Revenue Helped Generate</span>
+            <span class="text-primary font-black">$5M+</span>
+          </div>
+          <div class="flex items-center justify-between bg-zinc-900 border border-white/8 rounded-xl px-4 py-3">
+            <span class="text-slate-400 text-sm">Agencies Scaled</span>
+            <span class="text-primary font-black">200+</span>
+          </div>
+          <div class="flex items-center justify-between bg-zinc-900 border border-white/8 rounded-xl px-4 py-3">
+            <span class="text-slate-400 text-sm">Current Monthly Revenue</span>
+            <span class="text-primary font-black">~$100K/mo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="space-y-5 flex-1">
+        <p class="text-slate-300 leading-relaxed">I've been making videos since I was 15. Freelanced all through college. Shot content for Bad Bunny, CBUM, Steph Curry, Mike Chandler. Sounds like I had it figured out, right? I was barely scraping by. Like, embarrassingly broke for someone with that portfolio.</p>
+        <p class="text-slate-400 leading-relaxed">Here's the thing nobody tells you. The celebrity stuff had literally nothing to do with me actually making money. The real money started when I stopped chasing "cool" projects and started going after boring local businesses with retainer deals. But even then I had zero systems. No way to get clients consistently. Just vibes and hoping someone would refer me.</p>
+        <p class="text-slate-400 leading-relaxed">Then I hit rock bottom. Every single client I had dropped off at the same time. I was left with one account and a reality check I still think about. That was the moment I realized the whole model was broken and I had to rebuild everything from scratch.</p>
+        <p class="text-slate-400 leading-relaxed">So I figured out how to combine what I was already good at with actual marketing strategy. Ads, funnels, a real sales process, CRM, all of it. I stopped just "making videos" and started driving real results for clients so they'd never want to leave. First big win with the new approach? <strong class="text-white">Closed a $24K paid-in-full deal on one call.</strong> That's when I knew the system was repeatable.</p>
+        <p class="text-slate-400 leading-relaxed">14 months later I went from $5K months to <strong class="text-white">$75K months</strong> in recurring retainer revenue. Built out systems, SOPs, and a hiring framework so I could completely remove myself from operations. Now I'm at about <strong class="text-white">$100K a month</strong> and I can literally work from wherever I want. That part's pretty dang cool, not gonna lie.</p>
+        <blockquote class="border-l-2 border-primary pl-5 py-2 mt-2">
+          <p class="text-white font-black italic text-lg">"I'm not a guru. I'm not selling you some dream from a rented Lambo. I still run my own agency every single day. I just figured out a system that works and stopped keeping it to myself. This Sunday I'm walking you through the whole thing."</p>
+          <footer class="text-slate-500 text-sm mt-2">— Alex Harp, Founder of Harp Media Company</footer>
+        </blockquote>
+        <div class="pt-2">
+          <a href="#register" class="btn-glow cta-btn inline-flex items-center gap-2 font-black px-10 py-4 rounded-xl shadow-2xl shadow-primary/20 uppercase tracking-wider">
+            Claim Your Spot for Sunday @ 7 PM EST →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<section class="py-24 bg-zinc-950/50 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-black text-white">These Are Real People. Not Actors.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- ISAIAH -->
+      <div class="bg-zinc-900 p-7 rounded-2xl border border-white/8 card-hover flex flex-col">
+        <div class="text-primary text-sm mb-3">★★★★★</div>
+        <div class="mb-4">
+          <p class="font-black text-white text-lg">ISAIAH</p>
+          <p class="text-primary text-sm font-semibold">Youth pastor making $5K/month. Quit his job and went all in.</p>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm flex-grow mb-6">His wife put him in the doghouse that night. His words, not mine. Four months later he was doing $30K a month with a full team hired out handling all his fulfillment. Then he closed a <strong class="text-white">$55,000 paid-in-full deal</strong> on top of his best recurring revenue month ever.</p>
+        <div class="flex items-center justify-between border-t border-white/8 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="size-11 rounded-full bg-zinc-700 overflow-hidden">
+              <img alt="Isaiah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4wnmWhqpU5cam7A5kDczYs9rqi2VhCYT05uMke0GDFGMlCvY5XiE4gnOnK9jE4xieinQZQvURcCONZQ9EGCUdTpNNGXYTZDqZ4SMaHWImXVlH2NfkpBvgd_l0V2emWoVlGCj27irizWFqcrXmeaOeFbW15FdJS1Oak4oqA6QtTCoHGVuQkDeL_IS9d-XMok0lrQo5ITW-WMGDUPifT0mNZtbDORhCsh80qu5F0ScOd9TOJpE0ew5irm5KgaftS1iSM61iCjd5tBsg"/>
+            </div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider">Lead Gen Agency</p>
+          </div>
+          <div class="bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+            <span class="text-green-400 text-xs font-black">$55K PIF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEN -->
+      <div class="bg-zinc-900 p-7 rounded-2xl border border-white/8 card-hover flex flex-col">
+        <div class="text-primary text-sm mb-3">★★★★★</div>
+        <div class="mb-4">
+          <p class="font-black text-white text-lg">BEN</p>
+          <p class="text-primary text-sm font-semibold">Freelancer stuck at $6K/month. Clients kept leaving.</p>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm flex-grow mb-6">Couldn't figure out how to grow past that ceiling no matter what he tried. Sound familiar? Six months in, he was doing <strong class="text-white">$30K to $40K months</strong> consistently. His best month? <strong class="text-white">$75K in new cash collected.</strong> Went from struggling to pay rent to closing over $500K in new deals in a year.</p>
+        <div class="flex items-center justify-between border-t border-white/8 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="size-11 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-background-dark font-black">B</div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider">Marketing Agency</p>
+          </div>
+          <div class="bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+            <span class="text-green-400 text-xs font-black">$500K+ in a year</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MICHAEL -->
+      <div class="bg-zinc-900 p-7 rounded-2xl border border-white/8 card-hover flex flex-col">
+        <div class="text-primary text-sm mb-3">★★★★★</div>
+        <div class="mb-4">
+          <p class="font-black text-white text-lg">MICHAEL</p>
+          <p class="text-primary text-sm font-semibold">Closed $27K in 5 days. Before running a single ad.</p>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm flex-grow mb-6">Michael joined, used the pitch deck templates we built for him, went out and closed a <strong class="text-white">$27,000 paid-in-full deal</strong> in his first five days. No ads. No fancy funnel. Just a dialed offer and the right tools. That's what happens when you fix the foundation first.</p>
+        <div class="flex items-center justify-between border-t border-white/8 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="size-11 rounded-full bg-gradient-to-br from-stone-400 to-stone-600 flex items-center justify-center text-white font-black">M</div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider">Sales Agency</p>
+          </div>
+          <div class="bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+            <span class="text-green-400 text-xs font-black">$27K in 5 days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LUKE -->
+      <div class="bg-zinc-900 p-7 rounded-2xl border border-white/8 card-hover flex flex-col">
+        <div class="text-primary text-sm mb-3">★★★★★</div>
+        <div class="mb-4">
+          <p class="font-black text-white text-lg">LUKE</p>
+          <p class="text-primary text-sm font-semibold">Zero experience. Built an agency, sold it for $60K, then did it again.</p>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm flex-grow mb-6">Started from nothing. Built his agency to <strong class="text-white">$20K/month in recurring revenue in one month.</strong> Then a competing agency offered to buy it for $60K. He sold it. Then immediately started a new one and ran the same playbook all over again. That's not luck. That's a system.</p>
+        <div class="flex items-center justify-between border-t border-white/8 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="size-11 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-background-dark font-black">L</div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider">Digital Agency</p>
+          </div>
+          <div class="bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+            <span class="text-green-400 text-xs font-black">Sold for $60K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JAKE -->
+      <div class="bg-zinc-900 p-7 rounded-2xl border border-white/8 card-hover flex flex-col">
+        <div class="text-primary text-sm mb-3">★★★★★</div>
+        <div class="mb-4">
+          <p class="font-black text-white text-lg">JAKE</p>
+          <p class="text-primary text-sm font-semibold">AI agency. Closed a $45K paid-in-full deal.</p>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm flex-grow mb-6">This one matters if you're not a videographer. Jake used our exact system for his AI agency. Same pitch structure. Same sales process. Same ads approach. Totally different service. Worked exactly the same. <strong class="text-white">The system doesn't care what you sell. It cares how your business runs.</strong></p>
+        <div class="flex items-center justify-between border-t border-white/8 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="size-11 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-background-dark font-black">J</div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider">AI Agency</p>
+          </div>
+          <div class="bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+            <span class="text-green-400 text-xs font-black">$45K PIF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aggregate card -->
+      <div class="bg-primary/6 border border-primary/20 p-7 rounded-2xl flex flex-col items-center justify-center text-center card-hover">
+        <div class="text-5xl font-black text-white mb-2">200+</div>
+        <p class="text-primary font-black mb-5">Agency Owners Helped</p>
+        <div class="flex -space-x-2 mb-5">
+          <div class="size-9 rounded-full border-2 border-background-dark bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-background-dark text-xs font-black">M</div>
+          <div class="size-9 rounded-full border-2 border-background-dark bg-gradient-to-br from-stone-400 to-stone-500 flex items-center justify-center text-white text-xs font-black">B</div>
+          <div class="size-9 rounded-full border-2 border-background-dark bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-background-dark text-xs font-black">L</div>
+          <div class="size-9 rounded-full border-2 border-background-dark bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-background-dark text-xs font-black">J</div>
+          <div class="size-9 rounded-full border-2 border-background-dark bg-primary flex items-center justify-center text-background-dark text-xs font-black">S</div>
+        </div>
+        <p class="text-slate-400 text-sm mb-6">Collectively generating <strong class="text-white">$5M+ across 200+ agencies</strong></p>
+        <a href="#register" class="btn-glow cta-btn font-black px-8 py-3.5 rounded-xl text-sm inline-block w-full uppercase tracking-wider">
+          Join Them →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════════════════════════ -->
+<section class="py-28 relative overflow-hidden reveal">
+  <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-background-dark to-background-dark pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-primary/8 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+    <h2 class="text-3xl md:text-5xl font-black text-white mb-8 leading-tight">
+      This Training Is Happening Once.<br/>Live. This Sunday.
+    </h2>
+    <div class="flex flex-col items-center gap-5">
+      <a href="#register" class="btn-glow cta-btn font-black px-14 py-5 rounded-2xl text-xl shadow-2xl shadow-primary/25 inline-flex items-center gap-3 uppercase tracking-wider">
+        I'm In → Save My Spot for Sunday @ 7 PM EST
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+      <p class="text-zinc-500 text-sm">🔒 Secure SSL Registration</p>
+      <p class="text-zinc-500 text-sm">Limited to 500 attendees. <span class="text-red-400 font-black">Spots filling fast.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="bg-background-dark py-16 px-6 border-t border-white/8">
+  <div class="max-w-4xl mx-auto flex flex-col items-center gap-5 text-center">
+    <div class="flex items-center gap-3">
+      <div class="size-7 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+        <span class="material-symbols-outlined text-[16px]">analytics</span>
+      </div>
+      <span class="text-sm font-black tracking-tight text-white">Harp Media Company</span>
+    </div>
+    <!-- Social -->
+    <div class="flex items-center gap-6 text-zinc-400">
+      <a href="#" class="hover:text-primary transition-colors flex items-center gap-1.5 text-sm font-semibold">
+        <span class="material-symbols-outlined text-[18px]">play_circle</span> YouTube
+      </a>
+      <a href="#" class="hover:text-primary transition-colors flex items-center gap-1.5 text-sm font-semibold">
+        <span class="material-symbols-outlined text-[18px]">photo_camera</span> Instagram
+      </a>
+      <a href="#" class="hover:text-primary transition-colors flex items-center gap-1.5 text-sm font-semibold">
+        <span class="material-symbols-outlined text-[18px]">music_note</span> TikTok
+      </a>
+    </div>
+    <p class="text-zinc-500 text-sm">Alex Harp | Harp Media Company</p>
+    <a href="mailto:contact@harpmediacompany.com" class="text-primary text-sm hover:underline">contact@harpmediacompany.com</a>
+    <!-- Exact disclaimer from doc -->
+    <p class="text-xs text-zinc-600 leading-relaxed max-w-2xl">
+      *Individual results will vary. The testimonials and results shared on this page are from real clients and do not guarantee similar outcomes. Individual earnings depend on effort, experience, and market conditions. This training is for educational purposes only and does not promise or imply future earnings.
+    </p>
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium">
+      <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+      <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+      <a class="hover:text-primary transition-colors" href="#">Contact</a>
+    </div>
+    <span class="text-sm text-zinc-600 font-medium">Harp Media Company © 2026. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  function getWebinarDate() {
+    const now = new Date();
+    const day = now.getDay();
+    const daysUntil = day === 0 ? 7 : (7 - day);
+    const t = new Date(now);
+    t.setDate(now.getDate() + daysUntil);
+    t.setHours(19, 0, 0, 0);
+    return t;
+  }
+  const webinarDate = getWebinarDate();
+  const fmt = webinarDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const d1 = document.getElementById('webinar-date-display');
+  if (d1) d1.textContent = fmt;
+  const d2 = document.getElementById('form-date-display');
+  if (d2) d2.textContent = fmt + ' at 7 PM EST';
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function updateTimer() {
+    const diff = webinarDate.getTime() - Date.now();
+    if (diff <= 0) {
+      document.getElementById('countdown-timer').innerHTML = '<span class="text-primary font-black text-xl">🔴 We\'re Live Now!</span>';
+      return;
+    }
+    document.getElementById('cd-days').textContent    = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-hours').textContent   = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('cd-minutes').textContent = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('cd-seconds').textContent = pad(Math.floor((diff % 60000) / 1000));
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
 </body>
 </html>

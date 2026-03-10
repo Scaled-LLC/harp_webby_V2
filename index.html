@@ -737,10 +737,6 @@
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
   reveals.forEach(el => obs.observe(el));
-
-  // #region agent log
-  fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},body:JSON.stringify({sessionId:'561fe4',location:'index.html:script',message:'PAGE LOADED',data:{url:window.location.href,pathname:window.location.pathname},hypothesisId:'H-A+H-B',timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
 </script>
 </body>
 </html>

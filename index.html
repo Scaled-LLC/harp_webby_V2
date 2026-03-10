@@ -7,6 +7,8 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
 <script id="tailwind-config">
   tailwind.config = {
     darkMode: "class",
@@ -94,6 +96,42 @@
     box-shadow: 0 12px 40px rgba(197,160,89,0.10);
     border-color: rgba(197,160,89,0.35) !important;
   }
+
+  /* ── Intl Tel Input — dark theme ── */
+  .iti { width: 100%; display: block; }
+  .iti__selected-flag {
+    background: transparent !important;
+    border-right: 1px solid rgba(82,82,91,0.4);
+    padding: 0 12px;
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+  .iti__flag-container:hover .iti__selected-flag,
+  .iti__flag-container:focus .iti__selected-flag {
+    background: rgba(255,255,255,0.05) !important;
+  }
+  .iti__country-list {
+    background: #27211d;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0.75rem;
+    max-height: 220px;
+    overflow-x: hidden;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+  .iti__country { padding: 8px 12px; }
+  .iti__country:hover, .iti__country.iti__highlight { background: rgba(197,160,89,0.12); }
+  .iti__country-name { color: #e2e8f0; font-size: 0.85rem; }
+  .iti__dial-code { color: #C5A059; font-size: 0.85rem; }
+  .iti__divider { border-bottom: 1px solid rgba(255,255,255,0.08); margin: 4px 0; }
+  #phone { padding-left: 90px !important; }
+
+  /* Phone field error state */
+  .phone-error { display: none; color: #f87171; font-size: 0.75rem; margin-top: 4px; }
+  .phone-error.visible { display: block; }
+  .input-error { border-color: #f87171 !important; }
+
+  /* Form submit loading state */
+  #submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none !important; }
 </style>
 </head>
 <body class="bg-background-dark text-slate-100 font-display antialiased selection:bg-primary/30">
@@ -228,21 +266,43 @@
           <h2 class="text-2xl font-black text-white text-center mt-3 mb-1">Secure Your Spot</h2>
           <p class="text-primary text-sm font-bold text-center mb-7" id="form-date-display">Sunday, [DATE] at 7 PM EST</p>
 
-          <form class="space-y-4" action="/confirmation" method="get">
-            <div>
-              <label class="block text-sm font-semibold text-slate-300 mb-1.5">First Name</label>
-              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="Enter your first name" type="text"/>
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-300 mb-1.5">Email Address</label>
-              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="best@email.com" type="email"/>
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-300 mb-1.5">Phone Number</label>
-              <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="(555) 000-0000" type="tel"/>
+          <form class="space-y-4" id="optin-form" novalidate>
+
+            <!-- First Name + Last Name -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="first_name">First Name</label>
+                <input id="first_name" name="first_name" type="text" required autocomplete="given-name"
+                  class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm"
+                  placeholder="Alex"/>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="last_name">Last Name</label>
+                <input id="last_name" name="last_name" type="text" required autocomplete="family-name"
+                  class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm"
+                  placeholder="Harp"/>
+              </div>
             </div>
 
-            <button type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-primary/20 uppercase tracking-wider">
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="email">Email Address</label>
+              <input id="email" name="email" type="email" required autocomplete="email"
+                class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm"
+                placeholder="best@email.com"/>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="phone">Phone Number</label>
+              <div id="phone-wrapper">
+                <input id="phone" name="phone" type="tel" required autocomplete="tel"
+                  class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm"/>
+              </div>
+              <span class="phone-error" id="phone-error"></span>
+            </div>
+
+            <button id="submit-btn" type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-primary/20 uppercase tracking-wider">
               I'm In → Save My Spot
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </button>
@@ -741,6 +801,120 @@
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
   reveals.forEach(el => obs.observe(el));
+
+  // ── Opt-In Form ──────────────────────────────────────────
+  const WEBHOOK_URL  = 'YOUR_WEBHOOK_URL_HERE'; // ← paste your company OS webhook here
+  const REDIRECT_URL = '/confirmation';
+
+  const phoneInput = document.getElementById('phone');
+  const phoneError = document.getElementById('phone-error');
+
+  if (phoneInput) {
+    // Clean country names to English only
+    const countries = window.intlTelInputGlobals.getCountryData();
+    countries.forEach(c => { c.name = c.name.split(' (')[0]; });
+
+    const iti = window.intlTelInput(phoneInput, {
+      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
+      separateDialCode: true,
+      initialCountry: 'auto',
+      nationalMode: true,
+      autoPlaceholder: 'aggressive',
+      preferredCountries: ['us', 'gb', 'ca', 'au'],
+      geoIpLookup(cb) {
+        fetch('https://ipapi.co/json')
+          .then(r => r.json())
+          .then(d => cb(d.country_code))
+          .catch(() => cb('us'));
+      }
+    });
+
+    const errorMap = ['Invalid number', 'Invalid country code', 'Too short', 'Too long', 'Invalid number'];
+
+    function resetPhone() {
+      phoneInput.classList.remove('input-error');
+      if (phoneError) { phoneError.textContent = ''; phoneError.classList.remove('visible'); }
+    }
+    function showPhoneError(msg) {
+      phoneInput.classList.add('input-error');
+      if (phoneError) { phoneError.textContent = msg; phoneError.classList.add('visible'); }
+    }
+
+    // Auto-format as user types
+    phoneInput.addEventListener('input', function(e) {
+      if (e.inputType === 'deleteContentBackward') return;
+      if (window.intlTelInputUtils) {
+        const number = iti.getNumber();
+        const cd = iti.getSelectedCountryData();
+        if (number) {
+          let fmt = window.intlTelInputUtils.formatNumber(number, cd.iso2, window.intlTelInputUtils.numberFormat.NATIONAL);
+          if (fmt.startsWith('+' + cd.dialCode)) fmt = fmt.substring(cd.dialCode.length + 1).trim();
+          if (fmt && fmt.length > phoneInput.value.length) phoneInput.value = fmt;
+        }
+      }
+    });
+
+    phoneInput.addEventListener('blur', function() {
+      resetPhone();
+      if (phoneInput.value.trim() && !iti.isValidNumber()) {
+        const code = iti.getValidationError();
+        showPhoneError(errorMap[code] || 'Invalid number');
+      }
+    });
+    phoneInput.addEventListener('change', resetPhone);
+    phoneInput.addEventListener('keyup', resetPhone);
+
+    // Form submission
+    const form = document.getElementById('optin-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      resetPhone();
+
+      // Field validation
+      const firstName = document.getElementById('first_name').value.trim();
+      const lastName  = document.getElementById('last_name').value.trim();
+      const email     = document.getElementById('email').value.trim();
+
+      if (!firstName || !lastName || !email) {
+        // Trigger native required UI for empty fields
+        if (!firstName) document.getElementById('first_name').reportValidity();
+        else if (!lastName) document.getElementById('last_name').reportValidity();
+        else document.getElementById('email').reportValidity();
+        return;
+      }
+
+      if (!iti.isValidNumber()) {
+        const code = iti.getValidationError();
+        showPhoneError(errorMap[code] || 'Please enter a valid phone number.');
+        phoneInput.focus();
+        return;
+      }
+
+      // Lock UI
+      const originalHTML = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="animate-pulse">Processing…</span>';
+      submitBtn.disabled = true;
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name:   firstName,
+          last_name:    lastName,
+          email:        email,
+          phone:        iti.getNumber(),
+          submitted_at: new Date().toISOString()
+        })
+      })
+      .then(() => { window.location.href = REDIRECT_URL; })
+      .catch(() => { window.location.href = REDIRECT_URL; })
+      .finally(() => { submitBtn.innerHTML = originalHTML; submitBtn.disabled = false; });
+    });
+  }
+  // ─────────────────────────────────────────────────────────
 </script>
 </body>
 </html>

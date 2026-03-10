@@ -228,7 +228,7 @@
           <h2 class="text-2xl font-black text-white text-center mt-3 mb-1">Secure Your Spot</h2>
           <p class="text-primary text-sm font-bold text-center mb-7" id="form-date-display">Sunday, [DATE] at 7 PM EST</p>
 
-          <form class="space-y-4" action="/training/thank-you" method="get">
+          <form class="space-y-4" action="/confirmation" method="get">
             <div>
               <label class="block text-sm font-semibold text-slate-300 mb-1.5">First Name</label>
               <input class="w-full bg-zinc-800/80 border border-zinc-600/60 rounded-xl text-white placeholder-zinc-500 px-4 py-3.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm" placeholder="Enter your first name" type="text"/>
@@ -737,6 +737,10 @@
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
   reveals.forEach(el => obs.observe(el));
+
+  // #region agent log
+  fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},body:JSON.stringify({sessionId:'561fe4',location:'index.html:script',message:'PAGE LOADED',data:{url:window.location.href,pathname:window.location.pathname},hypothesisId:'H-A+H-B',timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
 </script>
 </body>
 </html>

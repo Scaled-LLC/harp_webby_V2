@@ -1,10 +1,3 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/training",           "destination": "/index.html"      },
-    { "source": "/training/thank-you", "destination": "/confirmation.html" }
-  ],
-  "redirects": [
-    { "source": "/", "destination": "/training", "permanent": false }
-  ]
+  "cleanUrls": true
 }

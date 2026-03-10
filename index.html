@@ -57,6 +57,19 @@
 
   .btn-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
 
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(197,160,89,0), 0 8px 32px rgba(0,0,0,0.45); }
+    50%       { box-shadow: 0 0 28px 6px rgba(197,160,89,0.18), 0 8px 40px rgba(0,0,0,0.55); }
+  }
+  @keyframes tickFlash {
+    0%   { opacity: 1; transform: scale(1); }
+    10%  { opacity: 0.6; transform: scale(0.94); }
+    30%  { opacity: 1; transform: scale(1); }
+  }
+  .timer-card { animation: breathe 3.5s ease-in-out infinite; }
+  .timer-digit { animation: tickFlash 1s ease-in-out; }
+  .timer-digit.tick { animation: tickFlash 0.4s ease-out; }
+
   /* Gold shimmer CTA — dark text like the live site */
   .cta-btn {
     background: linear-gradient(90deg, #a8863a 0%, #C5A059 35%, #d9b96e 55%, #C5A059 75%, #a8863a 100%);
@@ -193,23 +206,28 @@
 
         <!-- Countdown Timer -->
         <div class="fade-in-up delay-4">
-          <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest mb-3">Training starts in:</p>
-          <div class="flex gap-3" id="countdown-timer">
-            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
-              <span class="text-3xl font-black text-primary timer-digit" id="cd-days">05</span>
-              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Days</span>
+          <div class="timer-card rounded-2xl border border-[#C5A059]/30 bg-gradient-to-br from-[#2a2218] to-[#1c1816] px-6 py-5 inline-block w-full">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#e8c97a] shadow-[0_0_6px_2px_rgba(197,160,89,0.6)]"></span>
+              <p class="text-[10px] uppercase text-[#C5A059]/80 font-bold tracking-widest">Training starts in</p>
             </div>
-            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
-              <span class="text-3xl font-black text-primary timer-digit" id="cd-hours">14</span>
-              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Hrs</span>
-            </div>
-            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
-              <span class="text-3xl font-black text-primary timer-digit" id="cd-minutes">42</span>
-              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Min</span>
-            </div>
-            <div class="flex flex-col items-center bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 min-w-[72px]">
-              <span class="text-3xl font-black text-primary timer-digit" id="cd-seconds">08</span>
-              <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">Sec</span>
+            <div class="flex gap-3" id="countdown-timer">
+              <div class="flex flex-col items-center bg-black/30 border border-[#C5A059]/20 rounded-xl px-4 py-3 min-w-[72px] flex-1">
+                <span class="text-4xl font-black text-[#e8c97a] timer-digit leading-none" id="cd-days">05</span>
+                <span class="text-[10px] text-[#C5A059]/60 uppercase font-bold tracking-widest mt-2">Days</span>
+              </div>
+              <div class="flex flex-col items-center bg-black/30 border border-[#C5A059]/20 rounded-xl px-4 py-3 min-w-[72px] flex-1">
+                <span class="text-4xl font-black text-[#e8c97a] timer-digit leading-none" id="cd-hours">14</span>
+                <span class="text-[10px] text-[#C5A059]/60 uppercase font-bold tracking-widest mt-2">Hrs</span>
+              </div>
+              <div class="flex flex-col items-center bg-black/30 border border-[#C5A059]/20 rounded-xl px-4 py-3 min-w-[72px] flex-1">
+                <span class="text-4xl font-black text-[#e8c97a] timer-digit leading-none" id="cd-minutes">42</span>
+                <span class="text-[10px] text-[#C5A059]/60 uppercase font-bold tracking-widest mt-2">Min</span>
+              </div>
+              <div class="flex flex-col items-center bg-black/30 border border-[#C5A059]/20 rounded-xl px-4 py-3 min-w-[72px] flex-1">
+                <span class="text-4xl font-black text-[#e8c97a] timer-digit leading-none" id="cd-seconds">08</span>
+                <span class="text-[10px] text-[#C5A059]/60 uppercase font-bold tracking-widest mt-2">Sec</span>
+              </div>
             </div>
           </div>
         </div>
@@ -726,10 +744,14 @@
       document.getElementById('countdown-timer').innerHTML = '<span class="text-primary font-black text-xl">🔴 We\'re Live Now!</span>';
       return;
     }
+    const secEl = document.getElementById('cd-seconds');
     document.getElementById('cd-days').textContent    = pad(Math.floor(diff / 86400000));
     document.getElementById('cd-hours').textContent   = pad(Math.floor((diff % 86400000) / 3600000));
     document.getElementById('cd-minutes').textContent = pad(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('cd-seconds').textContent = pad(Math.floor((diff % 60000) / 1000));
+    secEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    secEl.classList.remove('tick');
+    void secEl.offsetWidth;
+    secEl.classList.add('tick');
   }
   updateTimer();
   setInterval(updateTimer, 1000);

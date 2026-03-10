@@ -1,10 +1,8 @@
 {
+  "framework": null,
   "cleanUrls": true,
   "rewrites": [
     { "source": "/training",           "destination": "/webinar_registration.html" },
     { "source": "/training/thank-you", "destination": "/confirmation.html"         }
-  ],
-  "redirects": [
-    { "source": "/", "destination": "/training", "permanent": false }
   ]
 }

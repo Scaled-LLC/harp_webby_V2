@@ -421,8 +421,8 @@
       </p>
     </div>
 
-    <!-- Staggered 3-col grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+    <!-- 3-col grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
 
       <!-- 1: The Offer Fix -->
       <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
@@ -436,8 +436,8 @@
         <p class="text-slate-400 leading-relaxed text-sm">Most agency owners have an offer that caps their revenue and they don't even realize it. I'll show you how we recraft offers so they actually scale. This is always step one, and it's the step every other program skips.</p>
       </article>
 
-      <!-- 2: Land Clients — staggered down -->
-      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:mt-14">
+      <!-- 2: Land Clients -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
         <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
         <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
           <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -448,23 +448,22 @@
         <p class="text-slate-400 leading-relaxed text-sm">The free methods we use to get agency owners their first 1 to 2 new clients before they ever turn on paid ads. You start making money before you spend money. That's how it should work.</p>
       </article>
 
-      <!-- 3: Ads System — featured with badge (wrapper lets badge escape overflow-hidden) -->
-      <div class="relative">
-        <div class="absolute -top-4 -right-2 bg-[#C5A059] text-[#1c1816] px-4 py-1.5 text-[10px] font-black uppercase tracking-widest rotate-12 shadow-xl shadow-[#C5A059]/40 z-20 rounded">100% HIT RATE</div>
-        <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group border-[#C5A059]/30">
-          <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/10 blur-3xl rounded-full group-hover:bg-[#C5A059]/18 transition-colors duration-500"></div>
-          <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/15 rounded-2xl border border-[#C5A059]/35">
-            <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
-            </svg>
-          </div>
-          <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">The 100% Hit Rate Ads System</h3>
-          <p class="text-slate-400 leading-relaxed text-sm">Every single agency owner who's used our paid ads strategy has landed at least one new client. The average is 4 to 6. I'll walk you through how it works and why it works when everything else has failed.</p>
-        </article>
-      </div>
+      <!-- 3: Ads System — badge sits INSIDE the card at top-right corner -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group border-[#C5A059]/30">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/10 blur-3xl rounded-full group-hover:bg-[#C5A059]/18 transition-colors duration-500"></div>
+        <!-- Badge pinned inside the card's top-right corner -->
+        <div class="absolute top-4 right-4 bg-[#C5A059] text-[#1c1816] px-3 py-1 text-[9px] font-black uppercase tracking-widest rounded-full shadow-lg shadow-[#C5A059]/40 z-10">⚡ 100% Hit Rate</div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/15 rounded-2xl border border-[#C5A059]/35">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">The 100% Hit Rate Ads System</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">Every single agency owner who's used our paid ads strategy has landed at least one new client. The average is 4 to 6. I'll walk you through how it works and why it works when everything else has failed.</p>
+      </article>
 
-      <!-- 4: Close Deals — staggered up -->
-      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:-mt-14">
+      <!-- 4: Close Deals -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
         <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
         <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
           <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -487,8 +486,8 @@
         <p class="text-slate-400 leading-relaxed text-sm">The hiring playbook and SOPs that let you step back from doing everything yourself. How to go from being the bottleneck to working ON your business instead of being trapped IN it.</p>
       </article>
 
-      <!-- 6: 30/60/90 Timeline — staggered down -->
-      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:mt-14">
+      <!-- 6: The Honest Timeline -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
         <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
         <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
           <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">

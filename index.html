@@ -126,6 +126,21 @@
   .iti__divider { border-bottom: 1px solid rgba(255,255,255,0.08); margin: 4px 0; }
   #phone { padding-left: 90px !important; }
 
+  /* Benefits glass cards (Stitch layout) */
+  .benefits-glass {
+    background: rgba(255,255,255,0.025);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .benefits-glass:hover {
+    background: rgba(197,160,89,0.05);
+    border-color: rgba(197,160,89,0.22);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.45), 0 0 24px rgba(197,160,89,0.07);
+  }
+
   /* Phone field error state */
   .phone-error { display: none; color: #f87171; font-size: 0.75rem; margin-top: 4px; }
   .phone-error.visible { display: block; }
@@ -386,51 +401,99 @@
 <!-- ══════════════════════════════════════════════════════════
      BENEFITS
 ═══════════════════════════════════════════════════════════ -->
-<section class="py-24 reveal">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center mb-14">
-      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Here's What You're Getting Live</h2>
-      <p class="text-slate-400 text-lg max-w-xl mx-auto font-light">Everything I wish someone showed me when I was stuck at $5K months doing everything myself.</p>
+<section class="py-24 reveal relative overflow-hidden">
+  <!-- Ambient gold glows -->
+  <div class="absolute w-[560px] h-[560px] rounded-full bg-[#C5A059] opacity-[0.07] blur-[130px] -top-28 -left-28 pointer-events-none"></div>
+  <div class="absolute w-[560px] h-[560px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[130px] -bottom-28 -right-28 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Header -->
+    <div class="text-center mb-20">
+      <h2 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight leading-tight uppercase">
+        Here's What You're<br/>
+        <span class="text-[#C5A059]">Getting Live</span>
+      </h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Everything I wish someone showed me when I was <span class="text-white font-semibold">stuck at $5K months</span> doing everything myself.
+      </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Staggered 3-col grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
 
-      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
-        <div class="text-3xl mb-4">🎯</div>
-        <h4 class="font-black text-white text-lg mb-3">The Offer Fix</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">Most agency owners have an offer that caps their revenue and they don't even realize it. I'll show you how we recraft offers so they actually scale. This is always step one, and it's the step every other program skips.</p>
-      </div>
+      <!-- 1: The Offer Fix -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">The Offer Fix</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">Most agency owners have an offer that caps their revenue and they don't even realize it. I'll show you how we recraft offers so they actually scale. This is always step one, and it's the step every other program skips.</p>
+      </article>
 
-      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
-        <div class="text-3xl mb-4">💰</div>
-        <h4 class="font-black text-white text-lg mb-3">How to Land Clients Without Spending a Dime on Ads</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">The free methods we use to get agency owners their first 1 to 2 new clients before they ever turn on paid ads. You start making money before you spend money. That's how it should work.</p>
-      </div>
+      <!-- 2: Land Clients — staggered down -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:mt-14">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">Land Clients Without Ads</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">The free methods we use to get agency owners their first 1 to 2 new clients before they ever turn on paid ads. You start making money before you spend money. That's how it should work.</p>
+      </article>
 
-      <div class="p-7 bg-zinc-900 border border-primary/25 rounded-2xl card-hover group shadow-lg shadow-primary/8 relative">
-        <div class="absolute top-4 right-4 bg-primary text-background-dark text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">100% Hit Rate</div>
-        <div class="text-3xl mb-4">📈</div>
-        <h4 class="font-black text-white text-lg mb-3">The Ads System That Has a 100% Hit Rate</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">Every single agency owner who's used our paid ads strategy has landed at least one new client. The average is 4 to 6. I'll walk you through how it works and why it works when everything else you've tried hasn't.</p>
-      </div>
+      <!-- 3: Ads System — featured with badge -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group border-[#C5A059]/30">
+        <div class="absolute -top-3 -right-3 bg-[#C5A059] text-[#1c1816] px-4 py-1 text-[10px] font-black uppercase tracking-widest rotate-12 shadow-lg z-10 rounded-sm">100% HIT RATE</div>
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/10 blur-3xl rounded-full group-hover:bg-[#C5A059]/18 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/15 rounded-2xl border border-[#C5A059]/35">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">The 100% Hit Rate Ads System</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">Every single agency owner who's used our paid ads strategy has landed at least one new client. The average is 4 to 6. I'll walk you through how it works and why it works when everything else has failed.</p>
+      </article>
 
-      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
-        <div class="text-3xl mb-4">🤝</div>
-        <h4 class="font-black text-white text-lg mb-3">How to Close Deals Without Being Weird About It</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">Pre-built pitch decks, sales scripts, and a close structure you can actually use. Michael used these templates and closed $27K in his first 5 days. No ads. Just the right tools and the right approach.</p>
-      </div>
+      <!-- 4: Close Deals — staggered up -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:-mt-14">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">Close Without Being Weird</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">Pre-built pitch decks, sales scripts, and a close structure you can actually use. Michael used these templates and closed <span class="text-white font-bold">$27K in his first 5 days</span>. No ads. Just the right tools.</p>
+      </article>
 
-      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
-        <div class="text-3xl mb-4">⚙️</div>
-        <h4 class="font-black text-white text-lg mb-3">How to Remove Yourself From the Day-to-Day</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">The hiring playbook and SOPs that let you step back from doing everything yourself. How to go from being the bottleneck to working ON your business instead of being trapped IN it.</p>
-      </div>
+      <!-- 5: Remove Yourself -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">Exit the Day-to-Day</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">The hiring playbook and SOPs that let you step back from doing everything yourself. How to go from being the bottleneck to working ON your business instead of being trapped IN it.</p>
+      </article>
 
-      <div class="p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group">
-        <div class="text-3xl mb-4">📅</div>
-        <h4 class="font-black text-white text-lg mb-3">The Honest 30/60/90 Day Timeline</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">What actually happens at each stage based on real data from our clients. No hype. No made-up timelines. Just what's realistic and what you should expect if you show up and do the work.</p>
-      </div>
+      <!-- 6: 30/60/90 Timeline — staggered down -->
+      <article class="benefits-glass p-8 rounded-3xl relative overflow-hidden group lg:mt-14">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#C5A059]/8 blur-3xl rounded-full group-hover:bg-[#C5A059]/14 transition-colors duration-500"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-14 h-14 bg-[#C5A059]/12 rounded-2xl border border-[#C5A059]/25">
+          <svg class="w-7 h-7 text-[#e8c97a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-black text-white mb-3 uppercase tracking-wide">The Honest Timeline</h3>
+        <p class="text-slate-400 leading-relaxed text-sm">What actually happens at each stage (30/60/90 days) based on real data from our clients. No hype. No made-up timelines. Just what's realistic and what you should expect if you show up.</p>
+      </article>
 
     </div>
   </div>

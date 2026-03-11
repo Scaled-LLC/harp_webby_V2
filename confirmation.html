@@ -8,6 +8,8 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://fast.wistia.com/player.js" async></script>
+<script type="text/javascript" src="https://cdn.addevent.com/libs/evt/event.embed.v1.js"></script>
 <script id="tailwind-config">
   tailwind.config = {
     darkMode: "class",
@@ -26,7 +28,13 @@
   }
 </script>
 <style>
-  body { font-family: 'Inter', sans-serif; }
+  body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* Prevent iOS zoom on input focus */
+  input, select, textarea { font-size: 16px !important; }
+  /* Remove 300ms tap delay */
+  a, button { touch-action: manipulation; }
+  button { -webkit-appearance: none; appearance: none; }
 
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(24px); }
@@ -117,7 +125,7 @@
   <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(to top, rgba(28,24,22,0.97) 0%, rgba(28,24,22,0.50) 60%, rgba(28,24,22,0.72) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUfnc5wF5NzqUkzVrq9NYX5dlOEEtWWpCkvkacV7F_BwH1zZBU-_92TmividqP0CJZ_PsyV-QvSPEoV_6tMaVOoC9kkJ8C6rHHbdGjfrm3vfVKIUi-FpGStjgApdWlQrBQQTLqRsr-DFaaKqWmuBSkUPdgP7wTypZB8wAJ8svYgpx4HFitaaIJk_NFdjryPY67jTNh52shEt8ixl2j70U4GoPnA3FqUQHHZwWvFjYLNUT3uICwD3K1uxrLSMrWsG_tqwpA9q50djI7'); background-size: cover; background-position: center;"></div>
   <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/8 rounded-full blur-3xl pointer-events-none"></div>
 
-  <div class="relative z-10 max-w-5xl mx-auto px-6 py-20 md:py-28">
+  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-12 sm:py-20 md:py-28">
     <div class="max-w-3xl">
       <!-- Confirmed badge -->
       <div class="fade-in-up inline-flex items-center gap-2.5 bg-green-500/15 border border-green-500/25 px-4 py-2 rounded-full mb-7 backdrop-blur-md">
@@ -126,7 +134,7 @@
       </div>
 
       <!-- Exact headline from doc -->
-      <h1 class="fade-in-up delay-1 text-5xl md:text-7xl font-black text-white leading-none tracking-tight mb-6">
+      <h1 class="fade-in-up delay-1 text-3xl sm:text-5xl md:text-7xl font-black text-white leading-none tracking-tight mb-6">
         You Made a Smart Move.
       </h1>
 
@@ -162,6 +170,27 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════════════════════════
+     PRE-CALL VSL
+═══════════════════════════════════════════════════════════ -->
+<section class="py-12 sm:py-16">
+  <div class="max-w-4xl mx-auto px-5 sm:px-6">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center gap-2.5 bg-primary/10 border border-primary/30 px-4 py-2 rounded-full mb-4">
+        <span class="size-2 rounded-full bg-primary animate-pulse flex-shrink-0"></span>
+        <span class="text-primary text-xs font-bold uppercase tracking-widest">Watch Before Sunday</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-white">A Quick Message From Alex</h2>
+      <p class="text-slate-400 mt-2 text-sm font-light">What to expect, how to prepare, and how to get the most out of Sunday.</p>
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
+      <script src="https://fast.wistia.com/embed/y698bt6lcl.js" async type="module"></script>
+      <style>wistia-player[media-id='y698bt6lcl']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/y698bt6lcl/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+      <wistia-player media-id="y698bt6lcl" aspect="1.7777777777777777"></wistia-player>
+    </div>
+  </div>
+</section>
+
 <!-- ── DON'T FORGET TO ────────────────────────────────────── -->
 <div class="bg-black/20 border-b border-white/8">
   <div class="max-w-5xl mx-auto px-6 py-10">
@@ -174,10 +203,7 @@
         <div class="flex-1">
           <h3 class="font-black text-white mb-1">Mark Your Calendar</h3>
           <p class="text-primary text-sm font-semibold mb-3" id="calendar-date-display">Sunday, [DATE] @ 7 PM EST</p>
-          <a href="#" class="btn-glow cta-btn inline-flex items-center gap-2 font-black px-5 py-2.5 rounded-xl text-sm uppercase tracking-wider shadow-lg shadow-primary/20">
-            <span class="material-symbols-outlined text-[16px]">calendar_add_on</span>
-            Add to Calendar
-          </a>
+          <div class="addevent-event-embed" data-event="2pfkrtgc714y" data-box-style="1" data-height="auto" data-share="no"></div>
         </div>
       </div>
       <!-- Join Room -->
@@ -237,9 +263,7 @@
           <div class="flex justify-between"><span class="text-zinc-400">Date:</span><span class="text-white font-black" id="step2-date">[DATE]</span></div>
           <div class="flex justify-between"><span class="text-zinc-400">Time:</span><span class="text-white font-black">07:00 PM EST</span></div>
         </div>
-        <button class="btn-glow cta-btn w-full py-3.5 font-black rounded-xl text-sm uppercase tracking-wider shadow-lg shadow-primary/20">
-          Add Event Now 📅
-        </button>
+        <div class="addevent-event-embed w-full" data-event="2pfkrtgc714y" data-box-style="1" data-height="auto" data-share="no"></div>
       </div>
 
       <!-- 03 -->
@@ -270,6 +294,22 @@
 
     <div class="space-y-3">
 
+      <!-- Breakout: What is the Harp Media Method? -->
+      <details class="group bg-zinc-900 border border-primary/20 rounded-2xl overflow-hidden">
+        <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
+          "What is the Harp Media Method?"
+          <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+          The Harp Media Method is the 5-step system Alex built after scaling his own agency from $5K to $75K months. It covers everything from offer restructuring and client acquisition to removing yourself from day-to-day operations — and it's been plugged into 200+ agencies across every service type.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/o4bsd6z5ts.js" async type="module"></script>
+            <style>wistia-player[media-id='o4bsd6z5ts']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/o4bsd6z5ts/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="o4bsd6z5ts" aspect="1.7777777777777777"></wistia-player>
+          </div>
+        </div>
+      </details>
+
       <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
         <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
           "How is this different from every other coaching program?"
@@ -277,6 +317,11 @@
         </summary>
         <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
           Most programs hand you a portal full of videos and say "go figure it out." That's not what we do. My team and I actually get inside your business and build the stuff with you. CRM, pitch decks, dashboards, ads, all of it. Think of it like hiring a trail guide for a hike you've never done. Yeah, you could figure out the trail on your own. But it's gonna take you 2 to 3 years of wrong turns instead of 3 to 5 months with someone who's done it over 200 times.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/di63b46a43.js" async type="module"></script>
+            <style>wistia-player[media-id='di63b46a43']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/di63b46a43/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="di63b46a43" aspect="1.7777777777777777"></wistia-player>
+          </div>
         </div>
       </details>
 
@@ -287,6 +332,11 @@
         </summary>
         <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
           First 30 days, you're looking at about 5 to 7 hours a week as we build out your foundation. After that it drops to 3 to 5 hours a week once systems start doing the heavy lifting. By 90 days, most of our people are hiring staff and stepping back from operations. Isaiah had a full-time job when he started. He made it work.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/kb76xoi0bv.js" async type="module"></script>
+            <style>wistia-player[media-id='kb76xoi0bv']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/kb76xoi0bv/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="kb76xoi0bv" aspect="1.7777777777777777"></wistia-player>
+          </div>
         </div>
       </details>
 
@@ -307,6 +357,11 @@
         </summary>
         <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
           Yes. Jake closed a $45K paid-in-full deal for his AI agency using our exact system. We've got people running social media agencies, content agencies, paid ads agencies, creative agencies, all kinds. The five steps work regardless of what service you deliver because they're about how your business runs, not what you sell. I use video as my proof because that's my background. But the system is the same across the board.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/ibmddtosgk.js" async type="module"></script>
+            <style>wistia-player[media-id='ibmddtosgk']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/ibmddtosgk/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="ibmddtosgk" aspect="1.7777777777777777"></wistia-player>
+          </div>
         </div>
       </details>
 
@@ -327,6 +382,11 @@
         </summary>
         <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
           That's literally what we do. The typical path we see is agency owners going from that $5K to $10K range up to $30K to $40K months within 3 to 5 months. On top of that, a lot of our people also close big paid-in-full deals ranging from $20K to $60K. Ben went from $6K months to collecting $75K in a single month. Luke hit $20K/month MRR in his first month. So yeah.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/mcx5uzj31w.js" async type="module"></script>
+            <style>wistia-player[media-id='mcx5uzj31w']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/mcx5uzj31w/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="mcx5uzj31w" aspect="1.7777777777777777"></wistia-player>
+          </div>
         </div>
       </details>
 
@@ -347,6 +407,22 @@
         </summary>
         <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
           Luke went from zero to $20K/month MRR in his first month. The system covers everything from offer creation to getting your first clients to building out fulfillment. So whether you're restructuring what you've already got or building from scratch, the five steps handle both.
+        </div>
+      </details>
+
+      <!-- Breakout: Who Is This For? -->
+      <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
+        <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
+          "Who Is This For?"
+          <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+          This is for agency owners at any stage — whether you're stuck at $5K-$10K months or already doing $20K+ but can't get yourself out of the weeds. If you sell a service to businesses and want a predictable, scalable system, this is for you.
+          <div class="mt-5 rounded-xl overflow-hidden border border-white/8">
+            <script src="https://fast.wistia.com/embed/k4mcj0l8m1.js" async type="module"></script>
+            <style>wistia-player[media-id='k4mcj0l8m1']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/k4mcj0l8m1/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+            <wistia-player media-id="k4mcj0l8m1" aspect="1.7777777777777777"></wistia-player>
+          </div>
         </div>
       </details>
 

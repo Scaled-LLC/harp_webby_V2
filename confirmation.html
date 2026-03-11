@@ -81,10 +81,29 @@
   .cta-btn:hover { transform: scale(1.04); }
 
   .reveal {
-    opacity: 0; transform: translateY(28px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(1.015) translateY(10px);
+    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: filter, opacity, transform;
   }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1) translateY(0);
+    will-change: auto;
+  }
+
+  /* Gradient text highlight */
+  .text-gradient {
+    background: linear-gradient(90deg, #e8c97a 0%, #C5A059 45%, #a8863a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 
   .card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
   .card-hover:hover {
@@ -106,9 +125,9 @@
       <img src="assets/Harp_Logo_tsp.png" alt="Harp Media Company" class="h-10 w-auto" style="filter:invert(1);"/>
     </div>
     <div class="flex items-center gap-3">
-      <button onclick="document.getElementById('action-steps').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
-        <span class="material-symbols-outlined text-[16px] text-primary">calendar_add_on</span>
-        Add to Calendar
+      <button onclick="document.getElementById('action-steps').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-primary">calendar_add_on</span>
+        <span class="hidden min-[360px]:inline">Add to Calendar</span>
       </button>
       <a href="https://event.webinarjam.com/6mn399/go/live/llo177umi2s4sk" target="_blank" rel="noopener" class="btn-glow cta-btn px-4 py-2 rounded-xl font-black text-xs hidden sm:flex items-center gap-2 uppercase tracking-wider">
         <span class="material-symbols-outlined text-[16px]">videocam</span>
@@ -135,7 +154,7 @@
 
       <!-- Exact headline from doc -->
       <h1 class="fade-in-up delay-1 text-3xl sm:text-5xl md:text-7xl font-black text-white leading-none tracking-tight mb-6">
-        You Made a Smart Move.
+        You Made a <span class="text-gradient">Smart Move.</span>
       </h1>
 
       <p class="fade-in-up delay-2 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed mb-8 font-light">
@@ -182,7 +201,7 @@
         <span class="size-2 rounded-full bg-primary animate-pulse flex-shrink-0"></span>
         <span class="text-primary text-xs font-bold uppercase tracking-widest">Watch Before Sunday</span>
       </div>
-      <h2 class="text-xl sm:text-2xl font-black text-white">A Quick Message From Alex</h2>
+      <h2 class="text-xl sm:text-2xl font-black text-white">A Quick Message <span class="text-gradient">From Alex</span></h2>
       <p class="text-slate-400 mt-2 text-sm font-light">What to expect, how to prepare, and how to get the most out of Sunday.</p>
     </div>
     <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
@@ -198,10 +217,10 @@
 <div class="bg-black/20 border-b border-white/8 relative">
   <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] top-1/2 -translate-y-1/2 -right-20 pointer-events-none"></div>
   <div class="max-w-5xl mx-auto px-6 py-10">
-    <h2 class="text-2xl font-black text-white mb-6">Don't Forget To:</h2>
+    <h2 class="text-2xl font-black text-white mb-6">Don't Forget <span class="text-gradient">To:</span></h2>
     <div class="grid sm:grid-cols-2 gap-5">
       <!-- Mark Calendar -->
-      <div class="flex items-center gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <!-- Top accent -->
         <div class="size-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 border border-primary/20">
           <span class="material-symbols-outlined text-primary text-[26px]">calendar_month</span>
@@ -216,7 +235,7 @@
         </div>
       </div>
       <!-- Join Room -->
-      <div class="flex items-center gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <div class="size-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 border border-primary/20">
           <span class="material-symbols-outlined text-primary text-[26px]">videocam</span>
         </div>
@@ -236,10 +255,10 @@
 <!-- ══════════════════════════════════════════════════════════
      ACTION PLAN
 ═══════════════════════════════════════════════════════════ -->
-<section class="py-16 reveal relative" id="action-steps">
+<section class="py-12 sm:py-16 reveal relative" id="action-steps">
   <div class="absolute w-[450px] h-[450px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] top-0 left-1/2 -translate-x-1/2 pointer-events-none"></div>
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-2xl font-black text-white mb-2">Your Action Plan</h2>
+    <h2 class="text-2xl font-black text-white mb-2">Your <span class="text-gradient">Action Plan</span></h2>
     <p class="text-zinc-400 mb-8 font-light">Three things. That's it. Do these before Sunday.</p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -302,18 +321,18 @@
 <!-- ══════════════════════════════════════════════════════════
      FAQ
 ═══════════════════════════════════════════════════════════ -->
-<section class="py-16 bg-black/20 reveal relative">
+<section class="py-12 sm:py-16 bg-black/20 reveal relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.06] blur-[120px] -top-20 -left-24 pointer-events-none"></div>
   <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] -bottom-20 -right-20 pointer-events-none"></div>
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-2xl font-black text-white mb-2">Got Questions? I Got Answers.</h2>
+    <h2 class="text-2xl font-black text-white mb-2">Got Questions? I Got <span class="text-gradient">Answers.</span></h2>
     <p class="text-zinc-400 mb-10 font-light">Watch Alex answer the most common questions directly.</p>
 
     <!-- ── Breakout Videos (always visible) ── -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-10 sm:mb-12">
 
       <!-- 1 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"What is the Harp Media Method?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">The 5-step system Alex built after scaling from $5K to $75K months — plugged into 200+ agencies across every service type.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -324,7 +343,7 @@
       </div>
 
       <!-- 2 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"How is this different from every other coaching program?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">We don't hand you a portal and disappear. We get inside your business and build the systems with you.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -335,7 +354,7 @@
       </div>
 
       <!-- 3 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"How much time does this actually take?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">5–7 hrs/week in month one. By 90 days most people are stepping back from operations.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -346,7 +365,7 @@
       </div>
 
       <!-- 4 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"I'm not a videographer. Does this work for my agency?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">Jake closed a $45K deal for his AI agency with this exact system. Social media, paid ads, content — it all works.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -357,7 +376,7 @@
       </div>
 
       <!-- 5 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"Can I actually get past $10K months?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">Ben hit $75K in a single month. Luke hit $20K MRR in month one. That's literally what we do.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -368,7 +387,7 @@
       </div>
 
       <!-- 6 -->
-      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-6 card-hover">
+      <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
         <h3 class="font-black text-white mb-1">"Who Is This For?"</h3>
         <p class="text-zinc-400 text-sm leading-relaxed mb-4">Agency owners at any stage. Stuck at $5K-$10K or doing $20K+ but can't get out of the weeds — this is built for you.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
@@ -430,11 +449,11 @@
 <!-- ══════════════════════════════════════════════════════════
      TESTIMONIALS (CONDENSED)
 ═══════════════════════════════════════════════════════════ -->
-<section class="py-16 bg-zinc-950/50 reveal relative">
+<section class="py-12 sm:py-16 bg-zinc-950/50 reveal relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -left-24 pointer-events-none"></div>
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -bottom-24 -right-24 pointer-events-none"></div>
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-2xl font-black text-white mb-2">Real Results</h2>
+    <h2 class="text-2xl font-black text-white mb-2">Real <span class="text-gradient">Results</span></h2>
     <p class="text-zinc-400 mb-8 font-light">See who else made the smart move.</p>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -511,7 +530,7 @@
         <div>
           <div class="flex items-center gap-2 mb-3">
             <span class="text-xl">⚠️</span>
-            <p class="text-primary font-black">Attend Live to Get Bonuses</p>
+            <p class="text-gradient font-black">Attend Live to Get Bonuses</p>
           </div>
           <p class="text-zinc-400 text-sm leading-relaxed mb-4">The <strong class="text-white">$1,497 bonus bundle</strong> and Live Q&amp;A are only available to live attendees.</p>
         </div>
@@ -559,8 +578,8 @@
 <!-- ══════════════════════════════════════════════════════════
      ADD-TO-CALENDAR MODAL
 ═══════════════════════════════════════════════════════════ -->
-<div id="addevent-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeAddEventModal()">
-  <div class="relative bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-2xl shadow-2xl shadow-black/60">
+<div id="addevent-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeAddEventModal()">
+  <div class="relative bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-2xl my-4 sm:my-auto shadow-2xl shadow-black/60">
     <!-- Header -->
     <div class="flex items-center justify-between px-6 py-5 border-b border-white/8">
       <div>
@@ -597,9 +616,9 @@
       *Individual results will vary. The testimonials and results shared on this page are from real clients and do not guarantee similar outcomes. Individual earnings depend on effort, experience, and market conditions. This training is for educational purposes only and does not promise or imply future earnings.
     </p>
     <div class="flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium">
-      <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
-      <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
-      <a class="hover:text-primary transition-colors" href="#">Contact</a>
+      <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/terms">Terms of Service</a>
+      <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/refund-policy">Refund Policy</a>
+      <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/contact">Contact</a>
     </div>
     <span class="text-sm text-zinc-600">Harp Media Company © 2026. All rights reserved.</span>
   </div>

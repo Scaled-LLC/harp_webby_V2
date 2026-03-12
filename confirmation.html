@@ -112,8 +112,16 @@
     border-color: rgba(197,160,89,0.30) !important;
   }
 
-  details[open] summary .faq-arrow { transform: rotate(180deg); }
-  .faq-arrow { transition: transform 0.25s ease; }
+  /* FAQ smooth accordion */
+  .faq-arrow { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  details.is-open summary .faq-arrow { transform: rotate(180deg); }
+  .faq-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  details.is-open .faq-body { grid-template-rows: 1fr; }
+  .faq-body > div { overflow: hidden; }
 </style>
 </head>
 <body class="bg-background-dark text-slate-100 font-display antialiased selection:bg-primary/30">
@@ -402,43 +410,59 @@
     <!-- ── Text-only FAQ dropdowns ── -->
     <div class="space-y-3">
 
-      <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
+      <details class="group bg-zinc-900 border border-white/8 rounded-2xl">
         <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
           "What are the real startup costs?"
           <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
         </summary>
-        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
-          Beyond the program itself, you'll want some budget for ad spend when you're ready to turn on paid ads. But we always start with free client acquisition methods first so you're bringing in revenue before you ever spend a dollar on ads. The actual investment details get covered on your scaling call since it depends on where you're at.
+        <div class="faq-body">
+          <div>
+            <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+              Beyond the program itself, you'll want some budget for ad spend when you're ready to turn on paid ads. But we always start with free client acquisition methods first so you're bringing in revenue before you ever spend a dollar on ads. The actual investment details get covered on your scaling call since it depends on where you're at.
+            </div>
+          </div>
         </div>
       </details>
 
-      <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
+      <details class="group bg-zinc-900 border border-white/8 rounded-2xl">
         <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
           "I've been burned by a program before. Why should I trust this?"
           <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
         </summary>
-        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
-          Because we don't hand you videos and disappear. You get a dedicated CRM and ads tech person. A Notion systems person. A sales coach. A Google Ads and SEO coach. 4 to 5 group coaching calls every single week. A massive video library. A 12-month roadmap. And depending on your tier, direct access to me on Slack. Nobody's ghosting you. That's the whole point.
+        <div class="faq-body">
+          <div>
+            <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+              Because we don't hand you videos and disappear. You get a dedicated CRM and ads tech person. A Notion systems person. A sales coach. A Google Ads and SEO coach. 4 to 5 group coaching calls every single week. A massive video library. A 12-month roadmap. And depending on your tier, direct access to me on Slack. Nobody's ghosting you. That's the whole point.
+            </div>
+          </div>
         </div>
       </details>
 
-      <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
+      <details class="group bg-zinc-900 border border-white/8 rounded-2xl">
         <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
           "How long until I actually start seeing results?"
           <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
         </summary>
-        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
-          Our fastest result was a $6,800 retainer closed in 48 hours. That's the extreme end. More realistically, you're looking at 1 to 2 new clients within your first 30 days using free methods before ads are even running. By 60 days, ads are dialed and you should have another 2 to 3 clients. By 90 days the whole machine is humming.
+        <div class="faq-body">
+          <div>
+            <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+              Our fastest result was a $6,800 retainer closed in 48 hours. That's the extreme end. More realistically, you're looking at 1 to 2 new clients within your first 30 days using free methods before ads are even running. By 60 days, ads are dialed and you should have another 2 to 3 clients. By 90 days the whole machine is humming.
+            </div>
+          </div>
         </div>
       </details>
 
-      <details class="group bg-zinc-900 border border-white/8 rounded-2xl overflow-hidden">
+      <details class="group bg-zinc-900 border border-white/8 rounded-2xl">
         <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors">
           "What if I'm just getting started and don't have clients yet?"
           <span class="material-symbols-outlined faq-arrow text-primary flex-shrink-0 ml-4">expand_more</span>
         </summary>
-        <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
-          Luke went from zero to $20K/month MRR in his first month. The system covers everything from offer creation to getting your first clients to building out fulfillment. So whether you're restructuring what you've already got or building from scratch, the five steps handle both.
+        <div class="faq-body">
+          <div>
+            <div class="px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5">
+              Luke went from zero to $20K/month MRR in his first month. The system covers everything from offer creation to getting your first clients to building out fulfillment. So whether you're restructuring what you've already got or building from scratch, the five steps handle both.
+            </div>
+          </div>
         </div>
       </details>
 
@@ -709,14 +733,18 @@
     if (e.key === 'Escape') { closeSurveyModal(); closeAddEventModal(); }
   });
 
-  // ── FAQ Accordion (close others when one opens) ───────────
+  // ── FAQ Accordion — smooth animated open/close ───────────
   document.querySelectorAll('details').forEach(detail => {
-    detail.addEventListener('toggle', () => {
-      if (detail.open) {
-        document.querySelectorAll('details').forEach(other => {
-          if (other !== detail && other.open) other.removeAttribute('open');
-        });
-      }
+    const summary = detail.querySelector('summary');
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      const isOpen = detail.classList.contains('is-open');
+      // Close all others
+      document.querySelectorAll('details.is-open').forEach(other => {
+        if (other !== detail) other.classList.remove('is-open');
+      });
+      // Toggle this one
+      detail.classList.toggle('is-open', !isOpen);
     });
   });
 </script>

@@ -568,6 +568,142 @@
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
+     SCREENSHOT TESTIMONIALS CAROUSEL
+═══════════════════════════════════════════════════════════ -->
+<section class="py-12 sm:py-16 bg-black/20 relative overflow-hidden">
+  <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -right-24 pointer-events-none"></div>
+  <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] -bottom-20 -left-20 pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-5 sm:px-6">
+    <!-- Header -->
+    <div class="flex items-end justify-between mb-6 sm:mb-8">
+      <div>
+        <h2 class="text-2xl font-black text-white">More <span class="text-gradient">Proof.</span></h2>
+        <p class="text-zinc-400 mt-1 text-sm font-light">Real results, straight from the feed.</p>
+      </div>
+      <!-- Nav arrows -->
+      <div class="flex items-center gap-2">
+        <button id="carousel-prev" aria-label="Previous" class="size-10 rounded-xl bg-white/5 border border-white/10 hover:bg-primary/15 hover:border-primary/40 text-white transition-all flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+        </button>
+        <button id="carousel-next" aria-label="Next" class="size-10 rounded-xl bg-white/5 border border-white/10 hover:bg-primary/15 hover:border-primary/40 text-white transition-all flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Track -->
+    <div class="relative">
+      <div id="carousel-track" class="flex gap-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" style="will-change:transform;">
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t1.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t2.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t3.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t4.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t5.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t6.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t7.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t8.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t9.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+        <div class="flex-shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden border border-white/8 bg-zinc-900 shadow-xl shadow-black/40">
+          <img src="assets/t10.png" alt="Testimonial" class="w-full h-auto object-cover block" loading="lazy"/>
+        </div>
+      </div>
+      <!-- Edge fades -->
+      <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-background-dark to-transparent pointer-events-none"></div>
+      <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background-dark to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Dot indicators -->
+    <div id="carousel-dots" class="flex justify-center gap-2 mt-6"></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const track   = document.getElementById('carousel-track');
+    const prev    = document.getElementById('carousel-prev');
+    const next    = document.getElementById('carousel-next');
+    const dotsEl  = document.getElementById('carousel-dots');
+    const cards   = track.querySelectorAll(':scope > div');
+    const total   = cards.length;
+    let current   = 0;
+
+    function cardWidth() {
+      return cards[0].offsetWidth + 16; // card + gap-4 (16px)
+    }
+
+    function visibleCount() {
+      return Math.floor(track.parentElement.offsetWidth / cardWidth()) || 1;
+    }
+
+    function maxIndex() {
+      return Math.max(0, total - visibleCount());
+    }
+
+    // Build dots
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      const steps = maxIndex() + 1;
+      for (let i = 0; i < steps; i++) {
+        const d = document.createElement('button');
+        d.className = 'h-1.5 rounded-full transition-all duration-300 ' + (i === current ? 'w-6 bg-primary' : 'w-1.5 bg-white/20');
+        d.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function updateDots() {
+      const dots = dotsEl.querySelectorAll('button');
+      dots.forEach((d, i) => {
+        d.className = 'h-1.5 rounded-full transition-all duration-300 ' + (i === current ? 'w-6 bg-primary' : 'w-1.5 bg-white/20');
+      });
+    }
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(idx, maxIndex()));
+      track.style.transform = `translateX(-${current * cardWidth()}px)`;
+      updateDots();
+      prev.style.opacity = current === 0 ? '0.35' : '1';
+      next.style.opacity = current === maxIndex() ? '0.35' : '1';
+    }
+
+    prev.addEventListener('click', () => goTo(current - 1));
+    next.addEventListener('click', () => goTo(current + 1));
+
+    // Touch / swipe support
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > 40) goTo(current + (dx > 0 ? 1 : -1));
+    });
+
+    // Init
+    buildDots();
+    goTo(0);
+    window.addEventListener('resize', () => { buildDots(); goTo(Math.min(current, maxIndex())); });
+  })();
+</script>
+
+<!-- ══════════════════════════════════════════════════════════
      SURVEY MODAL
 ═══════════════════════════════════════════════════════════ -->
 <div id="survey-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeSurveyModal()">

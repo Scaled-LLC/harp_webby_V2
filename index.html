@@ -1249,8 +1249,8 @@ fbq('track', 'PageView');
           submitted_at: new Date().toISOString()
         })
       })
-      .then(() => { window.location.href = REDIRECT_URL + '?email=' + encodeURIComponent(email); })
-      .catch(() => { window.location.href = REDIRECT_URL + '?email=' + encodeURIComponent(email); })
+      .then(() => { window.location.href = REDIRECT_URL; })
+      .catch(() => { window.location.href = REDIRECT_URL; })
       .finally(() => { submitBtn.innerHTML = originalHTML; submitBtn.disabled = false; });
     });
 
@@ -1326,7 +1326,7 @@ fbq('track', 'PageView');
           referrer: document.referrer || '',
           submitted_at: new Date().toISOString()
         })
-      }).then(()=>{ window.location.href=REDIRECT_URL+'?email='+encodeURIComponent(em); }).catch(()=>{ window.location.href=REDIRECT_URL+'?email='+encodeURIComponent(em); })
+      }).then(()=>{ window.location.href=REDIRECT_URL; }).catch(()=>{ window.location.href=REDIRECT_URL; })
         .finally(()=>{ mBtn.innerHTML=orig; mBtn.disabled=false; });
     });
     const mConsentEl = document.getElementById('modal-sms_consent');

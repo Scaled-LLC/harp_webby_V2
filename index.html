@@ -1114,6 +1114,10 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
     const el = document.getElementById(id);
     if (el) el.value = value;
   }
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? (el.value || '') : '';
+  }
 
   setIfPresent('utm_source', utmData.utm_source);
   setIfPresent('utm_medium', utmData.utm_medium);
@@ -1237,18 +1241,22 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
           last_name:    lastName,
           email:        email,
           phone:        iti ? iti.getNumber() : phoneInput.value.trim(),
-          utm_source:   document.getElementById('utm_source').value,
-          utm_medium:   document.getElementById('utm_medium').value,
-          utm_campaign: document.getElementById('utm_campaign').value,
-          utm_content:  document.getElementById('utm_content').value,
+          utm_source:   getVal('utm_source'),
+          utm_medium:   getVal('utm_medium'),
+          utm_campaign: getVal('utm_campaign'),
+          utm_content:  getVal('utm_content'),
           landing_page: window.location.href,
           referrer:     document.referrer || '',
           submitted_at: new Date().toISOString()
         })
       })
-      .then(() => { window.location.href = REDIRECT_URL; })
-      .catch(() => { window.location.href = REDIRECT_URL; })
-      .finally(() => { submitBtn.innerHTML = originalHTML; submitBtn.disabled = false; });
+      .then(function() {
+        // Short delay so Zapier receives the POST before page unload (avoids request abort)
+        return new Promise(function(r) { setTimeout(r, 450); });
+      })
+      .then(function() { window.location.href = REDIRECT_URL; })
+      .catch(function() { window.location.href = REDIRECT_URL; })
+      .finally(function() { submitBtn.innerHTML = originalHTML; submitBtn.disabled = false; });
     });
 
     const consentEl = document.getElementById('sms_consent');
@@ -1315,16 +1323,18 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
           last_name: ln,
           email: em,
           phone: miti ? miti.getNumber() : mp.value.trim(),
-          utm_source: document.getElementById('modal_utm_source').value,
-          utm_medium: document.getElementById('modal_utm_medium').value,
-          utm_campaign: document.getElementById('modal_utm_campaign').value,
-          utm_content: document.getElementById('modal_utm_content').value,
+          utm_source: getVal('modal_utm_source'),
+          utm_medium: getVal('modal_utm_medium'),
+          utm_campaign: getVal('modal_utm_campaign'),
+          utm_content: getVal('modal_utm_content'),
           landing_page: window.location.href,
           referrer: document.referrer || '',
           submitted_at: new Date().toISOString()
         })
-      }).then(()=>{ window.location.href=REDIRECT_URL; }).catch(()=>{ window.location.href=REDIRECT_URL; })
-        .finally(()=>{ mBtn.innerHTML=orig; mBtn.disabled=false; });
+      }).then(function(){ return new Promise(function(r){ setTimeout(r, 450); }); })
+        .then(function(){ window.location.href=REDIRECT_URL; })
+        .catch(function(){ window.location.href=REDIRECT_URL; })
+        .finally(function(){ mBtn.innerHTML=orig; mBtn.disabled=false; });
     });
     const mConsentEl = document.getElementById('modal-sms_consent');
     const mConsentErr = document.getElementById('modal-consent-error');

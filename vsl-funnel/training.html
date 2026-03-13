@@ -291,6 +291,8 @@
             mode: "no-cors",
             body: JSON.stringify(payload)
           });
+          // Short delay so Zapier receives the POST before redirect (avoids request abort)
+          await new Promise((r) => setTimeout(r, 450));
         }
       } catch (err) {
         // Intentionally continue to next page to avoid funnel drop-off.

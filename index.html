@@ -121,6 +121,25 @@
       transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    /* Mobile FPS profile: remove continuous decorative animations and expensive backdrop blur. */
+    .btn-glow,
+    .cta-btn,
+    .timer-card,
+    .timer-digit,
+    .animate-ping,
+    .animate-pulse {
+      animation: none !important;
+    }
+    .backdrop-blur-xl,
+    .backdrop-blur-md,
+    .backdrop-blur-sm {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .benefits-glass {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
   }
 
   /* Bonus card strikethrough animation */
@@ -933,6 +952,122 @@
   });
   // #endregion
 
+  // #region agent log
+  (function () {
+    const dev = {
+      ua: navigator.userAgent.slice(0, 140),
+      hc: navigator.hardwareConcurrency || null,
+      mem: navigator.deviceMemory || null,
+      dpr: window.devicePixelRatio || null,
+      vw: window.innerWidth,
+      vh: window.innerHeight
+    };
+    _dbg({
+      sessionId:'561fe4',
+      runId:'fps-pass-1',
+      hypothesisId:'H6',
+      location:'index.html:perf:init',
+      message:'Device perf baseline',
+      data: dev,
+      timestamp: Date.now()
+    });
+
+    const animated = Array.from(document.querySelectorAll('*')).filter(el => {
+      const cs = getComputedStyle(el);
+      return cs.animationName && cs.animationName !== 'none';
+    }).slice(0, 25).map(el => ({
+      tag: el.tagName,
+      id: el.id || null,
+      cls: (el.className || '').toString().slice(0, 90),
+      anim: getComputedStyle(el).animationName
+    }));
+    _dbg({
+      sessionId:'561fe4',
+      runId:'fps-pass-1',
+      hypothesisId:'H7',
+      location:'index.html:perf:animated-nodes',
+      message:'Animated elements snapshot',
+      data:{ count: animated.length, sample: animated },
+      timestamp: Date.now()
+    });
+
+    let longTasks = 0;
+    let maxLongTask = 0;
+    if ('PerformanceObserver' in window) {
+      try {
+        const po = new PerformanceObserver(list => {
+          for (const e of list.getEntries()) {
+            longTasks++;
+            if (e.duration > maxLongTask) maxLongTask = e.duration;
+          }
+        });
+        po.observe({ type: 'longtask', buffered: true });
+      } catch (_) {}
+    }
+
+    let frames = 0;
+    let dropped = 0;
+    let maxDelta = 0;
+    let last = 0;
+    const start = performance.now();
+    function fpsProbe(ts) {
+      if (!last) last = ts;
+      const d = ts - last;
+      last = ts;
+      frames++;
+      if (d > 24) dropped++;
+      if (d > maxDelta) maxDelta = d;
+      if (ts - start < 5000) {
+        requestAnimationFrame(fpsProbe);
+      } else {
+        _dbg({
+          sessionId:'561fe4',
+          runId:'fps-pass-1',
+          hypothesisId:'H8',
+          location:'index.html:perf:raf-5s',
+          message:'RAF pacing over first 5s',
+          data:{
+            frames,
+            droppedFramesEstimate: dropped,
+            maxDeltaMs: Math.round(maxDelta * 100) / 100,
+            longTasks,
+            maxLongTaskMs: Math.round(maxLongTask * 100) / 100
+          },
+          timestamp: Date.now()
+        });
+      }
+    }
+    requestAnimationFrame(fpsProbe);
+
+    let scrollTicks = 0;
+    let maxScrollCost = 0;
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const now = performance.now();
+      const delta = now - (lastScroll || now);
+      lastScroll = now;
+      scrollTicks++;
+      if (delta > maxScrollCost) maxScrollCost = delta;
+    }, { passive: true });
+    function scrollProbe(ts) {
+      if (ts - start < 5200) {
+        requestAnimationFrame(scrollProbe);
+        return;
+      }
+      _dbg({
+        sessionId:'561fe4',
+        runId:'fps-pass-1',
+        hypothesisId:'H9',
+        location:'index.html:perf:scroll-5s',
+        message:'Scroll event cadence over first 5s',
+        data:{ scrollTicks, maxGapMs: Math.round(maxScrollCost * 100) / 100, scrollY: Math.round(window.scrollY) },
+        timestamp: Date.now()
+      });
+    }
+    requestAnimationFrame(scrollProbe);
+  })();
+  // #endregion
+
   function getWebinarDate() {
     const now = new Date();
     const day = now.getDay();
@@ -963,6 +1098,7 @@
     document.getElementById('cd-hours').textContent   = pad(Math.floor((diff % 86400000) / 3600000));
     document.getElementById('cd-minutes').textContent = pad(Math.floor((diff % 3600000) / 60000));
     secEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    if (window.matchMedia('(max-width: 768px)').matches) return;
     secEl.classList.remove('tick');
     void secEl.offsetWidth;
     secEl.classList.add('tick');

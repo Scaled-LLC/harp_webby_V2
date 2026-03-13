@@ -99,6 +99,16 @@
     will-change: auto;
   }
 
+  @media (max-width: 768px) {
+    .reveal {
+      filter: blur(8px);
+      transform: translateY(8px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
   /* Gradient text highlight */
   .text-gradient {
     background: linear-gradient(90deg, #e8c97a 0%, #C5A059 45%, #a8863a 100%);
@@ -860,7 +870,13 @@
   if (d3) d3.textContent = fmt;
 
   const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' });
   reveals.forEach(el => obs.observe(el));
 
   // ── Parse email from URL param ────────────────────────────

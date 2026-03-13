@@ -114,6 +114,16 @@
     will-change: auto;
   }
 
+  @media (max-width: 768px) {
+    .reveal {
+      filter: blur(8px);
+      transform: translateY(8px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
   /* Bonus card strikethrough animation */
   .bonus-strike-wrap { opacity: 0; transition: opacity 0.1s; }
   .bonus-strike-wrap.visible { opacity: 1; }
@@ -937,7 +947,13 @@
   setInterval(updateTimer, 1000);
 
   const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' });
   reveals.forEach(el => obs.observe(el));
 
   // ── Bonus card count-up ───────────────────────────────────
@@ -951,51 +967,53 @@
         cardObs.disconnect();
         const target = 1497;
         const duration = 1800;
-        const step = 16;
-        const steps = duration / step;
-        const increment = target / steps;
-        let current = 0;
+        const start = performance.now();
         const counter = document.getElementById('bonus-counter');
-        const timer = setInterval(() => {
-          current = Math.min(current + increment, target);
-          counter.textContent = Math.floor(current).toLocaleString();
-          if (current >= target) {
-            clearInterval(timer);
-            counter.textContent = '1,497';
-            // Strikethrough
-            const strike = document.getElementById('bonus-strike');
-            strike.classList.add('visible');
-            requestAnimationFrame(() => {
-              strike.querySelector('.bonus-strike-line').classList.add('active');
-            });
-            // Expand reveal after strike completes
-            setTimeout(() => {
-              const reveal = document.getElementById('bonus-reveal');
-              reveal.style.gridTemplateRows = '1fr';
-
-              // Once card finishes expanding, remove overflow:hidden so glow is unclipped
-              reveal.addEventListener('transitionend', function onDone(e) {
-                if (e.propertyName !== 'grid-template-rows') return;
-                reveal.style.overflow = 'visible';
-                reveal.removeEventListener('transitionend', onDone);
-              });
-
-              // Stamp in "FREE" text mid-expansion
-              setTimeout(() => {
-                const freeText = document.getElementById('bonus-free-text');
-                freeText.style.opacity = '1';
-                freeText.style.transform = 'scale(1)';
-              }, 280);
-
-              // Fade in CTA after text settles
-              setTimeout(() => {
-                const ctaWrap = document.getElementById('bonus-cta-wrap');
-                ctaWrap.style.opacity = '1';
-                ctaWrap.style.transform = 'translateY(0)';
-              }, 520);
-            }, 480);
+        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        function animateCounter(now) {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / duration);
+          const value = Math.floor(target * easeOutCubic(progress));
+          counter.textContent = value.toLocaleString();
+          if (progress < 1) {
+            requestAnimationFrame(animateCounter);
+            return;
           }
-        }, step);
+          counter.textContent = '1,497';
+          // Strikethrough
+          const strike = document.getElementById('bonus-strike');
+          strike.classList.add('visible');
+          requestAnimationFrame(() => {
+            strike.querySelector('.bonus-strike-line').classList.add('active');
+          });
+          // Expand reveal after strike completes
+          setTimeout(() => {
+            const reveal = document.getElementById('bonus-reveal');
+            reveal.style.gridTemplateRows = '1fr';
+
+            // Once card finishes expanding, remove overflow:hidden so glow is unclipped
+            reveal.addEventListener('transitionend', function onDone(e) {
+              if (e.propertyName !== 'grid-template-rows') return;
+              reveal.style.overflow = 'visible';
+              reveal.removeEventListener('transitionend', onDone);
+            });
+
+            // Stamp in "FREE" text mid-expansion
+            setTimeout(() => {
+              const freeText = document.getElementById('bonus-free-text');
+              freeText.style.opacity = '1';
+              freeText.style.transform = 'scale(1)';
+            }, 280);
+
+            // Fade in CTA after text settles
+            setTimeout(() => {
+              const ctaWrap = document.getElementById('bonus-cta-wrap');
+              ctaWrap.style.opacity = '1';
+              ctaWrap.style.transform = 'translateY(0)';
+            }, 520);
+          }, 480);
+        }
+        requestAnimationFrame(animateCounter);
       }
     }, { threshold: 0.4 });
     cardObs.observe(card);

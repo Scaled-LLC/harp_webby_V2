@@ -877,83 +877,6 @@
 </footer>
 
 <script>
-  // #region agent log
-  function _dbgC(payload) {
-    fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
-      body:JSON.stringify(payload)
-    }).catch(()=>{});
-  }
-  (function () {
-    const dev = {
-      ua: navigator.userAgent.slice(0, 140),
-      hc: navigator.hardwareConcurrency || null,
-      mem: navigator.deviceMemory || null,
-      dpr: window.devicePixelRatio || null,
-      vw: window.innerWidth,
-      vh: window.innerHeight
-    };
-    _dbgC({
-      sessionId:'561fe4',
-      runId:'fps-pass-1',
-      hypothesisId:'H10',
-      location:'confirmation.html:perf:init',
-      message:'Confirmation device perf baseline',
-      data: dev,
-      timestamp: Date.now()
-    });
-
-    let longTasks = 0;
-    let maxLongTask = 0;
-    if ('PerformanceObserver' in window) {
-      try {
-        const po = new PerformanceObserver(list => {
-          for (const e of list.getEntries()) {
-            longTasks++;
-            if (e.duration > maxLongTask) maxLongTask = e.duration;
-          }
-        });
-        po.observe({ type: 'longtask', buffered: true });
-      } catch (_) {}
-    }
-
-    let frames = 0;
-    let dropped = 0;
-    let maxDelta = 0;
-    let last = 0;
-    const start = performance.now();
-    function fpsProbe(ts) {
-      if (!last) last = ts;
-      const d = ts - last;
-      last = ts;
-      frames++;
-      if (d > 24) dropped++;
-      if (d > maxDelta) maxDelta = d;
-      if (ts - start < 5000) {
-        requestAnimationFrame(fpsProbe);
-        return;
-      }
-      _dbgC({
-        sessionId:'561fe4',
-        runId:'fps-pass-1',
-        hypothesisId:'H11',
-        location:'confirmation.html:perf:raf-5s',
-        message:'Confirmation RAF pacing over first 5s',
-        data:{
-          frames,
-          droppedFramesEstimate: dropped,
-          maxDeltaMs: Math.round(maxDelta * 100) / 100,
-          longTasks,
-          maxLongTaskMs: Math.round(maxLongTask * 100) / 100
-        },
-        timestamp: Date.now()
-      });
-    }
-    requestAnimationFrame(fpsProbe);
-  })();
-  // #endregion
-
   function getWebinarDate() {
     const now = new Date();
     const day = now.getDay();
@@ -974,55 +897,13 @@
   if (d3) d3.textContent = fmt;
 
   const reveals = document.querySelectorAll('.reveal');
-  let _confirmRevealLogCount = 0;
   const _isMobileReveal = window.matchMedia('(max-width: 768px)').matches;
   if (_isMobileReveal) {
     reveals.forEach(el => el.classList.add('visible'));
-    // #region agent log
-    fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
-      body:JSON.stringify({
-        sessionId:'561fe4',
-        runId:'post-fix-2',
-        hypothesisId:'H13',
-        location:'confirmation.html:reveal:mobile-bypass',
-        message:'Confirmation mobile reveal bypass applied',
-        data:{ revealCount: reveals.length },
-        timestamp: Date.now()
-      })
-    }).catch(()=>{});
-    // #endregion
   }
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      if (_confirmRevealLogCount < 8) {
-        // #region agent log
-        fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
-          method:'POST',
-          headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
-          body:JSON.stringify({
-            sessionId:'561fe4',
-            runId:'rerun-1',
-            hypothesisId:'H5',
-            location:'confirmation.html:reveal:observer',
-            message:'Confirmation reveal became visible',
-            data:{
-              tag: entry.target.tagName,
-              id: entry.target.id || null,
-              className: (entry.target.className || '').toString().slice(0,120),
-              ratio: entry.intersectionRatio,
-              top: Math.round(entry.boundingClientRect.top),
-              vh: window.innerHeight,
-              scrollY: Math.round(window.scrollY)
-            },
-            timestamp: Date.now()
-          })
-        }).catch(()=>{});
-        // #endregion
-        _confirmRevealLogCount++;
-      }
       entry.target.classList.add('visible');
       obs.unobserve(entry.target);
     });

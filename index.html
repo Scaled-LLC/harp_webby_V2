@@ -944,147 +944,6 @@
 </footer>
 
 <script>
-  // #region agent log
-  function _dbg(payload) {
-    fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
-      body:JSON.stringify(payload)
-    }).catch(()=>{});
-  }
-  _dbg({
-    sessionId:'561fe4',
-    runId:'rerun-1',
-    hypothesisId:'H1',
-    location:'index.html:script:init',
-    message:'Initial viewport/reveal baseline',
-    data:{
-      path: location.pathname,
-      revealCount: document.querySelectorAll('.reveal').length,
-      innerWidth: window.innerWidth,
-      innerHeight: window.innerHeight,
-      scrollY: window.scrollY
-    },
-    timestamp: Date.now()
-  });
-  // #endregion
-
-  // #region agent log
-  (function () {
-    const dev = {
-      ua: navigator.userAgent.slice(0, 140),
-      hc: navigator.hardwareConcurrency || null,
-      mem: navigator.deviceMemory || null,
-      dpr: window.devicePixelRatio || null,
-      vw: window.innerWidth,
-      vh: window.innerHeight
-    };
-    _dbg({
-      sessionId:'561fe4',
-      runId:'fps-pass-1',
-      hypothesisId:'H6',
-      location:'index.html:perf:init',
-      message:'Device perf baseline',
-      data: dev,
-      timestamp: Date.now()
-    });
-
-    const animated = Array.from(document.querySelectorAll('*')).filter(el => {
-      const cs = getComputedStyle(el);
-      return cs.animationName && cs.animationName !== 'none';
-    }).slice(0, 25).map(el => ({
-      tag: el.tagName,
-      id: el.id || null,
-      cls: (el.className || '').toString().slice(0, 90),
-      anim: getComputedStyle(el).animationName
-    }));
-    _dbg({
-      sessionId:'561fe4',
-      runId:'fps-pass-1',
-      hypothesisId:'H7',
-      location:'index.html:perf:animated-nodes',
-      message:'Animated elements snapshot',
-      data:{ count: animated.length, sample: animated },
-      timestamp: Date.now()
-    });
-
-    let longTasks = 0;
-    let maxLongTask = 0;
-    if ('PerformanceObserver' in window) {
-      try {
-        const po = new PerformanceObserver(list => {
-          for (const e of list.getEntries()) {
-            longTasks++;
-            if (e.duration > maxLongTask) maxLongTask = e.duration;
-          }
-        });
-        po.observe({ type: 'longtask', buffered: true });
-      } catch (_) {}
-    }
-
-    let frames = 0;
-    let dropped = 0;
-    let maxDelta = 0;
-    let last = 0;
-    const start = performance.now();
-    function fpsProbe(ts) {
-      if (!last) last = ts;
-      const d = ts - last;
-      last = ts;
-      frames++;
-      if (d > 24) dropped++;
-      if (d > maxDelta) maxDelta = d;
-      if (ts - start < 5000) {
-        requestAnimationFrame(fpsProbe);
-      } else {
-        _dbg({
-          sessionId:'561fe4',
-          runId:'fps-pass-1',
-          hypothesisId:'H8',
-          location:'index.html:perf:raf-5s',
-          message:'RAF pacing over first 5s',
-          data:{
-            frames,
-            droppedFramesEstimate: dropped,
-            maxDeltaMs: Math.round(maxDelta * 100) / 100,
-            longTasks,
-            maxLongTaskMs: Math.round(maxLongTask * 100) / 100
-          },
-          timestamp: Date.now()
-        });
-      }
-    }
-    requestAnimationFrame(fpsProbe);
-
-    let scrollTicks = 0;
-    let maxScrollCost = 0;
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const now = performance.now();
-      const delta = now - (lastScroll || now);
-      lastScroll = now;
-      scrollTicks++;
-      if (delta > maxScrollCost) maxScrollCost = delta;
-    }, { passive: true });
-    function scrollProbe(ts) {
-      if (ts - start < 5200) {
-        requestAnimationFrame(scrollProbe);
-        return;
-      }
-      _dbg({
-        sessionId:'561fe4',
-        runId:'fps-pass-1',
-        hypothesisId:'H9',
-        location:'index.html:perf:scroll-5s',
-        message:'Scroll event cadence over first 5s',
-        data:{ scrollTicks, maxGapMs: Math.round(maxScrollCost * 100) / 100, scrollY: Math.round(window.scrollY) },
-        timestamp: Date.now()
-      });
-    }
-    requestAnimationFrame(scrollProbe);
-  })();
-  // #endregion
-
   function getWebinarDate() {
     const now = new Date();
     const day = now.getDay();
@@ -1124,47 +983,13 @@
   setInterval(updateTimer, 1000);
 
   const reveals = document.querySelectorAll('.reveal');
-  let _revealLogCount = 0;
   const _isMobile = window.matchMedia('(max-width: 768px)').matches;
   if (_isMobile) {
     reveals.forEach(el => el.classList.add('visible'));
-    // #region agent log
-    _dbg({
-      sessionId:'561fe4',
-      runId:'post-fix-2',
-      hypothesisId:'H12',
-      location:'index.html:reveal:mobile-bypass',
-      message:'Mobile reveal bypass applied',
-      data:{ revealCount: reveals.length },
-      timestamp: Date.now()
-    });
-    // #endregion
   }
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      if (_revealLogCount < 8) {
-        // #region agent log
-        _dbg({
-          sessionId:'561fe4',
-          runId:'rerun-1',
-          hypothesisId:'H2',
-          location:'index.html:reveal:observer',
-          message:'Reveal became visible',
-          data:{
-            tag: entry.target.tagName,
-            id: entry.target.id || null,
-            className: (entry.target.className || '').toString().slice(0,120),
-            ratio: entry.intersectionRatio,
-            top: Math.round(entry.boundingClientRect.top),
-            vh: window.innerHeight,
-            scrollY: Math.round(window.scrollY)
-          },
-          timestamp: Date.now()
-        });
-        // #endregion
-        _revealLogCount++;
-      }
       entry.target.classList.add('visible');
       obs.unobserve(entry.target);
     });
@@ -1191,17 +1016,6 @@
       const ctaWrap = document.getElementById('bonus-cta-wrap');
       ctaWrap.style.opacity = '1';
       ctaWrap.style.transform = 'translateY(0)';
-      // #region agent log
-      _dbg({
-        sessionId:'561fe4',
-        runId:'post-fix-4',
-        hypothesisId:'H15',
-        location:'index.html:bonus:mobile-static-immediate',
-        message:'Mobile bonus static mode rendered immediately',
-        data:{ finalValue: counter.textContent },
-        timestamp: Date.now()
-      });
-      // #endregion
       return;
     }
     let triggered = false;
@@ -1213,52 +1027,16 @@
         const duration = 2100;
         const start = performance.now();
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-        let _frameCount = 0;
-        let _lastNow = 0;
         function animateCounter(now) {
-          if (!_lastNow) _lastNow = now;
-          const frameDelta = now - _lastNow;
-          _lastNow = now;
           const elapsed = now - start;
           const progress = Math.min(1, elapsed / duration);
           const value = Math.floor(target * easeOutCubic(progress));
           counter.textContent = value.toLocaleString();
-          if (_frameCount < 10) {
-            // #region agent log
-            _dbg({
-              sessionId:'561fe4',
-              runId:'rerun-1',
-              hypothesisId:'H3',
-              location:'index.html:bonus:raf',
-              message:'Bonus count frame',
-              data:{
-                frame: _frameCount,
-                frameDelta: Math.round(frameDelta * 100) / 100,
-                elapsed: Math.round(elapsed),
-                progress: Math.round(progress * 1000) / 1000,
-                value
-              },
-              timestamp: Date.now()
-            });
-            // #endregion
-          }
-          _frameCount++;
           if (progress < 1) {
             requestAnimationFrame(animateCounter);
             return;
           }
           counter.textContent = '1,497';
-          // #region agent log
-          _dbg({
-            sessionId:'561fe4',
-            runId:'rerun-1',
-            hypothesisId:'H4',
-            location:'index.html:bonus:complete',
-            message:'Bonus count completed',
-            data:{ duration, finalValue: counter.textContent },
-            timestamp: Date.now()
-          });
-          // #endregion
           // Strikethrough
           const strike = document.getElementById('bonus-strike');
           strike.classList.add('visible');

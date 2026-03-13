@@ -29,6 +29,8 @@
 </script>
 <style>
   body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+  img, video, svg { max-width: 100%; height: auto; }
 
   /* Prevent iOS zoom on input focus */
   input, select, textarea { font-size: 16px !important; }
@@ -112,6 +114,11 @@
     border-color: rgba(197,160,89,0.30) !important;
   }
 
+  @media (hover: none) {
+    .card-hover:hover { transform: none; box-shadow: none; }
+    .cta-btn:hover { transform: none; }
+  }
+
   /* FAQ smooth accordion */
   .faq-arrow { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
   details.is-open summary .faq-arrow { transform: rotate(180deg); }
@@ -128,9 +135,9 @@
 
 <!-- ── NAV ──────────────────────────────────────────────── -->
 <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-xl">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
     <div class="flex items-center">
-      <img src="assets/Harp_Logo_tsp.png" alt="Harp Media Company" class="h-10 w-auto" style="filter:invert(1);"/>
+      <img src="assets/Harp_Logo_tsp.png" alt="Harp Media Company" class="h-8 sm:h-10 w-auto" style="filter:invert(1);"/>
     </div>
     <div class="flex items-center gap-3">
       <button onclick="document.getElementById('action-steps').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">
@@ -152,7 +159,7 @@
   <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(to top, rgba(28,24,22,0.97) 0%, rgba(28,24,22,0.45) 55%, rgba(28,24,22,0.65) 100%), url('assets/thankyoupage_bg.png'); background-size: cover; background-position: center top;"></div>
   <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/8 rounded-full blur-3xl pointer-events-none"></div>
 
-  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-12 sm:py-20 md:py-28">
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-28">
     <div class="max-w-3xl">
       <!-- Confirmed badge -->
       <div class="fade-in-up inline-flex items-center gap-2.5 bg-green-500/15 border border-green-500/25 px-4 py-2 rounded-full mb-7 backdrop-blur-md">
@@ -203,7 +210,7 @@
 <section class="py-12 sm:py-16 bg-black/20 relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -right-24 pointer-events-none"></div>
   <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] -bottom-20 -left-20 pointer-events-none"></div>
-  <div class="max-w-4xl mx-auto px-5 sm:px-6">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
     <div class="text-center mb-6">
       <div class="inline-flex items-center gap-2.5 bg-primary/10 border border-primary/30 px-4 py-2 rounded-full mb-4">
         <span class="size-2 rounded-full bg-primary animate-pulse flex-shrink-0"></span>
@@ -224,7 +231,7 @@
 <!-- ── DON'T FORGET TO ────────────────────────────────────── -->
 <div class="bg-black/20 border-b border-white/8 relative">
   <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] top-1/2 -translate-y-1/2 -right-20 pointer-events-none"></div>
-  <div class="max-w-5xl mx-auto px-6 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
     <h2 class="text-2xl font-black text-white mb-6">Don't Forget <span class="text-gradient">To:</span></h2>
     <div class="grid sm:grid-cols-2 gap-5">
       <!-- Mark Calendar -->
@@ -265,7 +272,7 @@
 ═══════════════════════════════════════════════════════════ -->
 <section class="py-12 sm:py-16 reveal relative" id="action-steps">
   <div class="absolute w-[450px] h-[450px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] top-0 left-1/2 -translate-x-1/2 pointer-events-none"></div>
-  <div class="max-w-5xl mx-auto px-6">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <h2 class="text-2xl font-black text-white mb-2">Your <span class="text-gradient">Action Plan</span></h2>
     <p class="text-zinc-400 mb-8 font-light">Three things. That's it. Do these before Sunday.</p>
 
@@ -332,7 +339,7 @@
 <section class="py-12 sm:py-16 bg-black/20 reveal relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.06] blur-[120px] -top-20 -left-24 pointer-events-none"></div>
   <div class="absolute w-[400px] h-[400px] rounded-full bg-[#C5A059] opacity-[0.04] blur-[100px] -bottom-20 -right-20 pointer-events-none"></div>
-  <div class="max-w-5xl mx-auto px-6">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <h2 class="text-2xl font-black text-white mb-2">Got Questions? I Got <span class="text-gradient">Answers.</span></h2>
     <p class="text-zinc-400 mb-10 font-light">Watch Alex answer the most common questions directly.</p>
 
@@ -476,7 +483,7 @@
 <section class="py-12 sm:py-16 bg-zinc-950/50 reveal relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -left-24 pointer-events-none"></div>
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -bottom-24 -right-24 pointer-events-none"></div>
-  <div class="max-w-5xl mx-auto px-6">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <h2 class="text-2xl font-black text-white mb-2">Real <span class="text-gradient">Results</span></h2>
     <p class="text-zinc-400 mb-8 font-light">See who else made the smart move.</p>
 
@@ -573,7 +580,7 @@
 <section class="py-12 sm:py-16 bg-black/20 relative">
   <div class="absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -right-24 pointer-events-none"></div>
 
-  <div class="max-w-5xl mx-auto px-5 sm:px-6">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="mb-6 sm:mb-8">
       <h2 class="text-2xl font-black text-white">More <span class="text-gradient">Proof.</span></h2>
       <p class="text-zinc-400 mt-1 text-sm font-light">Real results, straight from the feed.</p>
@@ -806,7 +813,7 @@
 </div>
 
 <!-- ── FOOTER ─────────────────────────────────────────────── -->
-<footer class="bg-background-dark py-16 px-6 border-t border-white/8">
+<footer class="bg-background-dark py-16 px-4 sm:px-6 border-t border-white/8">
   <div class="max-w-4xl mx-auto flex flex-col items-center gap-5 text-center">
     <img src="assets/Harp_Logo_tsp.png" alt="Harp Media Company" class="h-9 w-auto" style="filter:invert(1);"/>
     <div class="flex items-center gap-6 text-zinc-400">

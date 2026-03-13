@@ -840,44 +840,6 @@
 </footer>
 
 <script>
-  function _confirmOverflowCulprits() {
-    const vw = document.documentElement.clientWidth;
-    const nodes = Array.from(document.querySelectorAll('body *'));
-    const offenders = [];
-    for (const el of nodes) {
-      const r = el.getBoundingClientRect();
-      if (r.width > vw + 1 || r.left < -1 || r.right > vw + 1) {
-        offenders.push({
-          tag: el.tagName,
-          id: el.id || null,
-          cls: (el.className || '').toString().slice(0, 120),
-          left: Math.round(r.left),
-          right: Math.round(r.right),
-          width: Math.round(r.width),
-          vw
-        });
-      }
-      if (offenders.length >= 8) break;
-    }
-    return offenders;
-  }
-
-  // #region agent log
-  fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},body:JSON.stringify({sessionId:'561fe4',runId:'initial',hypothesisId:'H6',location:'confirmation.html:script:init',message:'Confirmation viewport baseline',data:{path:location.pathname,innerWidth:window.innerWidth,docClientWidth:document.documentElement.clientWidth,docScrollWidth:document.documentElement.scrollWidth,vvScale:window.visualViewport?window.visualViewport.scale:null,userAgent:navigator.userAgent.slice(0,120)},timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
-
-  // #region agent log
-  fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},body:JSON.stringify({sessionId:'561fe4',runId:'initial',hypothesisId:'H7',location:'confirmation.html:script:init',message:'Confirmation overflow culprits',data:{offenders:_confirmOverflowCulprits()},timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      // #region agent log
-      fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},body:JSON.stringify({sessionId:'561fe4',runId:'initial',hypothesisId:'H8',location:'confirmation.html:visualViewport.resize',message:'Confirmation visual viewport changed',data:{vvWidth:window.visualViewport.width,vvHeight:window.visualViewport.height,vvScale:window.visualViewport.scale,innerWidth:window.innerWidth,docScrollWidth:document.documentElement.scrollWidth},timestamp:Date.now()})}).catch(()=>{});
-      // #endregion
-    });
-  }
-
   function getWebinarDate() {
     const now = new Date();
     const day = now.getDay();

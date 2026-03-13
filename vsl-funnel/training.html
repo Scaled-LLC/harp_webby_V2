@@ -140,6 +140,14 @@
           Watch The Free Training Now
         </button>
 
+        <p class="text-[10px] text-center">
+          <a href="/terms" class="text-zinc-500 hover:text-primary underline transition-colors">Terms of Service</a>
+          <span class="text-zinc-700 mx-1">|</span>
+          <a href="/refund-policy" class="text-zinc-500 hover:text-primary underline transition-colors">Refund Policy</a>
+          <span class="text-zinc-700 mx-1">|</span>
+          <a href="/contact" class="text-zinc-500 hover:text-primary underline transition-colors">Contact</a>
+        </p>
+
         <div class="flex items-center justify-center gap-1.5">
           <span class="material-symbols-outlined text-[15px] text-green-500">lock</span>
           <span class="text-xs font-bold text-zinc-400 uppercase tracking-widest">Secure SSL Registration</span>
@@ -170,7 +178,7 @@
       if (el) el.value = params.get(k) || "";
     });
 
-    const WEBHOOK_URL = "YOUR_WEBHOOK_URL_HERE";
+    const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/14986572/uxz1d31/";
     const modal = document.getElementById("optin-modal");
     const phoneInput = document.getElementById("phone");
     const phoneError = document.getElementById("phone-error");
@@ -275,7 +283,7 @@
       };
 
       try {
-        if (WEBHOOK_URL && WEBHOOK_URL !== "YOUR_WEBHOOK_URL_HERE") {
+        if (WEBHOOK_URL) {
           await fetch(WEBHOOK_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -287,7 +295,6 @@
         // Intentionally continue to next page to avoid funnel drop-off.
       } finally {
         const next = new URL("/vsl-funnel/watch", window.location.origin);
-        next.searchParams.set("email", payload.email);
         utmKeys.forEach((key) => payload[key] && next.searchParams.set(key, payload[key]));
         window.location.href = next.toString();
         submitBtn.disabled = false;

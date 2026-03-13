@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/training", "destination": "/vsl-funnel/training" },
+    { "source": "/watch", "destination": "/vsl-funnel/watch" },
+    { "source": "/apply", "destination": "/vsl-funnel/apply" },
+    { "source": "/call-confirmed", "destination": "/vsl-funnel/call-confirmed" }
+  ]
 }

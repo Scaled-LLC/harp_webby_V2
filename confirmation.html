@@ -100,11 +100,16 @@
   }
 
   @media (max-width: 768px) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
     .reveal {
-      filter: blur(0px);
-      transform: translateY(6px);
-      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 1;
+      filter: none;
+      transform: none;
+      transition: none;
     }
     .btn-glow,
     .cta-btn,
@@ -117,6 +122,17 @@
     .backdrop-blur-sm {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
+    }
+    .fade-in-up,
+    .delay-1,
+    .delay-2,
+    .delay-3 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .card-hover {
+      transition: none !important;
     }
   }
 
@@ -959,6 +975,25 @@
 
   const reveals = document.querySelectorAll('.reveal');
   let _confirmRevealLogCount = 0;
+  const _isMobileReveal = window.matchMedia('(max-width: 768px)').matches;
+  if (_isMobileReveal) {
+    reveals.forEach(el => el.classList.add('visible'));
+    // #region agent log
+    fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
+      body:JSON.stringify({
+        sessionId:'561fe4',
+        runId:'post-fix-2',
+        hypothesisId:'H13',
+        location:'confirmation.html:reveal:mobile-bypass',
+        message:'Confirmation mobile reveal bypass applied',
+        data:{ revealCount: reveals.length },
+        timestamp: Date.now()
+      })
+    }).catch(()=>{});
+    // #endregion
+  }
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -992,7 +1027,7 @@
       obs.unobserve(entry.target);
     });
   }, { threshold: 0.01, rootMargin: '0px 0px 35% 0px' });
-  reveals.forEach(el => obs.observe(el));
+  if (!_isMobileReveal) reveals.forEach(el => obs.observe(el));
 
   // ── Parse email from URL param ────────────────────────────
   const _urlParams = new URLSearchParams(window.location.search);

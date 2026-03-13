@@ -115,11 +115,16 @@
   }
 
   @media (max-width: 768px) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
     .reveal {
-      filter: blur(0px);
-      transform: translateY(6px);
-      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 1;
+      filter: none;
+      transform: none;
+      transition: none;
     }
     /* Mobile FPS profile: remove continuous decorative animations and expensive backdrop blur. */
     .btn-glow,
@@ -139,6 +144,18 @@
     .benefits-glass {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
+    }
+    .fade-in-up,
+    .delay-1,
+    .delay-2,
+    .delay-3,
+    .delay-4 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .card-hover {
+      transition: none !important;
     }
   }
 
@@ -1108,6 +1125,21 @@
 
   const reveals = document.querySelectorAll('.reveal');
   let _revealLogCount = 0;
+  const _isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (_isMobile) {
+    reveals.forEach(el => el.classList.add('visible'));
+    // #region agent log
+    _dbg({
+      sessionId:'561fe4',
+      runId:'post-fix-2',
+      hypothesisId:'H12',
+      location:'index.html:reveal:mobile-bypass',
+      message:'Mobile reveal bypass applied',
+      data:{ revealCount: reveals.length },
+      timestamp: Date.now()
+    });
+    // #endregion
+  }
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -1137,12 +1169,41 @@
       obs.unobserve(entry.target);
     });
   }, { threshold: 0.01, rootMargin: '0px 0px 35% 0px' });
-  reveals.forEach(el => obs.observe(el));
+  if (!_isMobile) reveals.forEach(el => obs.observe(el));
 
   // ── Bonus card count-up ───────────────────────────────────
   (function() {
     const card = document.getElementById('bonus-card');
     if (!card) return;
+    const counter = document.getElementById('bonus-counter');
+    const isMobilePerf = window.matchMedia('(max-width: 768px)').matches;
+    if (isMobilePerf) {
+      counter.textContent = '1,497';
+      const strike = document.getElementById('bonus-strike');
+      strike.classList.add('visible');
+      strike.querySelector('.bonus-strike-line').classList.add('active');
+      const reveal = document.getElementById('bonus-reveal');
+      reveal.style.gridTemplateRows = '1fr';
+      reveal.style.overflow = 'visible';
+      const freeText = document.getElementById('bonus-free-text');
+      freeText.style.opacity = '1';
+      freeText.style.transform = 'scale(1)';
+      const ctaWrap = document.getElementById('bonus-cta-wrap');
+      ctaWrap.style.opacity = '1';
+      ctaWrap.style.transform = 'translateY(0)';
+      // #region agent log
+      _dbg({
+        sessionId:'561fe4',
+        runId:'post-fix-4',
+        hypothesisId:'H15',
+        location:'index.html:bonus:mobile-static-immediate',
+        message:'Mobile bonus static mode rendered immediately',
+        data:{ finalValue: counter.textContent },
+        timestamp: Date.now()
+      });
+      // #endregion
+      return;
+    }
     let triggered = false;
     const cardObs = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting && !triggered) {
@@ -1151,21 +1212,13 @@
         const target = 1497;
         const duration = 2100;
         const start = performance.now();
-        const counter = document.getElementById('bonus-counter');
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
         let _frameCount = 0;
         let _lastNow = 0;
-        let _lastPaint = 0;
         function animateCounter(now) {
           if (!_lastNow) _lastNow = now;
           const frameDelta = now - _lastNow;
           _lastNow = now;
-          // Paint at ~30fps on mobile to avoid jitter from dropped frames under heavy scroll/paint load.
-          if (now - _lastPaint < 33) {
-            requestAnimationFrame(animateCounter);
-            return;
-          }
-          _lastPaint = now;
           const elapsed = now - start;
           const progress = Math.min(1, elapsed / duration);
           const value = Math.floor(target * easeOutCubic(progress));

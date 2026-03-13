@@ -449,6 +449,10 @@ fbq('track', 'PageView');
               <span class="text-[11px] text-zinc-400 leading-relaxed">I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help.</span>
             </label>
             <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="consent-error">Please agree to receive SMS messages to continue.</span>
+            <input id="utm_source" name="utm_source" type="hidden"/>
+            <input id="utm_medium" name="utm_medium" type="hidden"/>
+            <input id="utm_campaign" name="utm_campaign" type="hidden"/>
+            <input id="utm_content" name="utm_content" type="hidden"/>
 
             <button id="submit-btn" type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-primary/20 uppercase tracking-wider">
               I'm In → Save My Spot
@@ -1099,8 +1103,24 @@ fbq('track', 'PageView');
   })();
 
   // ── Opt-In Form ──────────────────────────────────────────
-  const WEBHOOK_URL  = 'YOUR_WEBHOOK_URL_HERE'; // ← paste your company OS webhook here
+  const WEBHOOK_URL  = 'https://hooks.zapier.com/hooks/catch/14986572/uxz1d31/';
   const REDIRECT_URL = '/confirmation';
+  const queryParams = new URLSearchParams(window.location.search);
+  const utmData = {
+    utm_source: queryParams.get('utm_source') || '',
+    utm_medium: queryParams.get('utm_medium') || '',
+    utm_campaign: queryParams.get('utm_campaign') || '',
+    utm_content: queryParams.get('utm_content') || ''
+  };
+
+  document.getElementById('utm_source').value = utmData.utm_source;
+  document.getElementById('utm_medium').value = utmData.utm_medium;
+  document.getElementById('utm_campaign').value = utmData.utm_campaign;
+  document.getElementById('utm_content').value = utmData.utm_content;
+  document.getElementById('modal_utm_source').value = utmData.utm_source;
+  document.getElementById('modal_utm_medium').value = utmData.utm_medium;
+  document.getElementById('modal_utm_campaign').value = utmData.utm_campaign;
+  document.getElementById('modal_utm_content').value = utmData.utm_content;
 
   const phoneInput = document.getElementById('phone');
   const phoneError = document.getElementById('phone-error');
@@ -1210,6 +1230,12 @@ fbq('track', 'PageView');
           last_name:    lastName,
           email:        email,
           phone:        iti.getNumber(),
+          utm_source:   document.getElementById('utm_source').value,
+          utm_medium:   document.getElementById('utm_medium').value,
+          utm_campaign: document.getElementById('utm_campaign').value,
+          utm_content:  document.getElementById('utm_content').value,
+          landing_page: window.location.href,
+          referrer:     document.referrer || '',
           submitted_at: new Date().toISOString()
         })
       })
@@ -1269,7 +1295,19 @@ fbq('track', 'PageView');
       if (!mConsent || !mConsent.checked) { const ce = document.getElementById('modal-consent-error'); if(ce) ce.classList.remove('hidden'); mConsent?.focus(); return; }
       const orig = mBtn.innerHTML; mBtn.innerHTML='<span class="animate-pulse">Processing…</span>'; mBtn.disabled=true;
       fetch(WEBHOOK_URL,{ method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ first_name:fn, last_name:ln, email:em, phone:miti.getNumber(), submitted_at:new Date().toISOString() })
+        body: JSON.stringify({
+          first_name: fn,
+          last_name: ln,
+          email: em,
+          phone: miti.getNumber(),
+          utm_source: document.getElementById('modal_utm_source').value,
+          utm_medium: document.getElementById('modal_utm_medium').value,
+          utm_campaign: document.getElementById('modal_utm_campaign').value,
+          utm_content: document.getElementById('modal_utm_content').value,
+          landing_page: window.location.href,
+          referrer: document.referrer || '',
+          submitted_at: new Date().toISOString()
+        })
       }).then(()=>{ window.location.href=REDIRECT_URL+'?email='+encodeURIComponent(em); }).catch(()=>{ window.location.href=REDIRECT_URL+'?email='+encodeURIComponent(em); })
         .finally(()=>{ mBtn.innerHTML=orig; mBtn.disabled=false; });
     });
@@ -1337,6 +1375,10 @@ fbq('track', 'PageView');
           <span class="text-[11px] text-zinc-400 leading-relaxed">I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help.</span>
         </label>
         <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="modal-consent-error">Please agree to receive SMS messages to continue.</span>
+        <input id="modal_utm_source" name="utm_source" type="hidden"/>
+        <input id="modal_utm_medium" name="utm_medium" type="hidden"/>
+        <input id="modal_utm_campaign" name="utm_campaign" type="hidden"/>
+        <input id="modal_utm_content" name="utm_content" type="hidden"/>
 
         <button id="modal-submit-btn" type="submit" class="btn-glow cta-btn w-full font-black py-4 rounded-xl flex items-center justify-center gap-2 text-base mt-1 shadow-xl shadow-[#C5A059]/20 uppercase tracking-wider">
           I'm In → Save My Spot

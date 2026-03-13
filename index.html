@@ -116,11 +116,10 @@
 
   @media (max-width: 768px) {
     .reveal {
-      filter: blur(8px);
-      transform: translateY(8px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: blur(0px);
+      transform: translateY(6px);
+      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
@@ -909,6 +908,31 @@
 </footer>
 
 <script>
+  // #region agent log
+  function _dbg(payload) {
+    fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
+      body:JSON.stringify(payload)
+    }).catch(()=>{});
+  }
+  _dbg({
+    sessionId:'561fe4',
+    runId:'rerun-1',
+    hypothesisId:'H1',
+    location:'index.html:script:init',
+    message:'Initial viewport/reveal baseline',
+    data:{
+      path: location.pathname,
+      revealCount: document.querySelectorAll('.reveal').length,
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      scrollY: window.scrollY
+    },
+    timestamp: Date.now()
+  });
+  // #endregion
+
   function getWebinarDate() {
     const now = new Date();
     const day = now.getDay();
@@ -947,13 +971,36 @@
   setInterval(updateTimer, 1000);
 
   const reveals = document.querySelectorAll('.reveal');
+  let _revealLogCount = 0;
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
+      if (_revealLogCount < 8) {
+        // #region agent log
+        _dbg({
+          sessionId:'561fe4',
+          runId:'rerun-1',
+          hypothesisId:'H2',
+          location:'index.html:reveal:observer',
+          message:'Reveal became visible',
+          data:{
+            tag: entry.target.tagName,
+            id: entry.target.id || null,
+            className: (entry.target.className || '').toString().slice(0,120),
+            ratio: entry.intersectionRatio,
+            top: Math.round(entry.boundingClientRect.top),
+            vh: window.innerHeight,
+            scrollY: Math.round(window.scrollY)
+          },
+          timestamp: Date.now()
+        });
+        // #endregion
+        _revealLogCount++;
+      }
       entry.target.classList.add('visible');
       obs.unobserve(entry.target);
     });
-  }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 35% 0px' });
   reveals.forEach(el => obs.observe(el));
 
   // ── Bonus card count-up ───────────────────────────────────
@@ -966,20 +1013,63 @@
         triggered = true;
         cardObs.disconnect();
         const target = 1497;
-        const duration = 1800;
+        const duration = 2100;
         const start = performance.now();
         const counter = document.getElementById('bonus-counter');
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        let _frameCount = 0;
+        let _lastNow = 0;
+        let _lastPaint = 0;
         function animateCounter(now) {
+          if (!_lastNow) _lastNow = now;
+          const frameDelta = now - _lastNow;
+          _lastNow = now;
+          // Paint at ~30fps on mobile to avoid jitter from dropped frames under heavy scroll/paint load.
+          if (now - _lastPaint < 33) {
+            requestAnimationFrame(animateCounter);
+            return;
+          }
+          _lastPaint = now;
           const elapsed = now - start;
           const progress = Math.min(1, elapsed / duration);
           const value = Math.floor(target * easeOutCubic(progress));
           counter.textContent = value.toLocaleString();
+          if (_frameCount < 10) {
+            // #region agent log
+            _dbg({
+              sessionId:'561fe4',
+              runId:'rerun-1',
+              hypothesisId:'H3',
+              location:'index.html:bonus:raf',
+              message:'Bonus count frame',
+              data:{
+                frame: _frameCount,
+                frameDelta: Math.round(frameDelta * 100) / 100,
+                elapsed: Math.round(elapsed),
+                progress: Math.round(progress * 1000) / 1000,
+                value
+              },
+              timestamp: Date.now()
+            });
+            // #endregion
+          }
+          _frameCount++;
           if (progress < 1) {
             requestAnimationFrame(animateCounter);
             return;
           }
           counter.textContent = '1,497';
+          // #region agent log
+          _dbg({
+            sessionId:'561fe4',
+            runId:'rerun-1',
+            hypothesisId:'H4',
+            location:'index.html:bonus:complete',
+            message:'Bonus count completed',
+            data:{ duration, finalValue: counter.textContent },
+            timestamp: Date.now()
+          });
+          // #endregion
           // Strikethrough
           const strike = document.getElementById('bonus-strike');
           strike.classList.add('visible');

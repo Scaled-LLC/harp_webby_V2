@@ -101,11 +101,10 @@
 
   @media (max-width: 768px) {
     .reveal {
-      filter: blur(8px);
-      transform: translateY(8px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: blur(0px);
+      transform: translateY(6px);
+      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
@@ -870,13 +869,40 @@
   if (d3) d3.textContent = fmt;
 
   const reveals = document.querySelectorAll('.reveal');
+  let _confirmRevealLogCount = 0;
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
+      if (_confirmRevealLogCount < 8) {
+        // #region agent log
+        fetch('http://127.0.0.1:7916/ingest/3df8c24f-2588-4b65-b900-1a9c6ecadda0',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','X-Debug-Session-Id':'561fe4'},
+          body:JSON.stringify({
+            sessionId:'561fe4',
+            runId:'rerun-1',
+            hypothesisId:'H5',
+            location:'confirmation.html:reveal:observer',
+            message:'Confirmation reveal became visible',
+            data:{
+              tag: entry.target.tagName,
+              id: entry.target.id || null,
+              className: (entry.target.className || '').toString().slice(0,120),
+              ratio: entry.intersectionRatio,
+              top: Math.round(entry.boundingClientRect.top),
+              vh: window.innerHeight,
+              scrollY: Math.round(window.scrollY)
+            },
+            timestamp: Date.now()
+          })
+        }).catch(()=>{});
+        // #endregion
+        _confirmRevealLogCount++;
+      }
       entry.target.classList.add('visible');
       obs.unobserve(entry.target);
     });
-  }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 35% 0px' });
   reveals.forEach(el => obs.observe(el));
 
   // ── Parse email from URL param ────────────────────────────

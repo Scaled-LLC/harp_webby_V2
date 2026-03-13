@@ -2,6 +2,7 @@
 <html class="dark" lang="en">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" type="image/jpeg" href="/assets/harp_logo.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apply | The Harp Media Method</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
@@ -18,6 +19,24 @@
     };
   </script>
   <link rel="stylesheet" href="/vsl-funnel/theme.css" />
+  <style>
+    /* Desktop: constrain width like mobile for same compact, well-presented look */
+    @media (min-width: 640px) {
+      .apply-embed-section {
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+      }
+      .apply-embed-section .iclosed-widget,
+      .apply-embed-section .iclosed-widget iframe,
+      .apply-embed-section [class*="iclosed"] iframe,
+      .apply-embed-section iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-background-dark text-slate-100 font-display antialiased">
   <header class="sticky top-0 z-40 border-b border-white/10 bg-background-dark/80 backdrop-blur-xl">
@@ -29,7 +48,7 @@
 
   <main class="relative py-14 reveal">
     <div class="section-glow w-[560px] h-[560px] -top-40 left-1/2 -translate-x-1/2"></div>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <p class="text-center text-primary italic font-semibold mb-3">*Only for agency owners serious about scaling to $30K-$50K months*</p>
       <h1 class="text-center text-3xl sm:text-5xl font-black leading-tight mb-4">
         Apply to Join
@@ -40,14 +59,11 @@
         For agency owners ready to go from operator to CEO. Fill out the application and book your free scaling call.
       </p>
 
-      <section class="bg-zinc-900/90 border border-white/10 rounded-2xl p-4 sm:p-6">
-        <div class="placeholder-embed min-h-[560px]">
-          <div>
-            <p class="font-bold text-primary mb-2 uppercase tracking-wider text-xs">Application Form Embed Needed</p>
-            <p class="text-zinc-300 text-sm mb-2">Drop your Typeform/HighLevel/other application embed code here.</p>
-            <p class="small-note">After successful submit, redirect applicants to `/vsl-funnel/call-confirmed`.</p>
-          </div>
-        </div>
+      <section class="apply-embed-section bg-zinc-900/90 border border-white/10 rounded-2xl overflow-hidden p-4 sm:p-0">
+        <!-- iClosed inline widget begin -->
+        <div class="iclosed-widget" data-url="https://app.iclosed.io/e/harpmediamethod/harp-media-strategy-call" title="Harp Media Strategy Call" style="width: 100%; height: 620px"></div>
+        <script type="text/javascript" src="https://app.iclosed.io/assets/widget.js" async></script>
+        <!-- iClosed inline widget end -->
       </section>
     </div>
   </main>
@@ -66,5 +82,31 @@
     </div>
   </footer>
   <script src="/vsl-funnel/theme.js"></script>
+  <script>
+    (function() {
+      function forceEmbedWidth() {
+        var section = document.querySelector('.apply-embed-section');
+        if (!section) return;
+        var widget = section.querySelector('.iclosed-widget');
+        var iframes = section.querySelectorAll('iframe');
+        if (widget) {
+          widget.style.width = '100%';
+          widget.style.minWidth = '100%';
+          widget.style.maxWidth = 'none';
+        }
+        iframes.forEach(function(iframe) {
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('min-width', '100%', 'important');
+          iframe.style.setProperty('max-width', 'none', 'important');
+        });
+      }
+      forceEmbedWidth();
+      var mo = new MutationObserver(forceEmbedWidth);
+      var section = document.querySelector('.apply-embed-section');
+      if (section) mo.observe(section, { childList: true, subtree: true });
+      setTimeout(forceEmbedWidth, 500);
+      setTimeout(forceEmbedWidth, 1500);
+    })();
+  </script>
 </body>
 </html>

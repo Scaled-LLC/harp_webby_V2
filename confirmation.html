@@ -14,19 +14,17 @@
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];
-t=b.createElement(e);t.async=!0;
-t.src=v;
-s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}
-(window, document,'script',
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-
-fbq('init', '902716225847816');
+fbq('init', '921990207227172');
 fbq('track', 'PageView');
 </script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
+/></noscript>
 <!-- End Meta Pixel Code -->
 <!-- AddEvent script is loaded lazily on first modal open -->
 <script id="tailwind-config">
@@ -77,9 +75,11 @@ fbq('track', 'PageView');
   }
 
   html { scroll-behavior: smooth; }
-  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: #1c1816; }
   ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d9b96e; }
+  scrollbar-color: #C5A059 #1c1816;
 
   .cinematic-gradient {
     background: linear-gradient(180deg, rgba(28,24,22,0) 0%, rgba(28,24,22,0.85) 65%, rgba(28,24,22,1) 100%);
@@ -186,12 +186,16 @@ fbq('track', 'PageView');
   }
   details.is-open .faq-body { grid-template-rows: 1fr; }
   .faq-body > div { overflow: hidden; }
+
+  .embed-shell {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #111;
+  }
 </style>
 </head>
 <body class="bg-background-dark text-slate-100 font-display antialiased selection:bg-primary/30">
-<noscript>
-<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=902716225847816&ev=PageView&noscript=1"/>
-</noscript>
 
 <!-- ── NAV ──────────────────────────────────────────────── -->
 <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-xl">
@@ -635,6 +639,33 @@ fbq('track', 'PageView');
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
+     VIDEO TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<section class="py-12 sm:py-16 reveal">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">Check out these agency owner interviews...</h2>
+    <p class="text-zinc-400 mb-6 font-light">Real agency owners sharing their results with The Harp Media Method.</p>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="embed-shell">
+        <script src="https://fast.wistia.com/embed/07glrx95lp.js" async type="module"></script>
+        <style>wistia-player[media-id='07glrx95lp']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/07glrx95lp/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+        <wistia-player media-id="07glrx95lp" aspect="1.7777777777777777"></wistia-player>
+      </div>
+      <div class="embed-shell">
+        <script src="https://fast.wistia.com/embed/uflp867pdl.js" async type="module"></script>
+        <style>wistia-player[media-id='uflp867pdl']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/uflp867pdl/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+        <wistia-player media-id="uflp867pdl" aspect="1.7777777777777777"></wistia-player>
+      </div>
+      <div class="embed-shell">
+        <script src="https://fast.wistia.com/embed/i7dwts84ut.js" async type="module"></script>
+        <style>wistia-player[media-id='i7dwts84ut']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/i7dwts84ut/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+        <wistia-player media-id="i7dwts84ut" aspect="1.7777777777777777"></wistia-player>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
      SCREENSHOT TESTIMONIALS CAROUSEL
 ═══════════════════════════════════════════════════════════ -->
 <section class="py-12 sm:py-16 bg-black/20 relative">
@@ -850,7 +881,7 @@ fbq('track', 'PageView');
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     ADD-TO-CALENDAR MODAL
+     ADD-TO-CALENDAR MODAL (iClosed widget)
 ═══════════════════════════════════════════════════════════ -->
 <div id="addevent-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeAddEventModal()">
   <div class="relative bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-2xl my-4 sm:my-auto shadow-2xl shadow-black/60">
@@ -864,7 +895,7 @@ fbq('track', 'PageView');
         <span class="material-symbols-outlined text-[20px]">close</span>
       </button>
     </div>
-    <!-- AddEvent embed — injected on first open so the script runs while visible -->
+    <!-- iClosed widget — injected on first open so the script runs while visible -->
     <div class="p-6" id="addevent-embed-slot"></div>
   </div>
 </div>
@@ -946,25 +977,24 @@ fbq('track', 'PageView');
     document.body.style.overflow = '';
   }
 
-  // ── AddEvent Modal ────────────────────────────────────────
+  // ── Add-to-Calendar Modal (iClosed widget) ──────────────────
   function openAddEventModal() {
     const modal = document.getElementById('addevent-modal');
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    // Inject the embed the first time — modal must be visible before script runs
+    // Inject iClosed widget the first time — modal must be visible before script runs
     const slot = document.getElementById('addevent-embed-slot');
-    if (!window._addEventLoaded) {
-      window._addEventLoaded = true;
+    if (!window._calendarWidgetLoaded) {
+      window._calendarWidgetLoaded = true;
       const div = document.createElement('div');
-      div.className = 'addevent-event-embed';
-      div.setAttribute('data-event', '2pfkrtgc714y');
-      div.setAttribute('data-box-style', '1');
-      div.setAttribute('data-height', 'auto');
-      div.setAttribute('data-share', 'no');
+      div.className = 'call-details-widget';
+      div.setAttribute('data-url', 'https://app.iclosed.io/embed');
+      div.style.cssText = 'width: 100%; height: 340px';
       slot.appendChild(div);
       const script = document.createElement('script');
       script.type = 'text/javascript';
-      script.src = 'https://cdn.addevent.com/libs/evt/event.embed.v1.js';
+      script.src = 'https://app.iclosed.io/assets/widget.js';
+      script.async = true;
       slot.appendChild(script);
     }
   }

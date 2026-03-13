@@ -14,6 +14,27 @@ html {
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
+/* Brand scrollbar - dark track, gold thumb */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1816;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5a059;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9b96e;
+}
+scrollbar-color: #c5a059 #1c1816;
+
 body {
   font-family: Inter, sans-serif;
 }

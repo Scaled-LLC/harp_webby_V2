@@ -2,6 +2,7 @@
 <html class="dark" lang="en">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" type="image/jpeg" href="/assets/harp_logo.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Call Confirmed | The Harp Media Method</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
@@ -226,12 +227,40 @@
 
       <h3 class="text-2xl sm:text-3xl font-black mt-12 mb-5">Check out these agency owner interviews...</h3>
       <div class="grid md:grid-cols-3 gap-5">
-        <div class="placeholder-embed min-h-[220px]"><p class="text-sm text-zinc-300">Interview video embed #1 (Isaiah)</p></div>
-        <div class="placeholder-embed min-h-[220px]"><p class="text-sm text-zinc-300">Interview video embed #2 (Ben)</p></div>
-        <div class="placeholder-embed min-h-[220px]"><p class="text-sm text-zinc-300">Interview video embed #3 (Additional student)</p></div>
+        <div class="embed-shell">
+          <script src="https://fast.wistia.com/embed/07glrx95lp.js" async type="module"></script>
+          <style>wistia-player[media-id='07glrx95lp']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/07glrx95lp/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+          <wistia-player media-id="07glrx95lp" aspect="1.7777777777777777"></wistia-player>
+        </div>
+        <div class="embed-shell">
+          <script src="https://fast.wistia.com/embed/uflp867pdl.js" async type="module"></script>
+          <style>wistia-player[media-id='uflp867pdl']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/uflp867pdl/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+          <wistia-player media-id="uflp867pdl" aspect="1.7777777777777777"></wistia-player>
+        </div>
+        <div class="embed-shell">
+          <script src="https://fast.wistia.com/embed/i7dwts84ut.js" async type="module"></script>
+          <style>wistia-player[media-id='i7dwts84ut']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/i7dwts84ut/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
+          <wistia-player media-id="i7dwts84ut" aspect="1.7777777777777777"></wistia-player>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Add-to-Calendar Modal (iClosed widget) -->
+  <div id="calendar-modal" class="hidden fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeCalendarModal()">
+    <div class="relative bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-2xl my-4 sm:my-auto shadow-2xl shadow-black/60">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-white/8">
+        <div>
+          <h2 class="text-lg font-black text-white">Add to Your Calendar</h2>
+          <p class="text-zinc-400 text-sm mt-0.5">Pick your calendar app and lock in your call.</p>
+        </div>
+        <button onclick="closeCalendarModal()" class="size-9 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors flex-shrink-0 ml-4">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-6" id="calendar-widget-slot"></div>
+    </div>
+  </div>
 
   <div id="c-lightbox" class="hidden fixed inset-0 z-[200] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeLightbox()">
     <button onclick="closeLightbox()" class="absolute top-4 right-4 size-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10">
@@ -266,14 +295,26 @@
     const userEmail = params.get("email") || "";
 
     function openCalendarLinks() {
-      // Replace these with your final links when ready.
-      const google = "#";
-      const apple = "#";
-      const outlook = "#";
-      const next = prompt("Type 1 for Google, 2 for Apple, 3 for Outlook");
-      if (next === "1") window.open(google, "_blank");
-      if (next === "2") window.open(apple, "_blank");
-      if (next === "3") window.open(outlook, "_blank");
+      document.getElementById("calendar-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      const slot = document.getElementById("calendar-widget-slot");
+      if (!window._vslCalendarWidgetLoaded) {
+        window._vslCalendarWidgetLoaded = true;
+        const div = document.createElement("div");
+        div.className = "call-details-widget";
+        div.setAttribute("data-url", "https://app.iclosed.io/embed");
+        div.style.cssText = "width: 100%; height: 340px";
+        slot.appendChild(div);
+        const script = document.createElement("script");
+        script.type = "text/javascript";
+        script.src = "https://app.iclosed.io/assets/widget.js";
+        script.async = true;
+        slot.appendChild(script);
+      }
+    }
+    function closeCalendarModal() {
+      document.getElementById("calendar-modal").classList.add("hidden");
+      document.body.style.overflow = "";
     }
 
     function openEmailProvider() {
@@ -372,11 +413,18 @@
         document.getElementById("lb-next").disabled = lbIdx === total - 1;
       }
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const cal = document.getElementById("calendar-modal");
+          if (cal && !cal.classList.contains("hidden")) {
+            closeCalendarModal();
+            return;
+          }
+          closeLightbox();
+        }
         const lb = document.getElementById("c-lightbox");
         if (!lb.classList.contains("hidden")) {
           if (e.key === "ArrowLeft") lbGo(-1);
           if (e.key === "ArrowRight") lbGo(1);
-          if (e.key === "Escape") closeLightbox();
         }
       });
     })();

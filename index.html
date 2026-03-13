@@ -11,6 +11,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
 <script src="https://fast.wistia.com/player.js" async></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];
+t=b.createElement(e);t.async=!0;
+t.src=v;
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}
+(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '902716225847816');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 <script id="tailwind-config">
   tailwind.config = {
     darkMode: "class",
@@ -256,6 +275,9 @@
 </style>
 </head>
 <body class="bg-background-dark text-slate-100 font-display antialiased selection:bg-primary/30">
+<noscript>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=902716225847816&ev=PageView&noscript=1"/>
+</noscript>
 
 <!-- ── ANNOUNCEMENT BAR ──────────────────────────────────── -->
 <div class="bg-primary py-2.5 text-center text-xs sm:text-sm font-black text-background-dark tracking-wider uppercase px-3">

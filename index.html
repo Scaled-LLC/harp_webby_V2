@@ -1113,37 +1113,47 @@ fbq('track', 'PageView');
     utm_content: queryParams.get('utm_content') || ''
   };
 
-  document.getElementById('utm_source').value = utmData.utm_source;
-  document.getElementById('utm_medium').value = utmData.utm_medium;
-  document.getElementById('utm_campaign').value = utmData.utm_campaign;
-  document.getElementById('utm_content').value = utmData.utm_content;
-  document.getElementById('modal_utm_source').value = utmData.utm_source;
-  document.getElementById('modal_utm_medium').value = utmData.utm_medium;
-  document.getElementById('modal_utm_campaign').value = utmData.utm_campaign;
-  document.getElementById('modal_utm_content').value = utmData.utm_content;
+  function setIfPresent(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+  }
+
+  setIfPresent('utm_source', utmData.utm_source);
+  setIfPresent('utm_medium', utmData.utm_medium);
+  setIfPresent('utm_campaign', utmData.utm_campaign);
+  setIfPresent('utm_content', utmData.utm_content);
+  setIfPresent('modal_utm_source', utmData.utm_source);
+  setIfPresent('modal_utm_medium', utmData.utm_medium);
+  setIfPresent('modal_utm_campaign', utmData.utm_campaign);
+  setIfPresent('modal_utm_content', utmData.utm_content);
 
   const phoneInput = document.getElementById('phone');
   const phoneError = document.getElementById('phone-error');
 
   if (phoneInput) {
-    // Clean country names to English only
-    const countries = window.intlTelInputGlobals.getCountryData();
-    countries.forEach(c => { c.name = c.name.split(' (')[0]; });
+    const hasIntl = !!(window.intlTelInput && window.intlTelInputGlobals);
+    let iti = null;
 
-    const iti = window.intlTelInput(phoneInput, {
-      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
-      separateDialCode: true,
-      initialCountry: 'auto',
-      nationalMode: true,
-      autoPlaceholder: 'aggressive',
-      preferredCountries: ['us', 'gb', 'ca', 'au'],
-      geoIpLookup(cb) {
-        fetch('https://ipapi.co/json')
-          .then(r => r.json())
-          .then(d => cb(d.country_code))
-          .catch(() => cb('us'));
-      }
-    });
+    if (hasIntl) {
+      // Clean country names to English only
+      const countries = window.intlTelInputGlobals.getCountryData();
+      countries.forEach(c => { c.name = c.name.split(' (')[0]; });
+
+      iti = window.intlTelInput(phoneInput, {
+        utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
+        separateDialCode: true,
+        initialCountry: 'auto',
+        nationalMode: true,
+        autoPlaceholder: 'aggressive',
+        preferredCountries: ['us', 'gb', 'ca', 'au'],
+        geoIpLookup(cb) {
+          fetch('https://ipapi.co/json')
+            .then(r => r.json())
+            .then(d => cb(d.country_code))
+            .catch(() => cb('us'));
+        }
+      });
+    }
 
     const errorMap = ['Invalid number', 'Invalid country code', 'Too short', 'Too long', 'Invalid number'];
 
@@ -1159,7 +1169,7 @@ fbq('track', 'PageView');
     // Auto-format as user types
     phoneInput.addEventListener('input', function(e) {
       if (e.inputType === 'deleteContentBackward') return;
-      if (window.intlTelInputUtils) {
+      if (iti && window.intlTelInputUtils) {
         const number = iti.getNumber();
         const cd = iti.getSelectedCountryData();
         if (number) {
@@ -1172,7 +1182,7 @@ fbq('track', 'PageView');
 
     phoneInput.addEventListener('blur', function() {
       resetPhone();
-      if (phoneInput.value.trim() && !iti.isValidNumber()) {
+      if (iti && phoneInput.value.trim() && !iti.isValidNumber()) {
         const code = iti.getValidationError();
         showPhoneError(errorMap[code] || 'Invalid number');
       }
@@ -1201,7 +1211,7 @@ fbq('track', 'PageView');
         return;
       }
 
-      if (!iti.isValidNumber()) {
+      if (iti && !iti.isValidNumber()) {
         const code = iti.getValidationError();
         showPhoneError(errorMap[code] || 'Please enter a valid phone number.');
         phoneInput.focus();
@@ -1229,7 +1239,7 @@ fbq('track', 'PageView');
           first_name:   firstName,
           last_name:    lastName,
           email:        email,
-          phone:        iti.getNumber(),
+          phone:        iti ? iti.getNumber() : phoneInput.value.trim(),
           utm_source:   document.getElementById('utm_source').value,
           utm_medium:   document.getElementById('utm_medium').value,
           utm_campaign: document.getElementById('utm_campaign').value,
@@ -1267,19 +1277,27 @@ fbq('track', 'PageView');
 
   function initModalForm() {
     window._modalItiReady = true;
+    setIfPresent('modal_utm_source', utmData.utm_source);
+    setIfPresent('modal_utm_medium', utmData.utm_medium);
+    setIfPresent('modal_utm_campaign', utmData.utm_campaign);
+    setIfPresent('modal_utm_content', utmData.utm_content);
     const mp = document.getElementById('modal-phone');
-    const countries2 = window.intlTelInputGlobals.getCountryData();
-    countries2.forEach(c => { c.name = c.name.split(' (')[0]; });
-    const miti = window.intlTelInput(mp, {
-      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
-      separateDialCode: true, initialCountry: 'auto', nationalMode: true,
-      autoPlaceholder: 'aggressive', preferredCountries: ['us','gb','ca','au'],
-      geoIpLookup(cb) { fetch('https://ipapi.co/json').then(r=>r.json()).then(d=>cb(d.country_code)).catch(()=>cb('us')); }
-    });
+    const hasIntl = !!(window.intlTelInput && window.intlTelInputGlobals);
+    let miti = null;
+    if (hasIntl) {
+      const countries2 = window.intlTelInputGlobals.getCountryData();
+      countries2.forEach(c => { c.name = c.name.split(' (')[0]; });
+      miti = window.intlTelInput(mp, {
+        utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js',
+        separateDialCode: true, initialCountry: 'auto', nationalMode: true,
+        autoPlaceholder: 'aggressive', preferredCountries: ['us','gb','ca','au'],
+        geoIpLookup(cb) { fetch('https://ipapi.co/json').then(r=>r.json()).then(d=>cb(d.country_code)).catch(()=>cb('us')); }
+      });
+    }
     const mErr = document.getElementById('modal-phone-error');
     const errMap = ['Invalid number','Invalid country code','Too short','Too long','Invalid number'];
     function mReset() { mp.classList.remove('input-error'); if(mErr){mErr.textContent='';mErr.classList.remove('visible');} }
-    mp.addEventListener('blur', () => { mReset(); if(mp.value.trim()&&!miti.isValidNumber()){mp.classList.add('input-error');if(mErr){mErr.textContent=errMap[miti.getValidationError()]||'Invalid number';mErr.classList.add('visible');}} });
+    mp.addEventListener('blur', () => { mReset(); if(miti && mp.value.trim()&&!miti.isValidNumber()){mp.classList.add('input-error');if(mErr){mErr.textContent=errMap[miti.getValidationError()]||'Invalid number';mErr.classList.add('visible');}} });
     mp.addEventListener('change', mReset); mp.addEventListener('keyup', mReset);
 
     const mForm = document.getElementById('modal-optin-form');
@@ -1290,7 +1308,7 @@ fbq('track', 'PageView');
       const ln = document.getElementById('modal-last_name').value.trim();
       const em = document.getElementById('modal-email').value.trim();
       if (!fn||!ln||!em) { if(!fn) document.getElementById('modal-first_name').reportValidity(); else if(!ln) document.getElementById('modal-last_name').reportValidity(); else document.getElementById('modal-email').reportValidity(); return; }
-      if (!miti.isValidNumber()) { mp.classList.add('input-error'); if(mErr){mErr.textContent='Please enter a valid phone number.';mErr.classList.add('visible');} mp.focus(); return; }
+      if (miti && !miti.isValidNumber()) { mp.classList.add('input-error'); if(mErr){mErr.textContent='Please enter a valid phone number.';mErr.classList.add('visible');} mp.focus(); return; }
       const mConsent = document.getElementById('modal-sms_consent');
       if (!mConsent || !mConsent.checked) { const ce = document.getElementById('modal-consent-error'); if(ce) ce.classList.remove('hidden'); mConsent?.focus(); return; }
       const orig = mBtn.innerHTML; mBtn.innerHTML='<span class="animate-pulse">Processing…</span>'; mBtn.disabled=true;
@@ -1299,7 +1317,7 @@ fbq('track', 'PageView');
           first_name: fn,
           last_name: ln,
           email: em,
-          phone: miti.getNumber(),
+          phone: miti ? miti.getNumber() : mp.value.trim(),
           utm_source: document.getElementById('modal_utm_source').value,
           utm_medium: document.getElementById('modal_utm_medium').value,
           utm_campaign: document.getElementById('modal_utm_campaign').value,

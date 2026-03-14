@@ -204,7 +204,7 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
       <img src="assets/Harp_Logo_tsp.png" alt="Harp Media Company" class="h-8 sm:h-10 w-auto" style="filter:invert(1);"/>
     </div>
     <div class="flex items-center gap-3">
-      <button onclick="document.getElementById('action-steps').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">
+      <button onclick="onNavAddToCalClick()" class="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors">
         <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-primary">calendar_add_on</span>
         <span class="hidden min-[360px]:inline">Add to Calendar</span>
       </button>
@@ -895,9 +895,9 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
         <span class="material-symbols-outlined text-[20px]">close</span>
       </button>
     </div>
-    <!-- iClosed widget -->
-    <div class="p-6" id="addevent-embed-slot">
-      <div class="call-details-widget" data-url="https://app.iclosed.io/embed" style="width: 100%; height: 340px"></div>
+    <!-- AddEvent embed: injected when modal opens so it runs while visible -->
+    <div class="p-6">
+      <div id="addevent-embed-slot" class="w-full min-h-[200px] rounded-xl border border-white/10 bg-black/20 overflow-hidden"></div>
     </div>
   </div>
 </div>
@@ -979,21 +979,20 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
     document.body.style.overflow = '';
   }
 
-  // ── Add-to-Calendar Modal (iClosed widget) ──────────────────
+  // ── Add-to-Calendar Modal (AddEvent embed) ──────────────────
+  function onNavAddToCalClick() {
+    openAddEventModal();
+  }
   function openAddEventModal() {
-    const modal = document.getElementById('addevent-modal');
+    var modal = document.getElementById('addevent-modal');
+    var slot = document.getElementById('addevent-embed-slot');
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    // Load (or reload) the iClosed widget script after the modal is visible
-    // so the widget can find and render into the div at its correct dimensions.
-    const existing = document.getElementById('iclosed-widget-script');
-    if (existing) existing.remove();
-    const script = document.createElement('script');
-    script.id = 'iclosed-widget-script';
-    script.type = 'text/javascript';
-    script.src = 'https://app.iclosed.io/assets/widget.js';
-    script.async = true;
-    document.body.appendChild(script);
+    slot.innerHTML = '<div class="addevent-event-embed" data-event="2pfkrtgc714y" data-box-style="1" data-height="auto" data-share="no"></div>';
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.src = 'https://cdn.addevent.com/libs/evt/event.embed.v1.js';
+    document.body.appendChild(s);
   }
   function closeAddEventModal() {
     document.getElementById('addevent-modal').classList.add('hidden');

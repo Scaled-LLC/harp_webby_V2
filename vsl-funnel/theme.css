@@ -201,6 +201,16 @@ body {
     transition: none !important;
   }
 
+  /* When animations are disabled, fade-in-up / delay elements start at opacity:0; force visible on mobile */
+  .fade-in-up,
+  .fade-in-up.delay-1,
+  .fade-in-up.delay-2,
+  .fade-in-up.delay-3,
+  .fade-in-up.delay-4 {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .reveal {
     opacity: 1;
     filter: none;

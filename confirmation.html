@@ -423,8 +423,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
 
       <!-- 2 -->
       <div class="bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover">
-        <h3 class="font-black text-white mb-1">"How is this different from every other coaching program?"</h3>
-        <p class="text-zinc-400 text-sm leading-relaxed mb-4">We don't hand you a portal and disappear. We get inside your business and build the systems with you.</p>
+        <h3 class="font-black text-white mb-1">"Can't I Just Figure This Out On My Own?"</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-4">Yeah, you CAN figure it out yourself… The question is how long is that going to take you and how much is it going to cost you while you're figuring it out.</p>
         <div class="rounded-xl overflow-hidden border border-white/8">
           <script src="https://fast.wistia.com/embed/di63b46a43.js" async type="module"></script>
           <style>wistia-player[media-id='di63b46a43']:not(:defined){background:center/contain no-repeat url('https://fast.wistia.com/embed/medias/di63b46a43/swatch');display:block;filter:blur(5px);padding-top:56.25%;}</style>
@@ -895,8 +895,10 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
         <span class="material-symbols-outlined text-[20px]">close</span>
       </button>
     </div>
-    <!-- iClosed widget — injected on first open so the script runs while visible -->
-    <div class="p-6" id="addevent-embed-slot"></div>
+    <!-- iClosed widget -->
+    <div class="p-6" id="addevent-embed-slot">
+      <div class="call-details-widget" data-url="https://app.iclosed.io/embed" style="width: 100%; height: 340px"></div>
+    </div>
   </div>
 </div>
 
@@ -982,21 +984,16 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
     const modal = document.getElementById('addevent-modal');
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    // Inject iClosed widget the first time — modal must be visible before script runs
-    const slot = document.getElementById('addevent-embed-slot');
-    if (!window._calendarWidgetLoaded) {
-      window._calendarWidgetLoaded = true;
-      const div = document.createElement('div');
-      div.className = 'call-details-widget';
-      div.setAttribute('data-url', 'https://app.iclosed.io/embed');
-      div.style.cssText = 'width: 100%; height: 340px';
-      slot.appendChild(div);
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = 'https://app.iclosed.io/assets/widget.js';
-      script.async = true;
-      slot.appendChild(script);
-    }
+    // Load (or reload) the iClosed widget script after the modal is visible
+    // so the widget can find and render into the div at its correct dimensions.
+    const existing = document.getElementById('iclosed-widget-script');
+    if (existing) existing.remove();
+    const script = document.createElement('script');
+    script.id = 'iclosed-widget-script';
+    script.type = 'text/javascript';
+    script.src = 'https://app.iclosed.io/assets/widget.js';
+    script.async = true;
+    document.body.appendChild(script);
   }
   function closeAddEventModal() {
     document.getElementById('addevent-modal').classList.add('hidden');

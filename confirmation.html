@@ -936,16 +936,10 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
 
 <script>
   function getWebinarDate() {
-    const now = new Date();
-    const day = now.getDay();
-    const daysUntil = day === 0 ? 7 : (7 - day);
-    const t = new Date(now);
-    t.setDate(now.getDate() + daysUntil);
-    t.setHours(19, 0, 0, 0);
-    return t;
+    return new Date(Date.UTC(2026, 2, 16, 0, 0, 0)); // March 15, 2026 7:00 PM EST
   }
   const webinarDate = getWebinarDate();
-  const fmt = webinarDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const fmt = webinarDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
 
   const d1 = document.getElementById('confirm-date');
   if (d1) d1.textContent = fmt;

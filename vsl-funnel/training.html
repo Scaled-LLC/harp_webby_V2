@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
   <meta charset="utf-8" />
@@ -260,21 +260,34 @@
 
     document.getElementById("optin-form").addEventListener("submit", async (event) => {
       event.preventDefault();
+      const form = event.currentTarget;
       const submitBtn = document.getElementById("submit-btn");
       const consent = document.getElementById("sms_consent");
       const consentError = document.getElementById("consent-error");
       const firstName = document.getElementById("first_name").value.trim();
       const lastName = document.getElementById("last_name").value.trim();
       const email = document.getElementById("email").value.trim();
+      const rawPhone = phoneInput.value.trim();
 
-      if (!firstName || !lastName || !email) {
-        if (!firstName) document.getElementById("first_name").reportValidity();
-        else if (!lastName) document.getElementById("last_name").reportValidity();
-        else document.getElementById("email").reportValidity();
+      // Enforce native constraints (required, email format, etc.) even with novalidate.
+      if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
 
-      if (iti && !iti.isValidNumber()) {
+      if (!rawPhone) {
+        showPhoneError("Please enter your phone number.");
+        phoneInput.focus();
+        return;
+      }
+
+      if (iti && (!iti.isValidNumber() || !iti.getNumber())) {
+        showPhoneError("Please enter a valid phone number.");
+        phoneInput.focus();
+        return;
+      }
+
+      if (!iti && rawPhone.length < 7) {
         showPhoneError("Please enter a valid phone number.");
         phoneInput.focus();
         return;
@@ -295,13 +308,18 @@
         first_name: firstName,
         last_name: lastName,
         email,
-        phone: iti ? iti.getNumber() : phoneInput.value.trim(),
-        utm_source: document.getElementById("utm_source").value,
-        utm_medium: document.getElementById("utm_medium").value,
-        utm_campaign: document.getElementById("utm_campaign").value,
-        utm_content: document.getElementById("utm_content").value,
+        phone: iti ? iti.getNumber() : rawPhone,
+        sms_consent: true,
         submitted_at: new Date().toISOString()
       };
+      const utmSource = document.getElementById("utm_source").value.trim();
+      const utmMedium = document.getElementById("utm_medium").value.trim();
+      const utmCampaign = document.getElementById("utm_campaign").value.trim();
+      const utmContent = document.getElementById("utm_content").value.trim();
+      if (utmSource) payload.utm_source = utmSource;
+      if (utmMedium) payload.utm_medium = utmMedium;
+      if (utmCampaign) payload.utm_campaign = utmCampaign;
+      if (utmContent) payload.utm_content = utmContent;
 
       try {
         if (WEBHOOK_URL) {

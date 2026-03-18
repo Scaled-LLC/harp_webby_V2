@@ -39,6 +39,25 @@ body {
   font-family: Inter, sans-serif;
 }
 
+.material-symbols-outlined {
+  /* Local fallback so Material Symbols still render if the Google CSS is blocked. */
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
 .text-gradient {
   background: linear-gradient(90deg, #e8c97a 0%, #c5a059 45%, #a8863a 100%);
   -webkit-background-clip: text;

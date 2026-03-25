@@ -364,7 +364,7 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
             <span class="material-symbols-outlined text-primary text-[22px]">calendar_today</span>
             <div>
               <p class="text-[10px] uppercase text-slate-500 font-bold tracking-widest">Date</p>
-              <p class="font-bold text-white text-sm" id="webinar-date-display">Sunday, Mar 22</p>
+              <p class="font-bold text-white text-sm" id="webinar-date-display">Sunday, Mar 29</p>
             </div>
           </div>
           <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10 backdrop-blur-sm">
@@ -461,13 +461,21 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
               <span class="phone-error" id="phone-error"></span>
             </div>
 
-            <!-- SMS Consent (required) -->
-            <label class="flex items-start gap-3 cursor-pointer group">
-              <input id="sms_consent" name="sms_consent" type="checkbox" required
-                class="mt-1 size-4 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
-              <span class="text-[11px] text-zinc-400 leading-relaxed">I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help.</span>
-            </label>
-            <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="consent-error">Please agree to receive SMS messages to continue.</span>
+            <!-- SMS consent: transactional (required) + promotional (optional) -->
+            <div class="space-y-3 rounded-xl border border-zinc-600/40 bg-zinc-800/40 p-3.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">SMS consent</p>
+              <label class="flex items-start gap-3 cursor-pointer group">
+                <input id="sms_consent_transactional" name="sms_consent_transactional" type="checkbox" required
+                  class="mt-0.5 size-4 shrink-0 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
+                <span class="text-[11px] text-zinc-400 leading-relaxed">You agree to receive automated <strong class="text-zinc-300 font-semibold">transactional</strong> follow-up and reminder SMS messages with varying frequency from Harp Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help. <a href="https://harp-media-co.vercel.app/terms" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-[#d9b96e]">Terms of Service</a>, <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-[#d9b96e]">Privacy Policy</a>.</span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer group">
+                <input id="sms_consent_promotional" name="sms_consent_promotional" type="checkbox"
+                  class="mt-0.5 size-4 shrink-0 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
+                <span class="text-[11px] text-zinc-400 leading-relaxed">You agree to receive automated <strong class="text-zinc-300 font-semibold">promotional</strong> SMS messages with varying frequency from Harp Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help. <a href="https://harp-media-co.vercel.app/terms" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-[#d9b96e]">Terms of Service</a>, <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-[#d9b96e]">Privacy Policy</a>.</span>
+              </label>
+            </div>
+            <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="consent-error">Please agree to transactional SMS (reminders and follow-up) to continue.</span>
             <input id="utm_source" name="utm_source" type="hidden"/>
             <input id="utm_medium" name="utm_medium" type="hidden"/>
             <input id="utm_campaign" name="utm_campaign" type="hidden"/>
@@ -479,6 +487,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
             </button>
             <p class="text-[10px] text-center">
               <a href="https://harp-media-co.vercel.app/terms" class="text-zinc-500 hover:text-primary underline transition-colors">Terms of Service</a>
+              <span class="text-zinc-700 mx-1">|</span>
+              <a href="privacy-policy.html" class="text-zinc-500 hover:text-primary underline transition-colors">Privacy Policy</a>
               <span class="text-zinc-700 mx-1">|</span>
               <a href="https://harp-media-co.vercel.app/refund-policy" class="text-zinc-500 hover:text-primary underline transition-colors">Refund Policy</a>
               <span class="text-zinc-700 mx-1">|</span>
@@ -987,6 +997,7 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
     </p>
     <div class="flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium">
       <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/terms">Terms of Service</a>
+      <a class="hover:text-primary transition-colors" href="privacy-policy.html">Privacy Policy</a>
       <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/refund-policy">Refund Policy</a>
       <a class="hover:text-primary transition-colors" href="https://harp-media-co.vercel.app/contact">Contact</a>
     </div>
@@ -996,7 +1007,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
 
 <script>
   function getWebinarDate() {
-    return new Date(Date.UTC(2026, 2, 23, 0, 0, 0)); // March 22, 2026 7:00 PM EST
+    // March 29, 2026 at 7:00 PM America/New_York (EDT)
+    return new Date('2026-03-29T19:00:00-04:00');
   }
   const webinarDate = getWebinarDate();
   const fmt = webinarDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
@@ -1241,11 +1253,11 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
         return;
       }
 
-      const consent = document.getElementById('sms_consent');
-      if (!consent || !consent.checked) {
+      const consentTx = document.getElementById('sms_consent_transactional');
+      if (!consentTx || !consentTx.checked) {
         const err = document.getElementById('consent-error');
         if (err) err.classList.remove('hidden');
-        consent?.focus();
+        consentTx?.focus();
         return;
       }
 
@@ -1263,6 +1275,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
           last_name:    lastName,
           email:        email,
           phone:        iti ? iti.getNumber() : phoneInput.value.trim(),
+          sms_consent_transactional: !!(consentTx && consentTx.checked),
+          sms_consent_promotional: !!(document.getElementById('sms_consent_promotional') && document.getElementById('sms_consent_promotional').checked),
           utm_source:   getVal('utm_source'),
           utm_medium:   getVal('utm_medium'),
           utm_campaign: getVal('utm_campaign'),
@@ -1281,9 +1295,9 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
       .finally(function() { submitBtn.innerHTML = originalHTML; submitBtn.disabled = false; });
     });
 
-    const consentEl = document.getElementById('sms_consent');
+    const consentTxEl = document.getElementById('sms_consent_transactional');
     const consentErr = document.getElementById('consent-error');
-    if (consentEl && consentErr) consentEl.addEventListener('change', () => { if (consentEl.checked) consentErr.classList.add('hidden'); });
+    if (consentTxEl && consentErr) consentTxEl.addEventListener('change', () => { if (consentTxEl.checked) consentErr.classList.add('hidden'); });
   }
   // ---------------------------------------------------------
 
@@ -1336,8 +1350,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
       const em = document.getElementById('modal-email').value.trim();
       if (!fn||!ln||!em) { if(!fn) document.getElementById('modal-first_name').reportValidity(); else if(!ln) document.getElementById('modal-last_name').reportValidity(); else document.getElementById('modal-email').reportValidity(); return; }
       if (miti && !miti.isValidNumber()) { mp.classList.add('input-error'); if(mErr){mErr.textContent='Please enter a valid phone number.';mErr.classList.add('visible');} mp.focus(); return; }
-      const mConsent = document.getElementById('modal-sms_consent');
-      if (!mConsent || !mConsent.checked) { const ce = document.getElementById('modal-consent-error'); if(ce) ce.classList.remove('hidden'); mConsent?.focus(); return; }
+      const mConsentTx = document.getElementById('modal-sms_consent_transactional');
+      if (!mConsentTx || !mConsentTx.checked) { const ce = document.getElementById('modal-consent-error'); if(ce) ce.classList.remove('hidden'); mConsentTx?.focus(); return; }
       const orig = mBtn.innerHTML; mBtn.innerHTML='<span class="animate-pulse">Processing...</span>'; mBtn.disabled=true;
       fetch(WEBHOOK_URL,{ method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({
@@ -1345,6 +1359,8 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
           last_name: ln,
           email: em,
           phone: miti ? miti.getNumber() : mp.value.trim(),
+          sms_consent_transactional: !!(mConsentTx && mConsentTx.checked),
+          sms_consent_promotional: !!(document.getElementById('modal-sms_consent_promotional') && document.getElementById('modal-sms_consent_promotional').checked),
           utm_source: getVal('modal_utm_source'),
           utm_medium: getVal('modal_utm_medium'),
           utm_campaign: getVal('modal_utm_campaign'),
@@ -1358,9 +1374,9 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
         .catch(function(){ window.location.href=REDIRECT_URL; })
         .finally(function(){ mBtn.innerHTML=orig; mBtn.disabled=false; });
     });
-    const mConsentEl = document.getElementById('modal-sms_consent');
+    const mConsentTxEl = document.getElementById('modal-sms_consent_transactional');
     const mConsentErr = document.getElementById('modal-consent-error');
-    if (mConsentEl && mConsentErr) mConsentEl.addEventListener('change', () => { if (mConsentEl.checked) mConsentErr.classList.add('hidden'); });
+    if (mConsentTxEl && mConsentErr) mConsentTxEl.addEventListener('change', () => { if (mConsentTxEl.checked) mConsentErr.classList.add('hidden'); });
   }
   // ---------------------------------------------------------
 </script>
@@ -1415,13 +1431,20 @@ src="https://www.facebook.com/tr?id=921990207227172&ev=PageView&noscript=1"
           <span class="phone-error" id="modal-phone-error"></span>
         </div>
 
-        <!-- SMS Consent (required) -->
-        <label class="flex items-start gap-3 cursor-pointer">
-          <input id="modal-sms_consent" name="sms_consent" type="checkbox" required
-            class="mt-1 size-4 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
-          <span class="text-[11px] text-zinc-400 leading-relaxed">I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help.</span>
-        </label>
-        <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="modal-consent-error">Please agree to receive SMS messages to continue.</span>
+        <div class="space-y-3 rounded-xl border border-zinc-600/40 bg-zinc-800/40 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">SMS consent</p>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="modal-sms_consent_transactional" name="sms_consent_transactional" type="checkbox" required
+              class="mt-0.5 size-4 shrink-0 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
+            <span class="text-[11px] text-zinc-400 leading-relaxed">You agree to receive automated <strong class="text-zinc-300 font-semibold">transactional</strong> follow-up and reminder SMS messages with varying frequency from Harp Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help. <a href="https://harp-media-co.vercel.app/terms" target="_blank" rel="noopener noreferrer" class="text-[#C5A059] underline hover:text-[#d9b96e]">Terms of Service</a>, <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-[#C5A059] underline hover:text-[#d9b96e]">Privacy Policy</a>.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="modal-sms_consent_promotional" name="sms_consent_promotional" type="checkbox"
+              class="mt-0.5 size-4 shrink-0 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer"/>
+            <span class="text-[11px] text-zinc-400 leading-relaxed">You agree to receive automated <strong class="text-zinc-300 font-semibold">promotional</strong> SMS messages with varying frequency from Harp Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help. <a href="https://harp-media-co.vercel.app/terms" target="_blank" rel="noopener noreferrer" class="text-[#C5A059] underline hover:text-[#d9b96e]">Terms of Service</a>, <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-[#C5A059] underline hover:text-[#d9b96e]">Privacy Policy</a>.</span>
+          </label>
+        </div>
+        <span class="consent-error hidden text-[11px] text-red-400 mt-1 block" id="modal-consent-error">Please agree to transactional SMS (reminders and follow-up) to continue.</span>
         <input id="modal_utm_source" name="utm_source" type="hidden"/>
         <input id="modal_utm_medium" name="utm_medium" type="hidden"/>
         <input id="modal_utm_campaign" name="utm_campaign" type="hidden"/>

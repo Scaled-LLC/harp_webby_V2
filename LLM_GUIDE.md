@@ -8,8 +8,6 @@
 
 React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures leads via webinar/training opt-ins, funnels to VSL, then strategy call booking.
 
-**Two funnels:** Harp Media Method (primary) + Sam Zia / Levgen Labs (partner).
-
 **No auth, no SSR, no global state, no backend API.**
 
 ---
@@ -40,21 +38,19 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures
 src/
 ├── main.tsx                    # Boot: prefetch CMS → init analytics → mount React
 ├── App.tsx                     # <RouterProvider>
-├── router.tsx                  # 4 layout groups, 12 routes
+├── router.tsx                  # 3 layout groups, 9 routes
 ├── config.ts                   # All API keys, URLs, webhooks
 │
 ├── components/
 │   ├── forms/
 │   │   ├── OptInForm.tsx       # Lead capture (name, email, phone, consent → Zapier + Supabase)
 │   │   ├── PhoneField.tsx      # intl-tel-input wrapper
-│   │   └── ConsentCheckboxes.tsx # SMS consent (harp/sam-zia variants)
+│   │   └── ConsentCheckboxes.tsx # SMS consent
 │   ├── layout/
 │   │   ├── HarpLayout.tsx      # Announcement bar + header + footer + reg modal
 │   │   ├── SimpleHarpLayout.tsx # Minimal layout for legal pages
 │   │   ├── VslFunnelLayout.tsx  # No-chrome layout for VSL funnel
-│   │   ├── SamZiaLayout.tsx    # Alt-brand layout
 │   │   ├── VslFooter.tsx       # Shared footer for VSL funnel pages
-│   │   ├── SamZiaFooter.tsx    # Shared footer for Sam Zia pages
 │   │   ├── HarpHeader.tsx      # Sticky header: logo, webinar time, CTA
 │   │   ├── HarpFooter.tsx      # Footer: social links, legal, disclaimer
 │   │   └── AnnouncementBar.tsx # Top banner
@@ -68,17 +64,22 @@ src/
 │       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
 │
 ├── pages/
-│   ├── harp/                   # HomePage, ConfirmationPage, TrainingPage, WatchPage,
-│   │                           # ApplyPage, CallConfirmedPage, ContactPage,
-│   │                           # RefundPolicyPage, TermsPage
-│   └── sam-zia/                # LandingPage, VslApplyPage, CallConfirmedPage
+│   ├── HomePage.tsx
+│   ├── ConfirmationPage.tsx
+│   ├── TrainingPage.tsx
+│   ├── WatchPage.tsx
+│   ├── ApplyPage.tsx
+│   ├── CallConfirmedPage.tsx
+│   ├── ContactPage.tsx
+│   ├── RefundPolicyPage.tsx
+│   └── TermsPage.tsx
 │
 ├── hooks/
 │   ├── useWebinarDate.ts       # Webinar date/time from Sanity → labels + timestamp
 │   ├── useUtmParams.ts         # UTM parse from URL + sessionStorage persistence
 │   ├── useSanityPage.ts        # Type-safe CMS data from prefetch cache
 │   ├── usePhoneInput.ts        # intl-tel-input init, geo-IP, validation
-│   └── useRevealOnScroll.ts    # IntersectionObserver scroll-reveal
+│   └── useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
 │
 ├── data/
 │   └── testimonials.ts         # Shared testimonial text, video IDs, proof images
@@ -119,14 +120,10 @@ src/
 | `/watch` | WatchPage | VslFunnelLayout |
 | `/apply` | ApplyPage | VslFunnelLayout |
 | `/call-confirmed` | CallConfirmedPage | VslFunnelLayout |
-| `/sam_zia_funnel` | SamZiaLandingPage | SamZiaLayout |
-| `/sam_zia_funnel/vsl-apply` | SamZiaVslApplyPage | SamZiaLayout |
-| `/sam_zia_funnel/call-confirmed` | SamZiaCallConfirmedPage | SamZiaLayout |
 
 **Funnel flows:**
 - Webinar: `/` → `/confirmation`
 - VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`
-- Sam Zia: `/sam_zia_funnel` → `/sam_zia_funnel/vsl-apply` → `/sam_zia_funnel/call-confirmed`
 
 ---
 
@@ -136,9 +133,9 @@ src/
 
 | Component | Props | Used By |
 |-----------|-------|---------|
-| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | HarpLayout, TrainingPage, SamZiaLandingPage |
+| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | HarpLayout, TrainingPage |
 | `PhoneField` | `onPhoneReady: (getNumber, isValid) => void` | OptInForm |
-| `ConsentCheckboxes` | `variant: 'harp'\|'sam-zia'`, `onConsentChange`, `showError` | OptInForm |
+| `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange`, `showError` | OptInForm |
 
 ### UI Components
 
@@ -158,10 +155,8 @@ src/
 |-----------|---------|
 | `HarpLayout` | Full layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. |
 | `SimpleHarpLayout` | Minimal layout for legal pages |
-| `VslFunnelLayout` | No-chrome layout + scroll reveal |
-| `SamZiaLayout` | Alt-brand (#120808 bg, Space Grotesk) + scroll reveal |
+| `VslFunnelLayout` | No-chrome flex-col layout (min-h-screen) + scroll reveal |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |
-| `SamZiaFooter` | Shared Levgen Labs footer |
 
 ---
 
@@ -173,7 +168,7 @@ src/
 | `useWebinarDate()` | `{ date, dateLabel, timeLabel, timezoneLabel, fullLabel, shortLabel, dayOfWeek, timestamp }` | Also exports `getWebinarDate()` for non-React use |
 | `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists to sessionStorage. Also exports `getUtmParams()`, `buildUtmQueryString()` |
 | `usePhoneInput()` | `{ inputRef, isValid(), getNumber(), getValidationError() }` | Wraps intl-tel-input |
-| `useRevealOnScroll()` | void (side-effect) | Adds `.visible` class to `.reveal` elements on scroll |
+| `useRevealOnScroll()` | void (side-effect) | IntersectionObserver + MutationObserver to handle child route elements |
 
 ---
 
@@ -211,7 +206,7 @@ log.info('action_name', { key: 'value' })
 
 **Layout → Outlet → Page:** Layouts wrap pages via React Router `<Outlet>`. HarpLayout passes `openRegModal` via outlet context.
 
-**Scroll reveal:** Add `reveal` class to any element. Handled by `useRevealOnScroll()` in layouts.
+**Scroll reveal:** Add `reveal` class to any element. Handled by `useRevealOnScroll()` in layouts. Uses MutationObserver to pick up elements added by child routes after layout mount.
 
 **Modal + Form:** `useState` toggle → `<Modal>` → `<OptInForm>` with variant props.
 
@@ -227,8 +222,8 @@ config.sanity.{projectId, dataset, apiVersion}
 config.posthog.{apiKey, apiHost, uiHost}
 config.metaPixel.pixelId
 config.hyros.{scriptUrl, ph}
-config.zapier.{harpWebinarWebhook, harpTrainingWebhook, samZiaWebhook}
-config.iclosed.{harpBookingUrl, samZiaBookingUrl, widgetScript}
+config.zapier.{harpWebinarWebhook, harpTrainingWebhook}
+config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
 config.social.{youtube, instagram, tiktok}
 config.workspaceId
 ```
@@ -261,12 +256,8 @@ config.workspaceId
 | `harpWatchPage` | headline, headlineHighlight, headlineAfter, subheadline, ctaButtonText |
 | `harpApplyPage` | qualifierText, headline, headlineHighlight, headlineAfter, subheadline |
 | `harpCallConfirmedPage` | headline, headlineHighlight, subheadline |
-| `samZiaLandingPage` | headline, headlineHighlight, subheadline, ctaButtonText |
-| `samZiaVslApplyPage` | headline, headlineHighlight |
-| `samZiaCallConfirmedPage` | headline, headlineHighlight, subheadline |
 | `harpSettings` | webinarDate, webinarTime, webinarTimezone, iClosedBookingUrl |
-| `samZiaSettings` | iClosedBookingUrl |
-| `videoLibrary` | harpVslVideoId, harpPreCallVideoId, harpConfirmationVideoId, samZia*, interview1-3Id, faq1-6Id |
+| `videoLibrary` | harpVslVideoId, harpPreCallVideoId, harpConfirmationVideoId, interview1-3Id, faq1-6Id |
 
 ---
 
@@ -275,7 +266,6 @@ config.workspaceId
 ```
 --color-primary: #c5a059  (gold)
 --color-bg:      #1c1816  (harp dark)
---color-bg-alt:  #120808  (sam zia dark)
 ```
 
 ---
@@ -302,7 +292,7 @@ config.workspaceId
 
 ## 14. Adding New Pages
 
-1. Create component in `src/pages/harp/` or `src/pages/sam-zia/`
+1. Create component in `src/pages/`
 2. Add route in `src/router.tsx` under appropriate layout
 3. Add TS interface in `src/sanity/types.ts` + `SanityPageMap`
 4. Add GROQ fields to `src/sanity/queries.ts`

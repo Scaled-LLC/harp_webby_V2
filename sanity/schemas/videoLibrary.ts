@@ -33,20 +33,6 @@ export const videoLibrary = defineType({
       fieldset: 'mainVideos',
       description: 'Pre-webinar video on the Confirmation page',
     }),
-    defineField({
-      name: 'samZiaVslVideoId',
-      title: 'Sam Zia VSL Video ID',
-      type: 'string',
-      fieldset: 'mainVideos',
-      description: 'Sam Zia VSL video ID',
-    }),
-    defineField({
-      name: 'samZiaPreCallVideoId',
-      title: 'Sam Zia Pre-Call Video ID',
-      type: 'string',
-      fieldset: 'mainVideos',
-      description: 'Sam Zia pre-call prep video',
-    }),
 
     // ── Interview Videos ──
     defineField({

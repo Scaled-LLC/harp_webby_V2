@@ -57,36 +57,16 @@ const DEFAULTS: SanityPageMap = {
     subheadline:
       'Watch this short prep video now so you know exactly what to expect, how to show up prepared, and how to get the most from your strategy call.',
   },
-  samZiaLandingPage: {
-    headline: 'Scale Your Agency with',
-    headlineHighlight: 'Proven Systems',
-    subheadline: 'Watch the free training to discover how agency owners are hitting $30K-$50K months using our battle-tested framework.',
-    ctaButtonText: 'WATCH FREE TRAINING',
-  },
-  samZiaVslApplyPage: {
-    headline: 'Watch This Training, Then',
-    headlineHighlight: 'Book Your Call',
-  },
-  samZiaCallConfirmedPage: {
-    headline: 'YOUR CALL IS NOT CONFIRMED:',
-    headlineHighlight: 'Complete The Steps Below',
-    subheadline: 'Watch this short prep video so you know exactly what to expect and how to get the most from your strategy call.',
-  },
   harpSettings: {
     webinarDate: '2026-04-05',
     webinarTime: '7:00 PM',
     webinarTimezone: 'EST',
     iClosedBookingUrl: 'https://app.iclosed.io/e/harpmediamethod/harp-media-strategy-call',
   },
-  samZiaSettings: {
-    iClosedBookingUrl: 'https://app.iclosed.io/e/Levgen/levgen-1-1-strategy-call',
-  },
   videoLibrary: {
     harpVslVideoId: 'o4zxix04ho',
     harpPreCallVideoId: 'y698bt6lcl',
     harpConfirmationVideoId: 'ac8ihrfz73',
-    samZiaVslVideoId: 'x8qmfp1o6b',
-    samZiaPreCallVideoId: '775qx8jaus',
     interview1Id: '07glrx95lp',
     interview2Id: 'uflp867pdl',
     interview3Id: 'i7dwts84ut',

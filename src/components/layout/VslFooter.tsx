@@ -4,7 +4,7 @@ interface VslFooterProps {
 
 export function VslFooter({ compact }: VslFooterProps) {
   return (
-    <footer className='py-12 px-4 sm:px-6 reveal'>
+    <footer className='mt-auto py-12 px-4 sm:px-6 reveal'>
       <div className='max-w-5xl mx-auto text-center space-y-5'>
         <img src='/assets/Harp_Logo_tsp.png' alt='Harp Media Company' className='h-9 w-auto mx-auto' style={{ filter: 'invert(1)' }} />
         <p className='legal-copy'>

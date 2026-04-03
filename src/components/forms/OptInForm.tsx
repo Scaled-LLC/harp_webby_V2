@@ -11,11 +11,11 @@ import { createLogger } from '@/utils/logger'
 const log = createLogger('OptInForm')
 
 interface OptInFormProps {
-  variant: 'harp-webinar' | 'harp-training' | 'sam-zia'
+  variant: 'harp-webinar' | 'harp-training'
   webhookUrl: string
   redirectPath: string
   buttonText?: string
-  consentVariant?: 'harp' | 'sam-zia'
+  consentVariant?: 'harp'
 }
 
 export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm In → Save My Spot", consentVariant = 'harp' }: OptInFormProps) {

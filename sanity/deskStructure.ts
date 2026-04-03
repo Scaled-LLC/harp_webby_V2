@@ -11,7 +11,6 @@ export const deskStructure = (S: StructureBuilder) =>
             .title('Global Settings')
             .items([
               S.listItem().title('Harp Settings').id('harpSettings').child(S.document().schemaType('harpSettings').documentId('harpSettings')),
-              S.listItem().title('Sam Zia Settings').id('samZiaSettings').child(S.document().schemaType('samZiaSettings').documentId('samZiaSettings')),
               S.listItem().title('Video Library').id('videoLibrary').child(S.document().schemaType('videoLibrary').documentId('videoLibrary')),
             ]),
         ),
@@ -34,24 +33,6 @@ export const deskStructure = (S: StructureBuilder) =>
                 .title('Confirmation Page')
                 .id('harpConfirmationPage')
                 .child(S.document().schemaType('harpConfirmationPage').documentId('harpConfirmationPage')),
-            ]),
-        ),
-      S.divider(),
-      S.listItem()
-        .title('Sam Zia Funnel')
-        .child(
-          S.list()
-            .title('Sam Zia Funnel Pages')
-            .items([
-              S.listItem().title('Landing Page').id('samZiaLandingPage').child(S.document().schemaType('samZiaLandingPage').documentId('samZiaLandingPage')),
-              S.listItem()
-                .title('VSL / Apply Page')
-                .id('samZiaVslApplyPage')
-                .child(S.document().schemaType('samZiaVslApplyPage').documentId('samZiaVslApplyPage')),
-              S.listItem()
-                .title('Call Confirmed')
-                .id('samZiaCallConfirmedPage')
-                .child(S.document().schemaType('samZiaCallConfirmedPage').documentId('samZiaCallConfirmedPage')),
             ]),
         ),
     ])

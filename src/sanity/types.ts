@@ -44,24 +44,6 @@ export interface HarpCallConfirmedPage {
   subheadline: string
 }
 
-export interface SamZiaLandingPage {
-  headline: string
-  headlineHighlight: string
-  subheadline: string
-  ctaButtonText: string
-}
-
-export interface SamZiaVslApplyPage {
-  headline: string
-  headlineHighlight: string
-}
-
-export interface SamZiaCallConfirmedPage {
-  headline: string
-  headlineHighlight: string
-  subheadline: string
-}
-
 // --- Settings types ---
 
 export interface HarpSettings {
@@ -71,16 +53,10 @@ export interface HarpSettings {
   iClosedBookingUrl: string
 }
 
-export interface SamZiaSettings {
-  iClosedBookingUrl: string
-}
-
 export interface VideoLibrary {
   harpVslVideoId: string
   harpPreCallVideoId: string
   harpConfirmationVideoId: string
-  samZiaVslVideoId: string
-  samZiaPreCallVideoId: string
   interview1Id: string
   interview2Id: string
   interview3Id: string
@@ -100,10 +76,6 @@ export interface SanityPageMap {
   harpWatchPage: HarpWatchPage
   harpApplyPage: HarpApplyPage
   harpCallConfirmedPage: HarpCallConfirmedPage
-  samZiaLandingPage: SamZiaLandingPage
-  samZiaVslApplyPage: SamZiaVslApplyPage
-  samZiaCallConfirmedPage: SamZiaCallConfirmedPage
   harpSettings: HarpSettings
-  samZiaSettings: SamZiaSettings
   videoLibrary: VideoLibrary
 }

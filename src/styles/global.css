@@ -15,17 +15,6 @@ html {
 body {
   font-family: 'Inter', sans-serif;
 }
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-img,
-video,
-svg {
-  max-width: 100%;
-  height: auto;
-}
 
 /* Prevent iOS zoom on input focus */
 input,
@@ -520,54 +509,3 @@ button {
   }
 }
 
-/* Sam Zia gradient text */
-.gradient-text-samzia {
-  background: linear-gradient(
-    90deg,
-    #7e1417 0%,
-    #5a0f11 6%,
-    #8b1a1d 14%,
-    #a01a1d 22%,
-    #c92a2a 32%,
-    #e63946 40%,
-    #fff5f5 44%,
-    #ff6b6b 46%,
-    #e63946 52%,
-    #d63031 60%,
-    #b82c2f 72%,
-    #8b1a1d 86%,
-    #7e1417 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientShine 3s linear infinite;
-}
-
-/* Sam Zia mesh background */
-.bg-mesh {
-  background-color: #000000;
-  position: relative;
-  overflow: hidden;
-}
-.bg-mesh::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.015;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 128px 128px;
-  filter: contrast(110%) brightness(100%);
-}
-
-/* Sam Zia spotlights */
-.spotlight {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-}

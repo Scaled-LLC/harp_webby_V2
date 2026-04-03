@@ -1,38 +1,14 @@
 import { useState } from 'react'
 
 interface ConsentCheckboxesProps {
-  variant: 'harp' | 'sam-zia'
+  variant: 'harp'
   onConsentChange?: (transactional: boolean, promotional: boolean) => void
   showError?: boolean
 }
 
-export function ConsentCheckboxes({ variant, onConsentChange, showError }: ConsentCheckboxesProps) {
+export function ConsentCheckboxes({ onConsentChange, showError }: ConsentCheckboxesProps) {
   const [transactional, setTransactional] = useState(false)
   const [promotional, setPromotional] = useState(false)
-
-  if (variant === 'sam-zia') {
-    return (
-      <>
-        <label className='flex items-start gap-3 cursor-pointer'>
-          <input
-            type='checkbox'
-            required
-            checked={transactional}
-            onChange={e => {
-              setTransactional(e.target.checked)
-              onConsentChange?.(e.target.checked, promotional)
-            }}
-            className='mt-1 size-4 rounded border-zinc-500 bg-zinc-800 text-primary focus:ring-primary focus:ring-2 cursor-pointer'
-          />
-          <span className='text-[11px] text-zinc-400 leading-relaxed'>
-            I agree to receive SMS webinar reminders and access messages from Harp Media Company. Msg frequency varies. Msg &amp; data rates may apply. Reply
-            STOP to opt out. Reply HELP for help.
-          </span>
-        </label>
-        {showError && !transactional && <span className='text-[11px] text-red-400 -mt-2 block'>Please agree to receive SMS messages to continue.</span>}
-      </>
-    )
-  }
 
   return (
     <>

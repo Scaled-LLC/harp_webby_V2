@@ -75,7 +75,7 @@ export function TrainingPage() {
           webhookUrl={config.zapier.harpTrainingWebhook}
           redirectPath='/watch'
           buttonText='Watch The Free Training Now'
-          consentVariant='sam-zia'
+          consentVariant='harp'
         />
       </Modal>
     </>

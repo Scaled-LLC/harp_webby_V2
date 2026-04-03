@@ -25,11 +25,9 @@ export const config = {
   zapier: {
     harpWebinarWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxpmm8f/',
     harpTrainingWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxz1d31/',
-    samZiaWebhook: 'PLACEHOLDER_SAM_ZIA_WEBHOOK',
   },
   iclosed: {
     harpBookingUrl: 'https://app.iclosed.io/e/harpmediamethod/harp-media-strategy-call',
-    samZiaBookingUrl: 'https://app.iclosed.io/e/Levgen/levgen-1-1-strategy-call',
     widgetScript: 'https://app.iclosed.io/assets/widget.js',
     embedUrl: 'https://app.iclosed.io/embed',
   },

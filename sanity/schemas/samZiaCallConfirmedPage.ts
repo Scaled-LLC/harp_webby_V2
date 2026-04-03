@@ -11,14 +11,14 @@ export const samZiaCallConfirmedPage = defineType({
       title: 'Headline',
       type: 'string',
       description: 'Main headline',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineHighlight',
       title: 'Headline Highlight',
       type: 'string',
       description: 'Red highlighted portion',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'subheadline',

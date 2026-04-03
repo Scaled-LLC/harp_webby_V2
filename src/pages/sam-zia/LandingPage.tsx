@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { config } from '@/config'
 import { Modal } from '@/components/ui/Modal'
 import { OptInForm } from '@/components/forms/OptInForm'
+import { SamZiaFooter } from '@/components/layout/SamZiaFooter'
 
 export function SamZiaLandingPage() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -40,13 +41,7 @@ export function SamZiaLandingPage() {
         </section>
       </main>
 
-      <footer className='relative z-10 py-12 px-4 sm:px-6 border-t border-white/8'>
-        <div className='max-w-5xl mx-auto text-center space-y-5'>
-          <span className='text-lg font-bold text-white tracking-wider'>LEVGEN LABS</span>
-          <p className='text-zinc-600 text-xs leading-relaxed max-w-2xl mx-auto'>*Individual results vary. This training is for educational purposes only.</p>
-          <p className='text-zinc-500 text-sm'>&copy; 2026 All rights reserved.</p>
-        </div>
-      </footer>
+      <SamZiaFooter />
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
         <h2 className='text-2xl font-black text-center mt-3 mb-1'>Watch The Free Training</h2>

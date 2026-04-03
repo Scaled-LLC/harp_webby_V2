@@ -11,7 +11,7 @@ export const harpConfirmationPage = defineType({
       title: 'Headline',
       type: 'string',
       description: 'Main headline shown after someone registers',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineHighlight',

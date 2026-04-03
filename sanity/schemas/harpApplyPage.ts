@@ -17,14 +17,14 @@ export const harpApplyPage = defineType({
       title: 'Headline',
       type: 'string',
       description: 'Main headline',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineHighlight',
       title: 'Headline Highlight',
       type: 'string',
       description: 'Gold highlighted portion',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineAfter',

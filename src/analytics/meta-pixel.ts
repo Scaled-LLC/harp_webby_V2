@@ -1,4 +1,7 @@
 import { config } from '@/config'
+import { createLogger } from '@/utils/logger'
+
+const log = createLogger('MetaPixel')
 
 declare global {
   interface Window {
@@ -8,7 +11,10 @@ declare global {
 }
 
 export function initMetaPixel() {
-  if (typeof window.fbq === 'function') return
+  if (typeof window.fbq === 'function') {
+    log.debug('init_skipped', { reason: 'already loaded' })
+    return
+  }
   const n = (window.fbq = function (...args: unknown[]) {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     n.callMethod ? n.callMethod.apply(n, args) : n.queue.push(args)
@@ -27,8 +33,12 @@ export function initMetaPixel() {
 
   window.fbq('init', config.metaPixel.pixelId)
   window.fbq('track', 'PageView')
+  log.info('init_success', { pixelId: config.metaPixel.pixelId })
 }
 
 export function trackMetaEvent(event: string, data?: Record<string, unknown>) {
-  if (window.fbq) window.fbq('track', event, data)
+  if (window.fbq) {
+    log.debug('track_event', { event, data })
+    window.fbq('track', event, data)
+  }
 }

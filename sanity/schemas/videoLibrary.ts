@@ -17,8 +17,7 @@ export const videoLibrary = defineType({
       title: 'Harp VSL Video ID',
       type: 'string',
       fieldset: 'mainVideos',
-      description:
-        'Wistia Video ID for the main VSL on the Watch page. Find this in your Wistia dashboard URL.',
+      description: 'Wistia Video ID for the main VSL on the Watch page. Find this in your Wistia dashboard URL.',
     }),
     defineField({
       name: 'harpPreCallVideoId',

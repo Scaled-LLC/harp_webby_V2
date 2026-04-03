@@ -11,14 +11,14 @@ export const samZiaVslApplyPage = defineType({
       title: 'Headline',
       type: 'string',
       description: 'Headline above the video',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineHighlight',
       title: 'Headline Highlight',
       type: 'string',
       description: 'Red highlighted portion',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
   ],
 })

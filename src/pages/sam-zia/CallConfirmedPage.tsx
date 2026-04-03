@@ -1,15 +1,13 @@
 import { config } from '@/config'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { IClosedWidget } from '@/components/ui/IClosedWidget'
-
-function openEmailProvider() {
-  window.open('https://mail.google.com', '_blank')
-}
+import { SamZiaFooter } from '@/components/layout/SamZiaFooter'
+import { openEmailProvider } from '@/utils/window'
 
 export function SamZiaCallConfirmedPage() {
   return (
     <div className='bg-mesh min-h-screen'>
-      <header className='relative z-10 sticky top-0 border-b border-white/10 bg-black/40 backdrop-blur-xl'>
+      <header className='sticky top-0 z-10 border-b border-white/10 bg-black/40 backdrop-blur-xl'>
         <div className='max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between'>
           <span className='text-xl font-bold text-white tracking-wider'>LEVGEN LABS</span>
           <button
@@ -89,13 +87,7 @@ export function SamZiaCallConfirmedPage() {
         </section>
       </main>
 
-      <footer className='relative z-10 py-12 px-4 sm:px-6 border-t border-white/8'>
-        <div className='max-w-5xl mx-auto text-center space-y-5'>
-          <span className='text-lg font-bold text-white tracking-wider'>LEVGEN LABS</span>
-          <p className='text-zinc-600 text-xs'>*Individual results vary. For educational purposes only.</p>
-          <p className='text-zinc-500 text-sm'>&copy; 2026 All rights reserved.</p>
-        </div>
-      </footer>
+      <SamZiaFooter />
     </div>
   )
 }

@@ -9,9 +9,6 @@ export default defineConfig({
   title: 'Harp Media',
   projectId: 'q4fk2d2r',
   dataset: 'production',
-  plugins: [
-    structureTool({ structure: deskStructure }),
-    visionTool(),
-  ],
+  plugins: [structureTool({ structure: deskStructure }), visionTool()],
   schema: { types: schemaTypes },
 })

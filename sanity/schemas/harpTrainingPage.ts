@@ -11,14 +11,14 @@ export const harpTrainingPage = defineType({
       title: 'Headline',
       type: 'string',
       description: 'Main headline on the training opt-in page',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'headlineHighlight',
       title: 'Headline Highlight',
       type: 'string',
       description: 'Gold highlighted text in the headline',
-      validation: (rule) => rule.required(),
+      validation: rule => rule.required(),
     }),
     defineField({
       name: 'subheadline',

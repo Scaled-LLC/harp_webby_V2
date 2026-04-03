@@ -6,6 +6,9 @@ import { useUtmParams, buildUtmQueryString } from '@/hooks/useUtmParams'
 import { insertOptIn } from '@/supabase/optIn'
 import { trackFormSubmit } from '@/analytics/posthog'
 import { trackMetaEvent } from '@/analytics/meta-pixel'
+import { createLogger } from '@/utils/logger'
+
+const log = createLogger('OptInForm')
 
 interface OptInFormProps {
   variant: 'harp-webinar' | 'harp-training' | 'sam-zia'
@@ -44,22 +47,26 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
 
     // Native validation
     if (!form.checkValidity()) {
+      log.debug('validation_failed', { reason: 'html5', variant })
       form.reportValidity()
       return
     }
 
     // Phone validation
     if (!phoneIsValid.current()) {
+      log.debug('validation_failed', { reason: 'phone', variant })
       return // PhoneField shows its own error
     }
 
     // Consent check
     if (!consentState.current.transactional) {
+      log.debug('validation_failed', { reason: 'consent', variant })
       setConsentError(true)
       return
     }
 
     setSubmitting(true)
+    log.info('submit_start', { variant })
     const phone = phoneGetNumber.current()
 
     const payload = {
@@ -104,8 +111,9 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
       await Promise.all([zapierPromise, supabasePromise])
       // Small delay for Zapier no-cors to complete
       await new Promise(r => setTimeout(r, 450))
-    } catch {
-      // Continue to redirect regardless
+      log.info('submit_success', { variant, redirectPath })
+    } catch (err) {
+      log.error('submit_error', { variant, error: String(err) })
     }
 
     navigate(redirectPath + buildUtmQueryString(utms))

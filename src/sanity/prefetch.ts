@@ -2,6 +2,9 @@ import { sanityClient } from './client'
 import { ALL_CONTENT_QUERY } from './queries'
 import type { SanityPageMap } from './types'
 import { config } from '@/config'
+import { createLogger } from '@/utils/logger'
+
+const log = createLogger('Sanity')
 
 const cache = new Map<string, unknown>()
 
@@ -103,25 +106,30 @@ export async function fetchAllContent(): Promise<void> {
   }
 
   if (config.sanity.projectId.startsWith('PLACEHOLDER')) {
+    log.warn('prefetch_skipped', { reason: 'placeholder config' })
     _resolve()
     return
   }
 
   try {
+    log.debug('prefetch_start')
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 3000)
     const data = await sanityClient.fetch(ALL_CONTENT_QUERY, {}, { signal: controller.signal })
     clearTimeout(timeout)
 
     // Overlay CMS data on top of defaults (null fields fall back to default)
+    let overlayCount = 0
     for (const [key, value] of Object.entries(data)) {
       if (value) {
         const defaultVal = DEFAULTS[key as keyof SanityPageMap]
         cache.set(key, { ...defaultVal, ...value })
+        overlayCount++
       }
     }
+    log.info('prefetch_success', { pagesLoaded: overlayCount })
   } catch (err) {
-    console.warn('[Sanity] Prefetch failed, using defaults:', err)
+    log.warn('prefetch_failed', { error: String(err) })
   }
 
   _resolve()

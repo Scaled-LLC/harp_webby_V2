@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "sanity dev",
     "build": "sanity build",
-    "deploy": "sanity deploy",
+    "import-data": "sanity dataset import data/production.ndjson production --missing",
+    "deploy": "sanity dataset import data/production.ndjson production --missing && sanity deploy",
     "start": "sanity start"
   },
   "dependencies": {

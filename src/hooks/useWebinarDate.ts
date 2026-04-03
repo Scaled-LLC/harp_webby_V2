@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { getSettings } from '@/sanity/prefetch'
+import { fetchSingleton } from '@/sanity/prefetch'
 
 /**
  * Maps timezone abbreviations the user sets in Sanity
@@ -98,23 +98,23 @@ function buildWebinarDate(
  * reading config.webinarDate directly.
  */
 export function useWebinarDate(): WebinarDateInfo {
-  const settings = getSettings('harp')
+  const settings = fetchSingleton('harpSettings')
 
   return useMemo(() => {
-    const d = settings?.webinarDate || '2026-04-05'
-    const t = settings?.webinarTime || '7:00 PM'
-    const tz = settings?.webinarTimezone || 'EST'
+    const d = settings.webinarDate || '2026-04-05'
+    const t = settings.webinarTime || '7:00 PM'
+    const tz = settings.webinarTimezone || 'EST'
     return buildWebinarDate(d, t, tz)
-  }, [settings?.webinarDate, settings?.webinarTime, settings?.webinarTimezone])
+  }, [settings.webinarDate, settings.webinarTime, settings.webinarTimezone])
 }
 
 /**
  * Non-hook version for use outside React components (e.g. module-level).
  */
 export function getWebinarDate(): WebinarDateInfo {
-  const settings = getSettings('harp')
-  const d = settings?.webinarDate || '2026-04-05'
-  const t = settings?.webinarTime || '7:00 PM'
-  const tz = settings?.webinarTimezone || 'EST'
+  const settings = fetchSingleton('harpSettings')
+  const d = settings.webinarDate || '2026-04-05'
+  const t = settings.webinarTime || '7:00 PM'
+  const tz = settings.webinarTimezone || 'EST'
   return buildWebinarDate(d, t, tz)
 }

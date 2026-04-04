@@ -11,7 +11,7 @@ import { createLogger } from '@/utils/logger'
 const log = createLogger('OptInForm')
 
 interface OptInFormProps {
-  variant: 'harp-webinar' | 'harp-training'
+  variant: 'webinar' | 'vsl-training'
   webhookUrl: string
   redirectPath: string
   buttonText?: string

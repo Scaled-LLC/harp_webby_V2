@@ -9,7 +9,7 @@ import { useRevealOnScroll } from '@/hooks/useRevealOnScroll'
 import { config } from '@/config'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 
-export function HarpLayout() {
+export function WebinarLayout() {
   const [modalOpen, setModalOpen] = useState(false)
   const webinar = useWebinarDate()
   useRevealOnScroll()
@@ -25,7 +25,7 @@ export function HarpLayout() {
         <div className='h-1 w-full bg-primary rounded-t-xl absolute top-0 left-0' />
         <h2 className='text-2xl font-black text-center mt-3 mb-1'>Secure Your Spot</h2>
         <p className='text-primary text-sm font-bold text-center mb-7'>{webinar.fullLabel}</p>
-        <OptInForm variant='harp-webinar' webhookUrl={config.zapier.harpWebinarWebhook} redirectPath='/confirmation' />
+        <OptInForm variant='webinar' webhookUrl={config.zapier.webinarWebhook} redirectPath='/confirmation' />
       </Modal>
     </div>
   )

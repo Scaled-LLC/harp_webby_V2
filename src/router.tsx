@@ -1,21 +1,21 @@
 import { createBrowserRouter } from 'react-router'
-import { HarpLayout } from '@/components/layout/HarpLayout'
+import { WebinarLayout } from '@/components/layout/WebinarLayout'
 import { SimpleHarpLayout } from '@/components/layout/SimpleHarpLayout'
-import { VslFunnelLayout } from '@/components/layout/VslFunnelLayout'
+import { VslLayout } from '@/components/layout/VslLayout'
 
-import { HomePage } from '@/pages/HomePage'
-import { ConfirmationPage } from '@/pages/ConfirmationPage'
+import { HomePage } from '@/pages/webinar/HomePage'
+import { ConfirmationPage } from '@/pages/webinar/ConfirmationPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { RefundPolicyPage } from '@/pages/RefundPolicyPage'
 import { TermsPage } from '@/pages/TermsPage'
-import { TrainingPage } from '@/pages/TrainingPage'
-import { WatchPage } from '@/pages/WatchPage'
-import { ApplyPage } from '@/pages/ApplyPage'
-import { CallConfirmedPage } from '@/pages/CallConfirmedPage'
+import { TrainingPage } from '@/pages/vsl/TrainingPage'
+import { WatchPage } from '@/pages/vsl/WatchPage'
+import { ApplyPage } from '@/pages/vsl/ApplyPage'
+import { CallConfirmedPage } from '@/pages/vsl/CallConfirmedPage'
 
 export const router = createBrowserRouter([
   {
-    element: <HarpLayout />,
+    element: <WebinarLayout />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'confirmation', element: <ConfirmationPage /> },
@@ -30,7 +30,7 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <VslFunnelLayout />,
+    element: <VslLayout />,
     children: [
       { path: 'training', element: <TrainingPage /> },
       { path: 'watch', element: <WatchPage /> },

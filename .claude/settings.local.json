@@ -30,7 +30,12 @@
       "WebFetch(domain:docs.wistia.com)",
       "Bash(cp -r assets/* public/assets/)",
       "Bash(cp -r \"Testimonial section/\"* public/assets/testimonials/)",
-      "Bash(tee /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/src/vite-env.d.ts:*)"
+      "Bash(tee /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/src/vite-env.d.ts:*)",
+      "Bash(mkdir -p webinar vsl)",
+      "Bash(mv HomePage.tsx ConfirmationPage.tsx webinar/)",
+      "Bash(mv TrainingPage.tsx WatchPage.tsx ApplyPage.tsx CallConfirmedPage.tsx vsl/)",
+      "Bash(mv HarpLayout.tsx WebinarLayout.tsx)",
+      "Bash(mv VslFunnelLayout.tsx VslLayout.tsx)"
     ],
     "deny": [
       "Bash(npm *)",

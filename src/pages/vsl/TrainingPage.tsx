@@ -71,8 +71,8 @@ export function TrainingPage() {
         <h2 className='text-2xl font-black text-center mt-3 mb-1'>Get Instant Access</h2>
         <p className='text-primary text-sm font-semibold text-center mb-6'>Watch the free training now</p>
         <OptInForm
-          variant='harp-training'
-          webhookUrl={config.zapier.harpTrainingWebhook}
+          variant='vsl-training'
+          webhookUrl={config.zapier.vslWebhook}
           redirectPath='/watch'
           buttonText='Watch The Free Training Now'
           consentVariant='harp'

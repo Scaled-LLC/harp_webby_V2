@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router'
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll'
 
-export function VslFunnelLayout() {
+export function VslLayout() {
   useRevealOnScroll()
 
   return (

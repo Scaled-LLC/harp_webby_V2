@@ -1,0 +1,25 @@
+{
+  "name": "harp-webby-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "import-data": "sanity dataset import data/production.ndjson production --missing",
+    "deploy": "sanity dataset import data/production.ndjson production --missing && sanity deploy",
+    "start": "sanity start"
+  },
+  "dependencies": {
+    "@sanity/cli": "^6.3.1",
+    "@sanity/vision": "^5.19.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanity": "^5.19.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.8",
+    "typescript": "~5.7.2"
+  }
+}

@@ -42,7 +42,7 @@ export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: Wist
       video_name: name ?? mediaId,
       wistia_media_id: mediaId,
       seconds_watched: el.secondsWatched ?? 0,
-      percent_watched: el.percentWatched ?? 0,
+      percent_watched: Math.round((el.percentWatched ?? 0) * 10000) / 100,
       duration: el.duration ?? 0,
     }
     console.log(`%c[PostHog] video_watched`, PH_STYLE, data)

@@ -1,29 +1,46 @@
 export const textTestimonials = [
   {
     name: 'Isaiah',
-    result: '$32K month',
-    quote:
-      'Before joining I was stuck at $8K/month doing everything myself. Within 60 days I hit my first $32K month and finally have systems that run without me.',
+    initial: 'I',
+    gradient: 'bg-zinc-700',
+    darkText: false,
+    avatar:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuD4wnmWhqpU5cam7A5kDczYs9rqi2VhCYT05uMke0GDFGMlCvY5XiE4gnOnK9jE4xieinQZQvURcCONZQ9EGCUdTpNNGXYTZDqZ4SMaHWImXVlH2NfkpBvgd_l0V2emWoVlGCj27irizWFqcrXmeaOeFbW15FdJS1Oak4oqA6QtTCoHGVuQkDeL_IS9d-XMok0lrQo5ITW-WMGDUPifT0mNZtbDORhCsh80qu5F0ScOd9TOJpE0ew5irm5KgaftS1iSM61iCjd5tBsg',
+    result: 'Youth pastor. $5K/month to $30K/month in 4 months + $55K PIF.',
+    story: 'Quit his job, went all in, built a full team handling all fulfillment. Then closed a $55K paid-in-full deal on top of his best month ever.',
   },
   {
     name: 'Ben',
-    result: '$41K month',
-    quote: 'I went from burning out at $12K/month to consistently hitting $40K+. The offer positioning alone was worth 10x the investment.',
+    initial: 'B',
+    gradient: 'bg-gradient-to-br from-amber-400 to-amber-600',
+    darkText: true,
+    result: 'Freelancer. $6K/month to $30K-$40K/month consistently. Best month: $75K.',
+    story:
+      "Clients kept dropping off and he couldn't break past the ceiling. Six months later he was stacking $30K to $40K months like clockwork. Over $500K in new deals in a year.",
   },
   {
     name: 'Michael',
-    result: '$28K month',
-    quote: 'Went from $6K months to $28K in under 90 days. The scaling system gave me clarity on exactly what to focus on and what to cut.',
+    initial: 'M',
+    gradient: 'bg-gradient-to-br from-stone-400 to-stone-600',
+    darkText: false,
+    result: '$27K PIF in 5 days. No ads.',
+    story: 'Used the pitch deck templates and starter offer we built for him. Closed a $27K paid-in-full deal before he ever ran a single ad.',
   },
   {
     name: 'Luke',
-    result: '$50K month',
-    quote: 'Hit $50K last month for the first time ever. The fulfillment systems alone saved me 20+ hours a week so I could focus on growth.',
+    initial: 'L',
+    gradient: 'bg-gradient-to-br from-yellow-500 to-yellow-700',
+    darkText: true,
+    result: 'Zero to $20K/month MRR in 1 month. Sold for $60K. Did it again.',
+    story: 'Started from nothing. Built it, proved the system worked, sold the whole agency, then did the exact same thing with a new one.',
   },
   {
     name: 'Jake',
-    result: '$37K month',
-    quote: 'I was skeptical but the results speak for themselves. $37K month with better margins than when I was doing $15K. Game changer.',
+    initial: 'J',
+    gradient: 'bg-gradient-to-br from-orange-400 to-orange-600',
+    darkText: true,
+    result: 'AI agency. $45K PIF. Same system, different service.',
+    story: 'Proved the method works way beyond video. Same pitch structure. Same sales process. Different service. Same results.',
   },
 ]
 

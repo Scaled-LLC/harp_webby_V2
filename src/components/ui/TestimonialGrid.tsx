@@ -7,15 +7,36 @@ interface TestimonialGridProps {
 
 export function TestimonialGrid({ ctaCard }: TestimonialGridProps) {
   return (
-    <section className='py-14 reveal'>
-      <div className='max-w-6xl mx-auto px-4 sm:px-6'>
-        <h2 className='text-2xl sm:text-3xl font-black text-center mb-10'>What Agency Owners Are Saying</h2>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+    <section className='py-12 sm:py-16 bg-zinc-950/50 reveal relative'>
+      <div className='absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -top-24 -left-24 pointer-events-none' />
+      <div className='absolute w-[500px] h-[500px] rounded-full bg-[#C5A059] opacity-[0.05] blur-[120px] -bottom-24 -right-24 pointer-events-none' />
+      <div className='max-w-5xl mx-auto px-4 sm:px-6'>
+        <h2 className='text-2xl font-black text-white mb-2'>
+          Real <span className='text-gradient'>Results</span>
+        </h2>
+        <p className='text-zinc-400 mb-8 font-light'>See who else made the smart move.</p>
+        <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-5'>
           {textTestimonials.map(t => (
-            <div key={t.name} className='c-card card-hover p-6 rounded-2xl border border-white/10 bg-zinc-900/60'>
-              <p className='text-primary text-sm font-bold mb-2'>{t.result}</p>
-              <p className='text-slate-300 text-sm leading-relaxed mb-4'>"{t.quote}"</p>
-              <p className='text-white font-semibold text-sm'>- {t.name}</p>
+            <div key={t.name} className='bg-zinc-900 p-6 rounded-2xl border border-white/8 card-hover'>
+              <div className='flex items-center gap-3 mb-4'>
+                {t.avatar ? (
+                  <div className='size-11 rounded-full bg-zinc-700 overflow-hidden'>
+                    <img alt={t.name} className='w-full h-full object-cover' src={t.avatar} />
+                  </div>
+                ) : (
+                  <div
+                    className={`size-11 rounded-full ${t.gradient} flex items-center justify-center ${t.darkText ? 'text-background-dark' : 'text-white'} font-black`}
+                  >
+                    {t.initial}
+                  </div>
+                )}
+                <div>
+                  <p className='font-black text-white'>{t.name.toUpperCase()}</p>
+                  <div className='text-primary text-xs'>★★★★★</div>
+                </div>
+              </div>
+              <p className='text-primary text-sm font-semibold mb-2'>{t.result}</p>
+              <p className='text-zinc-400 text-sm leading-relaxed'>{t.story}</p>
             </div>
           ))}
           {ctaCard}

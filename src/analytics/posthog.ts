@@ -35,8 +35,8 @@ export function trackFormSubmit(formName: string, fields: Record<string, unknown
 }
 
 export function trackOptIn(funnel: string, fields: Record<string, unknown>) {
-  phLog('opt-in', { funnel, ...fields })
-  posthog.capture('opt-in', {
+  phLog('opt_in', { funnel, ...fields })
+  posthog.capture('opt_in', {
     funnel,
     ...fields,
   })

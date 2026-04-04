@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures leads via webinar/training opt-ins, funnels to VSL, then strategy call booking.
+React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures leads via webinar/training opt_ins, funnels to VSL, then strategy call booking.
 
 **No auth, no SSR, no global state, no backend API.**
 
@@ -145,7 +145,7 @@ src/
 |-----------|-------|-------|
 | `Modal` | `isOpen`, `onClose`, `children` | Portal-based, ESC/backdrop close, scroll lock |
 | `CountdownTimer` | none | Reads `useWebinarDate()`, shows "We're Live Now!" when expired |
-| `WistiaPlayer` | `mediaId`, `aspect?`, `className?` | Lazy-loads Wistia scripts. Auto-tracks `video_watched` PostHog events on pause/end (seconds_watched, percent_watched, duration, visitor_key) |
+| `WistiaPlayer` | `mediaId`, `name?`, `aspect?`, `className?` | Lazy-loads Wistia scripts. Auto-tracks `video_watched` PostHog events on pause/end (video_name, seconds_watched, percent_watched, duration). Uses native DOM events on `<wistia-player>` web component (not `window._wq`). |
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
@@ -180,14 +180,14 @@ src/
 1. HTML5 validation → phone validation → consent check
 2. Build payload (name, email, phone, consent, UTMs, page info)
 3. `posthog.identify(email)` — links anonymous user to their email
-4. **Parallel:** Zapier webhook (no-cors) + Supabase insert + PostHog `opt-in` event + PostHog `form_submit` event + Meta Pixel Lead
+4. **Parallel:** Zapier webhook (no-cors) + Supabase insert + PostHog `opt_in` event + PostHog `form_submit` event + Meta Pixel Lead
 5. 450ms delay → navigate with UTM query string
 
 ### Analytics Events
 | Event | Trigger | Properties |
 |-------|---------|------------|
 | `funnel_pageview` | Every route change (fired by layouts) | `funnel` (webinar/vsl), `path` |
-| `opt-in` | Form submission | `funnel`, full form payload |
+| `opt_in` | Form submission | `funnel`, full form payload |
 | `form_submit` | Form submission | `form_name` (variant), full form payload |
 | `video_watched` | Video pause or end | `wistia_media_id`, `seconds_watched`, `percent_watched`, `duration`, `visitor_key` |
 

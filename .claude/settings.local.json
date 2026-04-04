@@ -35,7 +35,8 @@
       "Bash(mv HomePage.tsx ConfirmationPage.tsx webinar/)",
       "Bash(mv TrainingPage.tsx WatchPage.tsx ApplyPage.tsx CallConfirmedPage.tsx vsl/)",
       "Bash(mv HarpLayout.tsx WebinarLayout.tsx)",
-      "Bash(mv VslFunnelLayout.tsx VslLayout.tsx)"
+      "Bash(mv VslFunnelLayout.tsx VslLayout.tsx)",
+      "Read(//Users/davidrakosi/.agents/skills/clerk/**)"
     ],
     "deny": [
       "Bash(npm *)",

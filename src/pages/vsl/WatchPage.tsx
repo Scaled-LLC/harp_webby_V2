@@ -4,10 +4,13 @@ import { ProofCarousel } from '@/components/ui/ProofCarousel'
 import { TestimonialGrid } from '@/components/ui/TestimonialGrid'
 import { VideoTestimonialGrid } from '@/components/ui/VideoTestimonialGrid'
 import { VslFooter } from '@/components/layout/VslFooter'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 /* ───────────────────────── main page ──────────────────────────────── */
 
 export function WatchPage() {
+  const page = useSanityPage('harpWatchPage')
+  const videos = useSanityPage('videoLibrary')
   return (
     <>
       {/* header */}
@@ -23,19 +26,17 @@ export function WatchPage() {
         <div className='section-glow w-[520px] h-[520px] -bottom-40 -left-20' />
         <div className='max-w-6xl mx-auto px-4 sm:px-6'>
           <h1 className='fade-in-up text-3xl sm:text-5xl font-black leading-tight text-center max-w-5xl mx-auto'>
-            The Agency Scaling System: How I Went from <span className='text-gradient'>$5K to $75K/Month</span> and How You Can Too
+            {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span> {page.headlineAfter}
           </h1>
-          <p className='fade-in-up delay-1 text-slate-300 italic text-center max-w-3xl mx-auto mt-4'>
-            Watch this video to discover the exact 5-step system I use today to run my agency on autopilot and personally help 200+ agency owners do the same.
-          </p>
+          <p className='fade-in-up delay-1 text-slate-300 italic text-center max-w-3xl mx-auto mt-4'>{page.subheadline}</p>
 
           <div className='embed-shell mt-8 max-w-4xl mx-auto reveal'>
-            <WistiaPlayer mediaId='o4zxix04ho' name='vsl-main' />
+            <WistiaPlayer mediaId={videos.harpVslVideoId} name='vsl-main' />
           </div>
 
           <div className='text-center mt-8 reveal'>
             <Link to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
-              Apply For A Free Scaling Call
+              {page.ctaButtonText}
               <span className='material-symbols-outlined text-[18px]'>arrow_forward</span>
             </Link>
           </div>
@@ -85,7 +86,7 @@ export function WatchPage() {
             <h3 className='text-2xl sm:text-4xl font-black leading-tight mb-4'>Ready to install this system into your agency?</h3>
             <p className='text-zinc-300 mb-6'>Book your free scaling call and map your next move.</p>
             <Link to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
-              Apply For A Free Scaling Call
+              {page.ctaButtonText}
               <span className='material-symbols-outlined text-[18px]'>arrow_forward</span>
             </Link>
           </div>

@@ -3,10 +3,12 @@ import { config } from '@/config'
 import { Modal } from '@/components/ui/Modal'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { VslFooter } from '@/components/layout/VslFooter'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 export function TrainingPage() {
   const [modalOpen, setModalOpen] = useState(false)
   const open = () => setModalOpen(true)
+  const page = useSanityPage('harpTrainingPage')
 
   return (
     <>
@@ -25,14 +27,10 @@ export function TrainingPage() {
               Free Training Reveals...
             </p>
             <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl font-black leading-tight'>
-              Learn How to Scale Your Agency to <span className='text-gradient'>$30K-$50K Months</span>
+              {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span>
             </h1>
-            <p className='fade-in-up delay-2 text-slate-300 text-lg font-light leading-relaxed max-w-4xl mx-auto'>
-              How I scaled my agency from $5K to $75K/month and how 200+ agency owners are using this same system to hit $30K-$50K months in 90 days or less.
-            </p>
-            <p className='fade-in-up delay-3 text-slate-400 italic'>
-              Without needing a huge following, a massive team, or burning yourself out doing everything alone.
-            </p>
+            <p className='fade-in-up delay-2 text-slate-300 text-lg font-light leading-relaxed max-w-4xl mx-auto'>{page.subheadline}</p>
+            <p className='fade-in-up delay-3 text-slate-400 italic'>{page.subtext}</p>
           </div>
 
           <div className='mt-8 max-w-4xl mx-auto reveal'>

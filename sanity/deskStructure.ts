@@ -21,16 +21,19 @@ export const deskStructure = (S: StructureBuilder) =>
           S.list()
             .title('Harp Funnel Pages')
             .items([
-              S.listItem().title('Home Page').id('harpHomePage').child(S.document().schemaType('harpHomePage').documentId('harpHomePage')),
-              S.listItem().title('Training Page').id('harpTrainingPage').child(S.document().schemaType('harpTrainingPage').documentId('harpTrainingPage')),
-              S.listItem().title('Watch Page').id('harpWatchPage').child(S.document().schemaType('harpWatchPage').documentId('harpWatchPage')),
-              S.listItem().title('Apply Page').id('harpApplyPage').child(S.document().schemaType('harpApplyPage').documentId('harpApplyPage')),
+              S.listItem().title('Home Page (/)').id('harpHomePage').child(S.document().schemaType('harpHomePage').documentId('harpHomePage')),
               S.listItem()
-                .title('Call Confirmed')
+                .title('Training Page (/training)')
+                .id('harpTrainingPage')
+                .child(S.document().schemaType('harpTrainingPage').documentId('harpTrainingPage')),
+              S.listItem().title('Watch Page (/watch)').id('harpWatchPage').child(S.document().schemaType('harpWatchPage').documentId('harpWatchPage')),
+              S.listItem().title('Apply Page (/apply)').id('harpApplyPage').child(S.document().schemaType('harpApplyPage').documentId('harpApplyPage')),
+              S.listItem()
+                .title('Call Confirmed (/call-confirmed)')
                 .id('harpCallConfirmedPage')
                 .child(S.document().schemaType('harpCallConfirmedPage').documentId('harpCallConfirmedPage')),
               S.listItem()
-                .title('Confirmation Page')
+                .title('Confirmation Page (/confirmation)')
                 .id('harpConfirmationPage')
                 .child(S.document().schemaType('harpConfirmationPage').documentId('harpConfirmationPage')),
             ]),

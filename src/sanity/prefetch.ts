@@ -25,9 +25,9 @@ const DEFAULTS: SanityPageMap = {
     announcementBarMobileText: 'LIVE WEBINAR - LIMITED SPOTS. REGISTER NOW.',
   },
   harpConfirmationPage: {
-    headline: "You're In!",
-    headlineHighlight: 'Registration Confirmed',
-    subheadline: 'Check your inbox for your confirmation email with all the details.',
+    headline: 'You Made a',
+    headlineHighlight: 'Smart Move.',
+    subheadline: "Do these three things before the webinar so you show up ready and don't miss anything.",
   },
   harpTrainingPage: {
     headline: 'Learn How to Scale Your Agency to',

@@ -4,6 +4,7 @@ import { config } from '@/config'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { CountdownTimer } from '@/components/ui/CountdownTimer'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 /* ─── SVG icons for benefit cards ─── */
 const PuzzleIcon = () => (
@@ -159,6 +160,7 @@ const testimonials = [
 export function HomePage() {
   const { openRegModal } = useOutletContext<{ openRegModal: () => void }>()
   const webinar = useWebinarDate()
+  const page = useSanityPage('harpHomePage')
 
   return (
     <>
@@ -176,13 +178,10 @@ export function HomePage() {
             </div>
 
             <h1 className='fade-in-up delay-1 text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-5'>
-              How Agency Owners Are Scaling From <span className='text-gradient'>$5K to $30K+</span> Months Using a System That Runs Without Them
+              {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span> {page.headlineAfter}
             </h1>
 
-            <p className='fade-in-up delay-2 text-zinc-400 text-base sm:text-lg leading-relaxed mb-6 max-w-xl'>
-              Join the live training where I'll break down the exact 5-step system behind{' '}
-              <span className='text-primary font-semibold'>200+ agency transformations</span> — and show you how to install it in your business this month.
-            </p>
+            <p className='fade-in-up delay-2 text-zinc-400 text-base sm:text-lg leading-relaxed mb-6 max-w-xl'>{page.subheadline}</p>
 
             {/* Pills */}
             <div className='fade-in-up delay-3 flex flex-wrap gap-3 mb-6'>

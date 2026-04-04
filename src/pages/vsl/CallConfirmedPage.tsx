@@ -1,54 +1,58 @@
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { ProofCarousel } from '@/components/ui/ProofCarousel'
 import { VslFooter } from '@/components/layout/VslFooter'
+import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider, openCalendarLink } from '@/utils/window'
 
-const faqVideos = [
+const faqVideosMeta = [
   {
-    id: 'o4bsd6z5ts',
+    key: 'faq1Id' as const,
     name: 'faq-what-is-harp',
     title: '"What is the Harp Media Method?"',
     desc: 'The 5-step system Alex built after scaling from $5K to $75K months — plugged into 200+ agencies across every service type.',
   },
   {
-    id: 'di63b46a43',
+    key: 'faq2Id' as const,
     name: 'faq-how-different',
     title: '"How is this different from every other coaching program?"',
     desc: "We don't hand you a portal and disappear. We get inside your business and build the systems with you.",
   },
   {
-    id: 'kb76xoi0bv',
+    key: 'faq3Id' as const,
     name: 'faq-time-commitment',
     title: '"How much time does this actually take?"',
     desc: '5-7 hrs/week in month one. By 90 days most people are stepping back from operations.',
   },
   {
-    id: 'ibmddtosgk',
+    key: 'faq4Id' as const,
     name: 'faq-non-videographer',
     title: '"I\'m not a videographer. Does this work for my agency?"',
     desc: 'Jake closed a $45K deal for his AI agency with this exact system. Social media, paid ads, content — it all works.',
   },
   {
-    id: 'mcx5uzj31w',
+    key: 'faq5Id' as const,
     name: 'faq-past-10k',
     title: '"Can I actually get past $10K months?"',
     desc: "Ben hit $75K in a single month. Luke hit $20K MRR in month one. That's literally what we do.",
   },
   {
-    id: 'k4mcj0l8m1',
+    key: 'faq6Id' as const,
     name: 'faq-who-is-this-for',
     title: '"Who Is This For?"',
     desc: "Agency owners at any stage. Stuck at $5K-$10K or doing $20K+ but can't get out of the weeds — this is built for you.",
   },
 ]
 
-const interviewVideos = [
-  { id: '07glrx95lp', name: 'interview-1' },
-  { id: 'uflp867pdl', name: 'interview-2' },
-  { id: 'i7dwts84ut', name: 'interview-3' },
+const interviewVideoKeys = [
+  { key: 'interview1Id' as const, name: 'interview-1' },
+  { key: 'interview2Id' as const, name: 'interview-2' },
+  { key: 'interview3Id' as const, name: 'interview-3' },
 ]
 
 export function CallConfirmedPage() {
+  const page = useSanityPage('harpCallConfirmedPage')
+  const videos = useSanityPage('videoLibrary')
+
   return (
     <>
       {/* header */}
@@ -97,11 +101,9 @@ export function CallConfirmedPage() {
             </div>
 
             <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl md:text-6xl font-black leading-tight mb-5'>
-              YOUR CALL IS NOT CONFIRMED: <span className='text-gradient'>Complete The Steps Below To Lock In Your Time</span>
+              {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span>
             </h1>
-            <p className='fade-in-up delay-2 text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl'>
-              Watch this short prep video now so you know exactly what to expect, how to show up prepared, and how to get the most from your strategy call.
-            </p>
+            <p className='fade-in-up delay-2 text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl'>{page.subheadline}</p>
           </div>
         </div>
       </section>
@@ -114,7 +116,7 @@ export function CallConfirmedPage() {
             <h2 className='text-2xl sm:text-4xl font-black'>Watch This Before Your Call</h2>
           </div>
           <div className='embed-shell rounded-2xl overflow-hidden border border-white/10'>
-            <WistiaPlayer mediaId='y698bt6lcl' name='pre-call-video' />
+            <WistiaPlayer mediaId={videos.harpPreCallVideoId} name='pre-call-video' />
           </div>
         </div>
       </section>
@@ -196,12 +198,12 @@ export function CallConfirmedPage() {
           <h2 className='text-2xl sm:text-4xl font-black mb-2'>Get Answers to FAQs</h2>
           <p className='text-zinc-300 mb-8'>Watch these before your call so we can spend your time on strategy, not basics.</p>
           <div className='grid sm:grid-cols-2 gap-6'>
-            {faqVideos.map(v => (
-              <article key={v.id} className='bg-zinc-900 border border-white/10 rounded-2xl p-5 card-hover'>
+            {faqVideosMeta.map(v => (
+              <article key={v.key} className='bg-zinc-900 border border-white/10 rounded-2xl p-5 card-hover'>
                 <h3 className='font-black mb-1'>{v.title}</h3>
                 <p className='text-zinc-400 text-sm leading-relaxed mb-4'>{v.desc}</p>
                 <div className='embed-shell'>
-                  <WistiaPlayer mediaId={v.id} name={v.name} />
+                  <WistiaPlayer mediaId={videos[v.key]} name={v.name} />
                 </div>
               </article>
             ))}
@@ -217,9 +219,9 @@ export function CallConfirmedPage() {
 
           <h3 className='text-2xl sm:text-3xl font-black mt-12 mb-5'>Check out these agency owner interviews...</h3>
           <div className='grid md:grid-cols-3 gap-5'>
-            {interviewVideos.map(v => (
-              <div key={v.id} className='embed-shell'>
-                <WistiaPlayer mediaId={v.id} name={v.name} />
+            {interviewVideoKeys.map(v => (
+              <div key={v.key} className='embed-shell'>
+                <WistiaPlayer mediaId={videos[v.key]} name={v.name} />
               </div>
             ))}
           </div>

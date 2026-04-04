@@ -1,43 +1,44 @@
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { ProofCarousel } from '@/components/ui/ProofCarousel'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
+import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider } from '@/utils/window'
 
 const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/5n8x33t5a7s8sv'
 
-const faqVideos = [
+const faqVideosMeta = [
   {
-    id: 'o4bsd6z5ts',
+    key: 'faq1Id' as const,
     name: 'faq-what-is-harp',
     title: '"What is the Harp Media Method?"',
     desc: 'The 5-step system Alex built after scaling from $5K to $75K months — plugged into 200+ agencies across every service type.',
   },
   {
-    id: 'di63b46a43',
+    key: 'faq2Id' as const,
     name: 'faq-figure-out-alone',
     title: '"Can\'t I Just Figure This Out On My Own?"',
     desc: "Yeah, you CAN figure it out yourself... The question is how long is that going to take you and how much is it going to cost you while you're figuring it out.",
   },
   {
-    id: 'kb76xoi0bv',
+    key: 'faq3Id' as const,
     name: 'faq-time-commitment',
     title: '"How much time does this actually take?"',
     desc: '5-7 hrs/week in month one. By 90 days most people are stepping back from operations.',
   },
   {
-    id: 'ibmddtosgk',
+    key: 'faq4Id' as const,
     name: 'faq-non-videographer',
     title: '"I\'m not a videographer. Does this work for my agency?"',
     desc: 'Jake closed a $45K deal for his AI agency with this exact system. Social media, paid ads, content — it all works.',
   },
   {
-    id: 'mcx5uzj31w',
+    key: 'faq5Id' as const,
     name: 'faq-past-10k',
     title: '"Can I actually get past $10K months?"',
     desc: "Ben hit $75K in a single month. Luke hit $20K MRR in month one. That's literally what we do.",
   },
   {
-    id: 'k4mcj0l8m1',
+    key: 'faq6Id' as const,
     name: 'faq-who-is-this-for',
     title: '"Who Is This For?"',
     desc: "Agency owners at any stage. Stuck at $5K-$10K or doing $20K+ but can't get out of the weeds — this is built for you.",
@@ -107,10 +108,10 @@ const testimonials = [
   },
 ]
 
-const interviewVideos = [
-  { id: '07glrx95lp', name: 'interview-1' },
-  { id: 'uflp867pdl', name: 'interview-2' },
-  { id: 'i7dwts84ut', name: 'interview-3' },
+const interviewVideoKeys = [
+  { key: 'interview1Id' as const, name: 'interview-1' },
+  { key: 'interview2Id' as const, name: 'interview-2' },
+  { key: 'interview3Id' as const, name: 'interview-3' },
 ]
 
 function openGoogleCalendar(webinar: ReturnType<typeof useWebinarDate>) {
@@ -123,6 +124,8 @@ function openGoogleCalendar(webinar: ReturnType<typeof useWebinarDate>) {
 
 export function ConfirmationPage() {
   const webinar = useWebinarDate()
+  const page = useSanityPage('harpConfirmationPage')
+  const videos = useSanityPage('videoLibrary')
 
   return (
     <>
@@ -153,12 +156,10 @@ export function ConfirmationPage() {
             </div>
 
             <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl md:text-7xl font-black text-white leading-none tracking-tight mb-6'>
-              You Made a <span className='text-gradient'>Smart Move.</span>
+              {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span>
             </h1>
 
-            <p className='fade-in-up delay-2 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed mb-8 font-light'>
-              Do these three things before {webinar.dayOfWeek} so you show up ready and don't miss anything.
-            </p>
+            <p className='fade-in-up delay-2 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed mb-8 font-light'>{page.subheadline}</p>
 
             {/* Event details pills */}
             <div className='fade-in-up delay-3 flex flex-wrap gap-4'>
@@ -206,7 +207,7 @@ export function ConfirmationPage() {
             <p className='text-slate-400 mt-2 text-sm font-light'>What to expect, how to prepare, and how to get the most out of {webinar.dayOfWeek}.</p>
           </div>
           <div className='rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60'>
-            <WistiaPlayer mediaId='ac8ihrfz73' name='confirmation-video' />
+            <WistiaPlayer mediaId={videos.harpConfirmationVideoId} name='confirmation-video' />
           </div>
         </div>
       </section>
@@ -360,12 +361,12 @@ export function ConfirmationPage() {
           </h2>
           <p className='text-zinc-400 mb-10 font-light'>Watch Alex answer the most common questions directly.</p>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-10 sm:mb-12'>
-            {faqVideos.map(v => (
-              <div key={v.id} className='bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
+            {faqVideosMeta.map(v => (
+              <div key={v.key} className='bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
                 <h3 className='font-black text-white mb-1'>{v.title}</h3>
                 <p className='text-zinc-400 text-sm leading-relaxed mb-4'>{v.desc}</p>
                 <div className='rounded-xl overflow-hidden border border-white/8'>
-                  <WistiaPlayer mediaId={v.id} name={v.name} />
+                  <WistiaPlayer mediaId={videos[v.key]} name={v.name} />
                 </div>
               </div>
             ))}
@@ -444,9 +445,9 @@ export function ConfirmationPage() {
           <h2 className='text-2xl sm:text-3xl font-black text-white mb-2'>Check out these agency owner interviews...</h2>
           <p className='text-zinc-400 mb-6 font-light'>Real agency owners sharing their results with The Harp Media Method.</p>
           <div className='grid md:grid-cols-3 gap-5'>
-            {interviewVideos.map(v => (
-              <div key={v.id} className='embed-shell'>
-                <WistiaPlayer mediaId={v.id} name={v.name} />
+            {interviewVideoKeys.map(v => (
+              <div key={v.key} className='embed-shell'>
+                <WistiaPlayer mediaId={videos[v.key]} name={v.name} />
               </div>
             ))}
           </div>

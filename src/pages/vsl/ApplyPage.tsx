@@ -1,8 +1,10 @@
 import { config } from '@/config'
 import { IClosedWidget } from '@/components/ui/IClosedWidget'
 import { VslFooter } from '@/components/layout/VslFooter'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 export function ApplyPage() {
+  const page = useSanityPage('harpApplyPage')
   return (
     <>
       <header className='sticky top-0 z-40 border-b border-white/10 bg-[#1c1816]/80 backdrop-blur-xl'>
@@ -17,13 +19,11 @@ export function ApplyPage() {
       <main className='relative py-14 reveal'>
         <div className='section-glow w-[560px] h-[560px] -top-40 left-1/2 -translate-x-1/2' />
         <div className='max-w-6xl mx-auto px-4 sm:px-6'>
-          <p className='text-center text-primary italic font-semibold mb-3'>*Only for agency owners serious about scaling to $30K-$50K months*</p>
+          <p className='text-center text-primary italic font-semibold mb-3'>{page.qualifierText}</p>
           <h1 className='text-center text-3xl sm:text-5xl font-black leading-tight mb-4'>
-            Apply to Join <span className='text-gradient'>The Harp Media Method</span> Below
+            {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span> {page.headlineAfter}
           </h1>
-          <p className='text-center text-slate-300 max-w-2xl mx-auto mb-10'>
-            For agency owners ready to go from operator to CEO. Fill out the application and book your free scaling call.
-          </p>
+          <p className='text-center text-slate-300 max-w-2xl mx-auto mb-10'>{page.subheadline}</p>
           <section className='bg-zinc-900/90 border border-white/10 rounded-2xl overflow-hidden p-4 sm:p-0 max-w-[480px] mx-auto'>
             <IClosedWidget url={config.iclosed.harpBookingUrl} title='Harp Media Strategy Call' />
           </section>

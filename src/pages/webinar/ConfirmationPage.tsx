@@ -1,6 +1,9 @@
-import { config } from '@/config'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
+import { ProofCarousel } from '@/components/ui/ProofCarousel'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
+import { openEmailProvider } from '@/utils/window'
+
+const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/5n8x33t5a7s8sv'
 
 const faqVideos = [
   {
@@ -35,64 +38,142 @@ const faqVideos = [
   },
 ]
 
+const textFaqs = [
+  {
+    q: '"What are the real startup costs?"',
+    a: "Beyond the program itself, you'll want some budget for ad spend when you're ready to turn on paid ads. But we always start with free client acquisition methods first so you're bringing in revenue before you ever spend a dollar on ads. The actual investment details get covered on your scaling call since it depends on where you're at.",
+  },
+  {
+    q: '"I\'ve been burned by a program before. Why should I trust this?"',
+    a: "Because we don't hand you videos and disappear. You get a dedicated CRM and ads tech person. A Notion systems person. A sales coach. A Google Ads and SEO coach. 4 to 5 group coaching calls every single week. A massive video library. A 12-month roadmap. And depending on your tier, direct access to me on Slack. Nobody's ghosting you. That's the whole point.",
+  },
+  {
+    q: '"How long until I actually start seeing results?"',
+    a: "Our fastest result was a $6,800 retainer closed in 48 hours. That's the extreme end. More realistically, you're looking at 1 to 2 new clients within your first 30 days using free methods before ads are even running. By 60 days, ads are dialed and you should have another 2 to 3 clients. By 90 days the whole machine is humming.",
+  },
+  {
+    q: '"What if I\'m just getting started and don\'t have clients yet?"',
+    a: "Luke went from zero to $20K/month MRR in his first month. The system covers everything from offer creation to getting your first clients to building out fulfillment. So whether you're restructuring what you've already got or building from scratch, the five steps handle both.",
+  },
+]
+
+const testimonials = [
+  {
+    name: 'ISAIAH',
+    avatar:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuD4wnmWhqpU5cam7A5kDczYs9rqi2VhCYT05uMke0GDFGMlCvY5XiE4gnOnK9jE4xieinQZQvURcCONZQ9EGCUdTpNNGXYTZDqZ4SMaHWImXVlH2NfkpBvgd_l0V2emWoVlGCj27irizWFqcrXmeaOeFbW15FdJS1Oak4oqA6QtTCoHGVuQkDeL_IS9d-XMok0lrQo5ITW-WMGDUPifT0mNZtbDORhCsh80qu5F0ScOd9TOJpE0ew5irm5KgaftS1iSM61iCjd5tBsg',
+    headline: 'Youth pastor. $5K/month to $30K/month in 4 months + $55K PIF.',
+    body: 'Quit his job, went all in, built a full team handling all fulfillment. Then closed a $55K paid-in-full deal on top of his best month ever.',
+    gradient: null,
+    initial: null,
+  },
+  {
+    name: 'BEN',
+    avatar: null,
+    headline: 'Freelancer. $6K/month to $30K-$40K/month consistently. Best month: $75K.',
+    body: "Clients kept dropping off and he couldn't break past the ceiling. Six months later he was stacking $30K to $40K months like clockwork. Over $500K in new deals in a year.",
+    gradient: 'from-amber-400 to-amber-600',
+    initial: 'B',
+  },
+  {
+    name: 'MICHAEL',
+    avatar: null,
+    headline: '$27K PIF in 5 days. No ads.',
+    body: 'Used the pitch deck templates and starter offer we built for him. Closed a $27K paid-in-full deal before he ever ran a single ad.',
+    gradient: 'from-stone-400 to-stone-600',
+    initial: 'M',
+  },
+  {
+    name: 'LUKE',
+    avatar: null,
+    headline: 'Zero to $20K/month MRR in 1 month. Sold for $60K. Did it again.',
+    body: 'Started from nothing. Built it, proved the system worked, sold the whole agency, then did the exact same thing with a new one.',
+    gradient: 'from-yellow-500 to-yellow-700',
+    initial: 'L',
+  },
+  {
+    name: 'JAKE',
+    avatar: null,
+    headline: 'AI agency. $45K PIF. Same system, different service.',
+    body: 'Proved the method works way beyond video. Same pitch structure. Same sales process. Different service. Same results.',
+    gradient: 'from-orange-400 to-orange-600',
+    initial: 'J',
+  },
+]
+
 const interviewVideos = ['07glrx95lp', 'uflp867pdl', 'i7dwts84ut']
+
+function openGoogleCalendar(webinar: ReturnType<typeof useWebinarDate>) {
+  const isoStart = webinar.date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+  const endDate = new Date(webinar.timestamp + 2 * 3600000)
+  const isoEnd = endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Harp Media Method - Live Training')}&dates=${isoStart}/${isoEnd}&details=${encodeURIComponent('Live training with Alex Harp')}`
+  window.open(gcalUrl, '_blank')
+}
 
 export function ConfirmationPage() {
   const webinar = useWebinarDate()
 
   return (
     <>
-      {/* ── Hero ── */}
-      <section className='relative py-16 sm:py-24 overflow-hidden'>
-        <div className='absolute w-[500px] h-[500px] rounded-full bg-primary opacity-[0.06] blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none' />
-        <div className='max-w-3xl mx-auto px-4 sm:px-6 text-center relative'>
-          {/* Check animation */}
-          <div className='fade-in-up mb-8'>
-            <div
-              className='mx-auto size-24 rounded-full bg-green-500/15 border-2 border-green-500/40 flex items-center justify-center'
-              style={{ animation: 'checkPop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both' }}
-            >
-              <span className='material-symbols-outlined text-green-400 text-5xl' style={{ fontVariationSettings: "'FILL' 1" }}>
+      {/* ── Hero with background image ── */}
+      <section className='relative overflow-hidden'>
+        <div
+          className='absolute inset-0 pointer-events-none'
+          style={{
+            backgroundImage:
+              "linear-gradient(to top, rgba(28,24,22,0.97) 0%, rgba(28,24,22,0.45) 55%, rgba(28,24,22,0.65) 100%), url('/assets/thankyoupage_bg.png')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center top',
+          }}
+        />
+        <div className='absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/[0.08] rounded-full blur-3xl pointer-events-none' />
+
+        <div className='relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-28'>
+          <div className='max-w-3xl'>
+            {/* Confirmed badge */}
+            <div className='fade-in-up inline-flex items-center gap-2.5 bg-green-500/15 border border-green-500/25 px-4 py-2 rounded-full mb-7 backdrop-blur-md'>
+              <span
+                className='material-symbols-outlined text-green-400 text-[20px]'
+                style={{ animation: 'checkPop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both', fontVariationSettings: "'FILL' 1" }}
+              >
                 check_circle
               </span>
+              <span className='text-green-400 text-xs font-bold uppercase tracking-widest'>Registration Confirmed</span>
             </div>
-          </div>
 
-          <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl font-black text-white mb-3'>
-            You're In! <span className='text-gradient'>Registration Confirmed</span>
-          </h1>
+            <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl md:text-7xl font-black text-white leading-none tracking-tight mb-6'>
+              You Made a <span className='text-gradient'>Smart Move.</span>
+            </h1>
 
-          <p className='fade-in-up delay-2 text-zinc-400 text-lg max-w-xl mx-auto mb-6'>
-            You're officially registered for the live training. Check your email for your private access link and calendar invite.
-          </p>
+            <p className='fade-in-up delay-2 text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed mb-8 font-light'>
+              Do these three things before {webinar.dayOfWeek} so you show up ready and don't miss anything.
+            </p>
 
-          {/* Inbox prompt */}
-          <div className='fade-in-up delay-2 inline-flex items-center gap-2.5 bg-primary/10 border border-primary/25 rounded-full px-5 py-2.5 mb-8'>
-            <span className='material-symbols-outlined text-primary text-lg'>inbox</span>
-            <span className='text-primary text-sm font-bold uppercase tracking-widest'>Check Your Inbox</span>
-          </div>
-
-          {/* Event details pills */}
-          <div className='fade-in-up delay-3 flex flex-wrap justify-center gap-4'>
-            <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
-              <span className='material-symbols-outlined text-primary text-[20px]'>calendar_today</span>
-              <div>
-                <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Date</p>
-                <p className='text-white font-bold text-sm'>{webinar.dateLabel}</p>
+            {/* Event details pills */}
+            <div className='fade-in-up delay-3 flex flex-wrap gap-4'>
+              <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
+                <span className='material-symbols-outlined text-primary text-[20px]'>calendar_today</span>
+                <div>
+                  <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Date</p>
+                  <p className='text-white font-bold text-sm'>{webinar.dateLabel}</p>
+                </div>
               </div>
-            </div>
-            <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
-              <span className='material-symbols-outlined text-primary text-[20px]'>schedule</span>
-              <div>
-                <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Time</p>
-                <p className='text-white font-bold text-sm'>7:00 PM EST</p>
+              <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
+                <span className='material-symbols-outlined text-primary text-[20px]'>schedule</span>
+                <div>
+                  <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Time</p>
+                  <p className='text-white font-bold text-sm'>
+                    {webinar.timeLabel} {webinar.timezoneLabel}
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
-              <span className='material-symbols-outlined text-primary text-[20px]'>videocam</span>
-              <div>
-                <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Format</p>
-                <p className='text-white font-bold text-sm'>Live Webinar</p>
+              <div className='flex items-center gap-3 bg-black/30 border border-white/10 px-5 py-3 rounded-xl backdrop-blur-sm'>
+                <span className='material-symbols-outlined text-primary text-[20px]'>videocam</span>
+                <div>
+                  <p className='text-[10px] text-zinc-500 uppercase font-bold tracking-widest'>Format</p>
+                  <p className='text-white font-bold text-sm'>Live Webinar</p>
+                </div>
               </div>
             </div>
           </div>
@@ -120,7 +201,7 @@ export function ConfirmationPage() {
         </div>
       </section>
 
-      {/* ── Action Cards ── */}
+      {/* ── Don't Forget To ── */}
       <div className='bg-black/20 border-b border-white/8 relative'>
         <div className='section-glow w-[400px] h-[400px] top-1/2 -translate-y-1/2 -right-20' />
         <div className='max-w-5xl mx-auto px-4 sm:px-6 py-10'>
@@ -128,27 +209,7 @@ export function ConfirmationPage() {
             Don't Forget <span className='text-gradient'>To:</span>
           </h2>
           <div className='grid sm:grid-cols-2 gap-5'>
-            {/* Check Email */}
-            <div className='flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
-              <div className='size-14 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20'>
-                <span className='material-symbols-outlined text-primary text-[26px]'>mail</span>
-              </div>
-              <div className='flex-1'>
-                <h3 className='font-black text-white mb-1'>Check Your Email</h3>
-                <p className='text-zinc-400 text-sm mb-3'>
-                  Your private access link is in your inbox. Check spam/promotions if you don't see it.
-                  <strong className='text-white'> That link is how you get in.</strong>
-                </p>
-                <button
-                  onClick={() => window.open('https://mail.google.com', '_blank')}
-                  className='inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black px-5 py-2.5 rounded-xl text-sm transition-colors uppercase tracking-wider'
-                >
-                  <span className='material-symbols-outlined text-[16px] text-primary'>open_in_new</span>
-                  Check Inbox Now
-                </button>
-              </div>
-            </div>
-            {/* Add to Calendar */}
+            {/* Mark Calendar */}
             <div className='flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
               <div className='size-14 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20'>
                 <span className='material-symbols-outlined text-primary text-[26px]'>calendar_month</span>
@@ -157,13 +218,7 @@ export function ConfirmationPage() {
                 <h3 className='font-black text-white mb-1'>Mark Your Calendar</h3>
                 <p className='text-primary text-sm font-semibold mb-3'>{webinar.fullLabel}</p>
                 <button
-                  onClick={() => {
-                    const isoStart = webinar.date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
-                    const endDate = new Date(webinar.timestamp + 2 * 3600000)
-                    const isoEnd = endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
-                    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Harp Media Method - Live Training')}&dates=${isoStart}/${isoEnd}&details=${encodeURIComponent('Live training with Alex Harp')}`
-                    window.open(gcalUrl, '_blank')
-                  }}
+                  onClick={() => openGoogleCalendar(webinar)}
                   className='inline-flex items-center gap-2 bg-primary/10 hover:bg-primary hover:text-background-dark border border-primary/30 hover:border-primary text-primary font-black px-5 py-2.5 rounded-xl text-sm transition-all uppercase tracking-wider'
                 >
                   <span className='material-symbols-outlined text-[16px]'>calendar_add_on</span>
@@ -171,19 +226,130 @@ export function ConfirmationPage() {
                 </button>
               </div>
             </div>
+            {/* Join Live Room */}
+            <div className='flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
+              <div className='size-14 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20'>
+                <span className='material-symbols-outlined text-primary text-[26px]'>videocam</span>
+              </div>
+              <div className='flex-1'>
+                <h3 className='font-black text-white mb-1'>Join The Live Room</h3>
+                <p className='text-zinc-400 text-sm mb-3'>Your private live access link</p>
+                <a
+                  href={LIVE_ROOM_URL}
+                  target='_blank'
+                  rel='noopener'
+                  className='inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black px-5 py-2.5 rounded-xl text-sm transition-colors uppercase tracking-wider'
+                >
+                  <span className='material-symbols-outlined text-[16px] text-primary'>videocam</span>
+                  Join Room
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* ── Action Plan ── */}
+      <section className='py-12 sm:py-16 reveal relative' id='action-steps'>
+        <div className='section-glow w-[450px] h-[450px] top-0 left-1/2 -translate-x-1/2' />
+        <div className='max-w-5xl mx-auto px-4 sm:px-6'>
+          <h2 className='text-2xl font-black text-white mb-2'>
+            Your <span className='text-gradient'>Action Plan</span>
+          </h2>
+          <p className='text-zinc-400 mb-8 font-light'>Three things. That's it. Do these before {webinar.dayOfWeek}.</p>
+
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+            {/* 01 — Survey */}
+            <div className='flex flex-col p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group'>
+              <div className='flex justify-between items-start mb-6'>
+                <span className='text-primary text-4xl font-black opacity-25 group-hover:opacity-100 transition-opacity leading-none'>01</span>
+                <div className='size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors border border-primary/20'>
+                  <span className='material-symbols-outlined'>assignment</span>
+                </div>
+              </div>
+              <h3 className='text-xl font-black text-white mb-3'>Fill Out the Quick Survey</h3>
+              <p className='text-zinc-400 text-sm leading-relaxed mb-7 flex-grow'>
+                60 seconds. That's all it takes. This tells me where you're at right now, what's actually holding you back, and what you're trying to hit
+                revenue-wise so I can make the training as relevant as possible to YOUR situation.
+              </p>
+              <button
+                onClick={() => window.open('https://forms.gle/placeholder', '_blank')}
+                className='w-full py-3.5 bg-white/5 border border-white/10 text-white font-black rounded-xl hover:bg-primary hover:text-background-dark hover:border-primary transition-all text-sm uppercase tracking-wider'
+              >
+                Take Survey
+              </button>
+            </div>
+
+            {/* 02 — Calendar */}
+            <div className='flex flex-col p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group'>
+              <div className='flex justify-between items-start mb-6'>
+                <span className='text-primary text-4xl font-black opacity-25 group-hover:opacity-100 transition-opacity leading-none'>02</span>
+                <div className='size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors border border-primary/20'>
+                  <span className='material-symbols-outlined'>calendar_add_on</span>
+                </div>
+              </div>
+              <h3 className='text-xl font-black text-white mb-3'>Sync Your Calendar</h3>
+              <p className='text-zinc-400 text-sm leading-relaxed mb-4 flex-grow'>
+                We start on time. If you're 10 minutes late you're going to miss the part everyone talks about after. Just add it to your calendar now so you
+                don't forget.
+              </p>
+              <div className='bg-black/30 rounded-xl p-4 mb-4 space-y-1.5 text-sm border border-white/8'>
+                <div className='flex justify-between'>
+                  <span className='text-zinc-400'>Date:</span>
+                  <span className='text-white font-black'>{webinar.dateLabel}</span>
+                </div>
+                <div className='flex justify-between'>
+                  <span className='text-zinc-400'>Time:</span>
+                  <span className='text-white font-black'>
+                    {webinar.timeLabel} {webinar.timezoneLabel}
+                  </span>
+                </div>
+              </div>
+              <button
+                onClick={() => openGoogleCalendar(webinar)}
+                className='w-full py-3.5 bg-white/5 border border-white/10 text-white font-black rounded-xl hover:bg-primary hover:text-background-dark hover:border-primary transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2'
+              >
+                <span className='material-symbols-outlined text-[18px]'>calendar_add_on</span>
+                Add to Calendar
+              </button>
+            </div>
+
+            {/* 03 — Check Email */}
+            <div className='flex flex-col p-7 bg-zinc-900 border border-white/8 rounded-2xl card-hover group'>
+              <div className='flex justify-between items-start mb-6'>
+                <span className='text-primary text-4xl font-black opacity-25 group-hover:opacity-100 transition-opacity leading-none'>03</span>
+                <div className='size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors border border-primary/20'>
+                  <span className='material-symbols-outlined'>mail</span>
+                </div>
+              </div>
+              <h3 className='text-xl font-black text-white mb-3'>Check Your Email</h3>
+              <p className='text-zinc-400 text-sm leading-relaxed mb-7 flex-grow'>
+                I just sent you an email with your private access link for {webinar.dayOfWeek}. If you can't find it, check spam and promotions. Move it to your
+                primary inbox so you don't miss it.
+                <strong className='text-white'> That link is how you get in.</strong>
+              </p>
+              <button
+                onClick={openEmailProvider}
+                className='w-full py-3.5 bg-white/5 border border-white/10 text-white font-black rounded-xl hover:bg-primary hover:text-background-dark hover:border-primary transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2'
+              >
+                <span className='material-symbols-outlined text-[16px]'>open_in_new</span>
+                Check Inbox Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── FAQ Videos ── */}
       <section className='py-12 sm:py-16 bg-black/20 reveal relative'>
         <div className='section-glow w-[500px] h-[500px] -top-20 -left-24' />
+        <div className='section-glow w-[400px] h-[400px] -bottom-20 -right-20' />
         <div className='max-w-5xl mx-auto px-4 sm:px-6'>
           <h2 className='text-2xl font-black text-white mb-2'>
             Got Questions? I Got <span className='text-gradient'>Answers.</span>
           </h2>
           <p className='text-zinc-400 mb-10 font-light'>Watch Alex answer the most common questions directly.</p>
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-10 sm:mb-12'>
             {faqVideos.map(v => (
               <div key={v.id} className='bg-zinc-900 border border-white/8 rounded-2xl p-5 sm:p-6 card-hover'>
                 <h3 className='font-black text-white mb-1'>{v.title}</h3>
@@ -193,6 +359,71 @@ export function ConfirmationPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Text FAQ Accordions */}
+          <div className='space-y-3'>
+            {textFaqs.map(faq => (
+              <details key={faq.q} className='group bg-zinc-900 border border-white/8 rounded-2xl'>
+                <summary className='flex justify-between items-center px-6 py-5 cursor-pointer list-none font-bold text-white hover:text-primary transition-colors'>
+                  {faq.q}
+                  <span className='material-symbols-outlined text-primary shrink-0 ml-4'>expand_more</span>
+                </summary>
+                <div className='px-6 pb-6 text-zinc-400 text-sm leading-relaxed border-t border-white/8 pt-5'>{faq.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Real Results ── */}
+      <section className='py-12 sm:py-16 bg-zinc-950/50 reveal relative'>
+        <div className='section-glow w-[500px] h-[500px] -top-24 -left-24' />
+        <div className='section-glow w-[500px] h-[500px] -bottom-24 -right-24' />
+        <div className='max-w-5xl mx-auto px-4 sm:px-6'>
+          <h2 className='text-2xl font-black text-white mb-2'>
+            Real <span className='text-gradient'>Results</span>
+          </h2>
+          <p className='text-zinc-400 mb-8 font-light'>See who else made the smart move.</p>
+
+          <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-5'>
+            {testimonials.map(t => (
+              <div key={t.name} className='bg-zinc-900 p-6 rounded-2xl border border-white/8 card-hover'>
+                <div className='flex items-center gap-3 mb-4'>
+                  {t.avatar ? (
+                    <div className='size-11 rounded-full bg-zinc-700 overflow-hidden'>
+                      <img alt={t.name} className='w-full h-full object-cover' src={t.avatar} />
+                    </div>
+                  ) : (
+                    <div className={`size-11 rounded-full bg-gradient-to-br ${t.gradient} flex items-center justify-center text-background-dark font-black`}>
+                      {t.initial}
+                    </div>
+                  )}
+                  <div>
+                    <p className='font-black text-white'>{t.name}</p>
+                    <div className='text-primary text-xs'>★★★★★</div>
+                  </div>
+                </div>
+                <p className='text-primary text-sm font-semibold mb-2'>{t.headline}</p>
+                <p className='text-zinc-400 text-sm leading-relaxed'>{t.body}</p>
+              </div>
+            ))}
+
+            {/* Urgency CTA card */}
+            <div className='bg-primary/[0.06] border border-primary/20 rounded-2xl p-6 flex flex-col justify-between card-hover'>
+              <div>
+                <div className='flex items-center gap-2 mb-3'>
+                  <span className='text-xl'>⚠️</span>
+                  <p className='text-gradient font-black'>Attend Live to Get Bonuses</p>
+                </div>
+                <p className='text-zinc-400 text-sm leading-relaxed mb-4'>
+                  The <strong className='text-white'>$1,497 bonus bundle</strong> and Live Q&A are only available to live attendees.
+                </p>
+              </div>
+              <a href='#action-steps' className='btn-glow cta-btn font-black py-3 rounded-xl text-sm text-center block mt-2 uppercase tracking-wider'>
+                Complete My 3 Steps
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -210,6 +441,20 @@ export function ConfirmationPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ── Screenshot Testimonials Carousel ── */}
+      <section className='py-12 sm:py-16 bg-black/20 relative'>
+        <div className='section-glow w-[500px] h-[500px] -top-24 -right-24' />
+        <div className='max-w-5xl mx-auto px-4 sm:px-6'>
+          <div className='mb-6 sm:mb-8'>
+            <h2 className='text-2xl font-black text-white'>
+              More <span className='text-gradient'>Proof.</span>
+            </h2>
+            <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>
+          </div>
+        </div>
+        <ProofCarousel />
       </section>
 
       {/* ── What You'll Learn ── */}

@@ -47,9 +47,9 @@ src/
 │   │   ├── PhoneField.tsx      # intl-tel-input wrapper
 │   │   └── ConsentCheckboxes.tsx # SMS consent
 │   ├── layout/
-│   │   ├── HarpLayout.tsx      # Announcement bar + header + footer + reg modal
+│   │   ├── WebinarLayout.tsx   # Webinar funnel layout: announcement bar + header + footer + reg modal
 │   │   ├── SimpleHarpLayout.tsx # Minimal layout for legal pages
-│   │   ├── VslFunnelLayout.tsx  # No-chrome layout for VSL funnel
+│   │   ├── VslLayout.tsx       # VSL funnel layout: no-chrome flex-col + scroll reveal
 │   │   ├── VslFooter.tsx       # Shared footer for VSL funnel pages
 │   │   ├── HarpHeader.tsx      # Sticky header: logo, webinar time, CTA
 │   │   ├── HarpFooter.tsx      # Footer: social links, legal, disclaimer
@@ -64,12 +64,14 @@ src/
 │       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
 │
 ├── pages/
-│   ├── HomePage.tsx
-│   ├── ConfirmationPage.tsx
-│   ├── TrainingPage.tsx
-│   ├── WatchPage.tsx
-│   ├── ApplyPage.tsx
-│   ├── CallConfirmedPage.tsx
+│   ├── webinar/                # Webinar funnel pages
+│   │   ├── HomePage.tsx
+│   │   └── ConfirmationPage.tsx
+│   ├── vsl/                    # VSL funnel pages
+│   │   ├── TrainingPage.tsx
+│   │   ├── WatchPage.tsx
+│   │   ├── ApplyPage.tsx
+│   │   └── CallConfirmedPage.tsx
 │   ├── ContactPage.tsx
 │   ├── RefundPolicyPage.tsx
 │   └── TermsPage.tsx
@@ -133,7 +135,7 @@ src/
 
 | Component | Props | Used By |
 |-----------|-------|---------|
-| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | HarpLayout, TrainingPage |
+| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | WebinarLayout, HomePage, TrainingPage |
 | `PhoneField` | `onPhoneReady: (getNumber, isValid) => void` | OptInForm |
 | `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange`, `showError` | OptInForm |
 
@@ -153,9 +155,9 @@ src/
 
 | Component | Purpose |
 |-----------|---------|
-| `HarpLayout` | Full layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. |
+| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. |
 | `SimpleHarpLayout` | Minimal layout for legal pages |
-| `VslFunnelLayout` | No-chrome flex-col layout (min-h-screen) + scroll reveal |
+| `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |
 
 ---
@@ -222,7 +224,7 @@ config.sanity.{projectId, dataset, apiVersion}
 config.posthog.{apiKey, apiHost, uiHost}
 config.metaPixel.pixelId
 config.hyros.{scriptUrl, ph}
-config.zapier.{harpWebinarWebhook, harpTrainingWebhook}
+config.zapier.{webinarWebhook, vslWebhook}
 config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
 config.social.{youtube, instagram, tiktok}
 config.workspaceId

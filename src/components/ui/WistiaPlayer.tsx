@@ -1,14 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
+import posthog from 'posthog-js'
 
 interface WistiaPlayerProps {
   mediaId: string
+  name?: string
   aspect?: number
   className?: string
 }
 
 let playerScriptLoaded = false
 
-export function WistiaPlayer({ mediaId, aspect = 16 / 9, className }: WistiaPlayerProps) {
+const PH_STYLE = 'background: #6c47ff; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold;'
+
+export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: WistiaPlayerProps) {
+  const playerRef = useRef<HTMLElement | null>(null)
+
   useEffect(() => {
     if (!playerScriptLoaded) {
       const s = document.createElement('script')
@@ -18,7 +24,6 @@ export function WistiaPlayer({ mediaId, aspect = 16 / 9, className }: WistiaPlay
       playerScriptLoaded = true
     }
 
-    // Load per-media embed script
     const id = `wistia-embed-${mediaId}`
     if (!document.getElementById(id)) {
       const s = document.createElement('script')
@@ -29,6 +34,33 @@ export function WistiaPlayer({ mediaId, aspect = 16 / 9, className }: WistiaPlay
       document.head.appendChild(s)
     }
   }, [mediaId])
+
+  const trackWatch = useCallback(() => {
+    const el = playerRef.current as any
+    if (!el) return
+    const data = {
+      video_name: name ?? mediaId,
+      wistia_media_id: mediaId,
+      seconds_watched: el.secondsWatched ?? 0,
+      percent_watched: el.percentWatched ?? 0,
+      duration: el.duration ?? 0,
+    }
+    console.log(`%c[PostHog] video_watched`, PH_STYLE, data)
+    posthog.capture('video_watched', data)
+  }, [mediaId, name])
+
+  useEffect(() => {
+    const el = playerRef.current
+    if (!el) return
+
+    el.addEventListener('pause', trackWatch)
+    el.addEventListener('end', trackWatch)
+
+    return () => {
+      el.removeEventListener('pause', trackWatch)
+      el.removeEventListener('end', trackWatch)
+    }
+  }, [trackWatch])
 
   return (
     <div className={className}>
@@ -41,7 +73,7 @@ export function WistiaPlayer({ mediaId, aspect = 16 / 9, className }: WistiaPlay
         }
       `}</style>
       {/* @ts-expect-error Wistia web component */}
-      <wistia-player media-id={mediaId} aspect={String(aspect)} />
+      <wistia-player ref={playerRef} media-id={mediaId} aspect={String(aspect)} />
     </div>
   )
 }

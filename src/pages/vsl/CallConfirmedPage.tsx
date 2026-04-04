@@ -6,37 +6,47 @@ import { openEmailProvider, openCalendarLink } from '@/utils/window'
 const faqVideos = [
   {
     id: 'o4bsd6z5ts',
+    name: 'faq-what-is-harp',
     title: '"What is the Harp Media Method?"',
     desc: 'The 5-step system Alex built after scaling from $5K to $75K months — plugged into 200+ agencies across every service type.',
   },
   {
     id: 'di63b46a43',
+    name: 'faq-how-different',
     title: '"How is this different from every other coaching program?"',
     desc: "We don't hand you a portal and disappear. We get inside your business and build the systems with you.",
   },
   {
     id: 'kb76xoi0bv',
+    name: 'faq-time-commitment',
     title: '"How much time does this actually take?"',
     desc: '5-7 hrs/week in month one. By 90 days most people are stepping back from operations.',
   },
   {
     id: 'ibmddtosgk',
+    name: 'faq-non-videographer',
     title: '"I\'m not a videographer. Does this work for my agency?"',
     desc: 'Jake closed a $45K deal for his AI agency with this exact system. Social media, paid ads, content — it all works.',
   },
   {
     id: 'mcx5uzj31w',
+    name: 'faq-past-10k',
     title: '"Can I actually get past $10K months?"',
     desc: "Ben hit $75K in a single month. Luke hit $20K MRR in month one. That's literally what we do.",
   },
   {
     id: 'k4mcj0l8m1',
+    name: 'faq-who-is-this-for',
     title: '"Who Is This For?"',
     desc: "Agency owners at any stage. Stuck at $5K-$10K or doing $20K+ but can't get out of the weeds — this is built for you.",
   },
 ]
 
-const interviewVideos = ['07glrx95lp', 'uflp867pdl', 'i7dwts84ut']
+const interviewVideos = [
+  { id: '07glrx95lp', name: 'interview-1' },
+  { id: 'uflp867pdl', name: 'interview-2' },
+  { id: 'i7dwts84ut', name: 'interview-3' },
+]
 
 export function CallConfirmedPage() {
   return (
@@ -104,7 +114,7 @@ export function CallConfirmedPage() {
             <h2 className='text-2xl sm:text-4xl font-black'>Watch This Before Your Call</h2>
           </div>
           <div className='embed-shell rounded-2xl overflow-hidden border border-white/10'>
-            <WistiaPlayer mediaId='y698bt6lcl' />
+            <WistiaPlayer mediaId='y698bt6lcl' name='pre-call-video' />
           </div>
         </div>
       </section>
@@ -191,7 +201,7 @@ export function CallConfirmedPage() {
                 <h3 className='font-black mb-1'>{v.title}</h3>
                 <p className='text-zinc-400 text-sm leading-relaxed mb-4'>{v.desc}</p>
                 <div className='embed-shell'>
-                  <WistiaPlayer mediaId={v.id} />
+                  <WistiaPlayer mediaId={v.id} name={v.name} />
                 </div>
               </article>
             ))}
@@ -207,9 +217,9 @@ export function CallConfirmedPage() {
 
           <h3 className='text-2xl sm:text-3xl font-black mt-12 mb-5'>Check out these agency owner interviews...</h3>
           <div className='grid md:grid-cols-3 gap-5'>
-            {interviewVideos.map(id => (
-              <div key={id} className='embed-shell'>
-                <WistiaPlayer mediaId={id} />
+            {interviewVideos.map(v => (
+              <div key={v.id} className='embed-shell'>
+                <WistiaPlayer mediaId={v.id} name={v.name} />
               </div>
             ))}
           </div>

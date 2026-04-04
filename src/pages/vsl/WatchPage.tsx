@@ -31,7 +31,7 @@ export function WatchPage() {
           </div>
 
           <div className='embed-shell max-w-4xl mx-auto fade-in-up delay-2'>
-            <WistiaPlayer mediaId='o4zxix04ho' />
+            <WistiaPlayer mediaId='o4zxix04ho' name='vsl-main' />
           </div>
 
           <div className='text-center mt-8 reveal'>

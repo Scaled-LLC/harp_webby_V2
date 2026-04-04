@@ -4,6 +4,12 @@ import { createLogger } from '@/utils/logger'
 
 const log = createLogger('PostHog')
 
+const PH_STYLE = 'background: #6c47ff; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold;'
+
+function phLog(event: string, data: Record<string, unknown>) {
+  console.log(`%c[PostHog] ${event}`, PH_STYLE, data)
+}
+
 export function initPostHog() {
   if (config.posthog.apiKey.startsWith('PLACEHOLDER')) {
     log.warn('init_skipped', { reason: 'placeholder config' })
@@ -21,14 +27,35 @@ export function initPostHog() {
 }
 
 export function trackFormSubmit(formName: string, fields: Record<string, unknown>) {
-  log.debug('track_form_submit', { formName })
+  phLog('form_submit', { formName, ...fields })
   posthog.capture('form_submit', {
     form_name: formName,
     ...fields,
   })
 }
 
+export function trackOptIn(funnel: string, fields: Record<string, unknown>) {
+  phLog('opt-in', { funnel, ...fields })
+  posthog.capture('opt-in', {
+    funnel,
+    ...fields,
+  })
+}
+
+export function identifyUser(email: string, properties?: Record<string, unknown>) {
+  phLog('identify', { email, ...properties })
+  posthog.identify(email, properties)
+}
+
+export function trackFunnelPageView(funnel: string, path: string) {
+  phLog('funnel_pageview', { funnel, path })
+  posthog.capture('funnel_pageview', {
+    funnel,
+    path,
+  })
+}
+
 export function trackPageView(path: string) {
-  log.debug('track_page_view', { path })
+  phLog('$pageview', { path })
   posthog.capture('$pageview', { $current_url: window.location.origin + path })
 }

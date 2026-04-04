@@ -145,7 +145,7 @@ src/
 |-----------|-------|-------|
 | `Modal` | `isOpen`, `onClose`, `children` | Portal-based, ESC/backdrop close, scroll lock |
 | `CountdownTimer` | none | Reads `useWebinarDate()`, shows "We're Live Now!" when expired |
-| `WistiaPlayer` | `mediaId`, `aspect?`, `className?` | Lazy-loads Wistia scripts |
+| `WistiaPlayer` | `mediaId`, `aspect?`, `className?` | Lazy-loads Wistia scripts. Auto-tracks `video_watched` PostHog events on pause/end (seconds_watched, percent_watched, duration, visitor_key) |
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
@@ -155,9 +155,9 @@ src/
 
 | Component | Purpose |
 |-----------|---------|
-| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. |
+| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. |
 | `SimpleHarpLayout` | Minimal layout for legal pages |
-| `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal |
+| `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal. Tracks `funnel_pageview` with `funnel: 'vsl'`. |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |
 
 ---
@@ -179,8 +179,20 @@ src/
 ### Form Submission
 1. HTML5 validation → phone validation → consent check
 2. Build payload (name, email, phone, consent, UTMs, page info)
-3. **Parallel:** Zapier webhook (no-cors) + Supabase insert + PostHog event + Meta Pixel Lead
-4. 450ms delay → navigate with UTM query string
+3. `posthog.identify(email)` — links anonymous user to their email
+4. **Parallel:** Zapier webhook (no-cors) + Supabase insert + PostHog `opt-in` event + PostHog `form_submit` event + Meta Pixel Lead
+5. 450ms delay → navigate with UTM query string
+
+### Analytics Events
+| Event | Trigger | Properties |
+|-------|---------|------------|
+| `funnel_pageview` | Every route change (fired by layouts) | `funnel` (webinar/vsl), `path` |
+| `opt-in` | Form submission | `funnel`, full form payload |
+| `form_submit` | Form submission | `form_name` (variant), full form payload |
+| `video_watched` | Video pause or end | `wistia_media_id`, `seconds_watched`, `percent_watched`, `duration`, `visitor_key` |
+
+### User Identification
+On form submission, `posthog.identify(email, {first_name, last_name, phone})` is called to link the anonymous PostHog user to their identity. All subsequent events are attributed to that user.
 
 ### CMS Content
 1. `main.tsx` calls `fetchAllContent()` at boot

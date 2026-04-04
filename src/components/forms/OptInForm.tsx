@@ -4,7 +4,7 @@ import { PhoneField } from './PhoneField'
 import { ConsentCheckboxes } from './ConsentCheckboxes'
 import { useUtmParams, buildUtmQueryString } from '@/hooks/useUtmParams'
 import { insertOptIn } from '@/supabase/optIn'
-import { trackFormSubmit } from '@/analytics/posthog'
+import { trackFormSubmit, trackOptIn, identifyUser } from '@/analytics/posthog'
 import { trackMetaEvent } from '@/analytics/meta-pixel'
 import { createLogger } from '@/utils/logger'
 
@@ -103,7 +103,10 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
       urlParams: null,
     })
 
-    // Track events
+    // Identify user + track events
+    const funnel = variant === 'webinar' ? 'webinar' : 'vsl'
+    identifyUser(email, { first_name: firstName, last_name: lastName, phone })
+    trackOptIn(funnel, payload)
     trackFormSubmit(variant, payload)
     trackMetaEvent('Lead', { content_name: variant })
 

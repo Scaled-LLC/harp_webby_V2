@@ -27,6 +27,10 @@ export const textTestimonials = [
   },
 ]
 
-export const videoTestimonialIds = ['07glrx95lp', 'uflp867pdl', 'i7dwts84ut']
+export const videoTestimonials = [
+  { id: '07glrx95lp', name: 'testimonial-interview-1' },
+  { id: 'uflp867pdl', name: 'testimonial-interview-2' },
+  { id: 'i7dwts84ut', name: 'testimonial-interview-3' },
+]
 
 export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.png`)

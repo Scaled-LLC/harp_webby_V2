@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Outlet } from 'react-router'
+import { useState, useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
 import { AnnouncementBar } from './AnnouncementBar'
 import { HarpHeader } from './HarpHeader'
 import { HarpFooter } from './HarpFooter'
@@ -8,11 +8,17 @@ import { OptInForm } from '@/components/forms/OptInForm'
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll'
 import { config } from '@/config'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
+import { trackFunnelPageView } from '@/analytics/posthog'
 
 export function WebinarLayout() {
   const [modalOpen, setModalOpen] = useState(false)
   const webinar = useWebinarDate()
+  const location = useLocation()
   useRevealOnScroll()
+
+  useEffect(() => {
+    trackFunnelPageView('webinar', location.pathname)
+  }, [location.pathname])
 
   return (
     <div className='bg-[#1c1816] text-slate-100 antialiased selection:bg-primary/30' style={{ fontFamily: "'Inter', sans-serif" }}>

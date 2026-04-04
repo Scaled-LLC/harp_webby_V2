@@ -8,31 +8,37 @@ const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/5n8x33t5a7s8s
 const faqVideos = [
   {
     id: 'o4bsd6z5ts',
+    name: 'faq-what-is-harp',
     title: '"What is the Harp Media Method?"',
     desc: 'The 5-step system Alex built after scaling from $5K to $75K months — plugged into 200+ agencies across every service type.',
   },
   {
     id: 'di63b46a43',
+    name: 'faq-figure-out-alone',
     title: '"Can\'t I Just Figure This Out On My Own?"',
     desc: "Yeah, you CAN figure it out yourself... The question is how long is that going to take you and how much is it going to cost you while you're figuring it out.",
   },
   {
     id: 'kb76xoi0bv',
+    name: 'faq-time-commitment',
     title: '"How much time does this actually take?"',
     desc: '5-7 hrs/week in month one. By 90 days most people are stepping back from operations.',
   },
   {
     id: 'ibmddtosgk',
+    name: 'faq-non-videographer',
     title: '"I\'m not a videographer. Does this work for my agency?"',
     desc: 'Jake closed a $45K deal for his AI agency with this exact system. Social media, paid ads, content — it all works.',
   },
   {
     id: 'mcx5uzj31w',
+    name: 'faq-past-10k',
     title: '"Can I actually get past $10K months?"',
     desc: "Ben hit $75K in a single month. Luke hit $20K MRR in month one. That's literally what we do.",
   },
   {
     id: 'k4mcj0l8m1',
+    name: 'faq-who-is-this-for',
     title: '"Who Is This For?"',
     desc: "Agency owners at any stage. Stuck at $5K-$10K or doing $20K+ but can't get out of the weeds — this is built for you.",
   },
@@ -101,7 +107,11 @@ const testimonials = [
   },
 ]
 
-const interviewVideos = ['07glrx95lp', 'uflp867pdl', 'i7dwts84ut']
+const interviewVideos = [
+  { id: '07glrx95lp', name: 'interview-1' },
+  { id: 'uflp867pdl', name: 'interview-2' },
+  { id: 'i7dwts84ut', name: 'interview-3' },
+]
 
 function openGoogleCalendar(webinar: ReturnType<typeof useWebinarDate>) {
   const isoStart = webinar.date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
@@ -196,7 +206,7 @@ export function ConfirmationPage() {
             <p className='text-slate-400 mt-2 text-sm font-light'>What to expect, how to prepare, and how to get the most out of {webinar.dayOfWeek}.</p>
           </div>
           <div className='rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60'>
-            <WistiaPlayer mediaId='ac8ihrfz73' />
+            <WistiaPlayer mediaId='ac8ihrfz73' name='confirmation-video' />
           </div>
         </div>
       </section>
@@ -355,7 +365,7 @@ export function ConfirmationPage() {
                 <h3 className='font-black text-white mb-1'>{v.title}</h3>
                 <p className='text-zinc-400 text-sm leading-relaxed mb-4'>{v.desc}</p>
                 <div className='rounded-xl overflow-hidden border border-white/8'>
-                  <WistiaPlayer mediaId={v.id} />
+                  <WistiaPlayer mediaId={v.id} name={v.name} />
                 </div>
               </div>
             ))}
@@ -434,9 +444,9 @@ export function ConfirmationPage() {
           <h2 className='text-2xl sm:text-3xl font-black text-white mb-2'>Check out these agency owner interviews...</h2>
           <p className='text-zinc-400 mb-6 font-light'>Real agency owners sharing their results with The Harp Media Method.</p>
           <div className='grid md:grid-cols-3 gap-5'>
-            {interviewVideos.map(id => (
-              <div key={id} className='embed-shell'>
-                <WistiaPlayer mediaId={id} />
+            {interviewVideos.map(v => (
+              <div key={v.id} className='embed-shell'>
+                <WistiaPlayer mediaId={v.id} name={v.name} />
               </div>
             ))}
           </div>

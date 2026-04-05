@@ -36,5 +36,5 @@ export const config = {
     instagram: 'https://www.instagram.com/alexharp/',
     tiktok: 'https://www.tiktok.com/@alex_harp',
   },
-  workspaceId: 1,
+  workspaceId: 88,
 } as const

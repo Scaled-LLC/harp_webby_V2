@@ -19,7 +19,7 @@ export function initPostHog() {
     api_host: config.posthog.apiHost,
     ui_host: config.posthog.uiHost,
     person_profiles: 'always',
-    capture_pageview: true,
+    capture_pageview: 'history_change',
     capture_pageleave: true,
     autocapture: true,
   })

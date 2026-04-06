@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react'
 import posthog from 'posthog-js'
+import { createLogger } from '@/utils/logger'
 
 interface WistiaPlayerProps {
   mediaId: string
@@ -8,9 +9,9 @@ interface WistiaPlayerProps {
   className?: string
 }
 
-let playerScriptLoaded = false
+const log = createLogger('WistiaPlayer')
 
-const PH_STYLE = 'background: #6c47ff; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold;'
+let playerScriptLoaded = false
 
 export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: WistiaPlayerProps) {
   const playerRef = useRef<HTMLElement | null>(null)
@@ -45,7 +46,7 @@ export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: Wist
       percent_watched: Math.round((el.percentWatched ?? 0) * 10000) / 100,
       duration: el.duration ?? 0,
     }
-    console.log(`%c[PostHog] video_watched`, PH_STYLE, data)
+    log.info('video_watched', data)
     posthog.capture('video_watched', data)
   }, [mediaId, name])
 

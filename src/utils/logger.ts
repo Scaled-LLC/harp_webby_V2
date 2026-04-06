@@ -7,7 +7,7 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
   error: 3,
 }
 
-const MIN_LEVEL: LogLevel = import.meta.env.DEV ? 'debug' : 'info'
+const MIN_LEVEL: LogLevel = import.meta.env.DEV ? 'debug' : 'error'
 
 function shouldLog(level: LogLevel): boolean {
   return LEVEL_PRIORITY[level] >= LEVEL_PRIORITY[MIN_LEVEL]

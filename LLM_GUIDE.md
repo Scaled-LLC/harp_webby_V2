@@ -207,7 +207,7 @@ const log = createLogger('MyModule')
 log.info('action_name', { key: 'value' })
 // Output: [MyModule] action_name { key: 'value' }
 ```
-- `debug` level suppressed in production
+- Only `error` level logs in production (debug/info/warn suppressed)
 - Logging added to: boot sequence, CMS prefetch, form submissions, analytics init, Supabase operations
 
 ---

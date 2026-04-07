@@ -1,0 +1,31 @@
+/** Auto-listed PNGs from public/screenshot assets Harp — run node scripts if you add files. */
+export const HARP_PROOF_SCREENSHOTS = [
+  "Screenshot 2026-04-07 at 3.56.26 PM.png",
+  "Screenshot 2026-04-07 at 3.56.41 PM.png",
+  "Screenshot 2026-04-07 at 3.56.48 PM.png",
+  "Screenshot 2026-04-07 at 3.57.02 PM.png",
+  "Screenshot 2026-04-07 at 3.57.17 PM.png",
+  "Screenshot 2026-04-07 at 3.57.40 PM.png",
+  "Screenshot 2026-04-07 at 3.57.47 PM.png",
+  "Screenshot 2026-04-07 at 3.57.56 PM.png",
+  "Screenshot 2026-04-07 at 3.58.05 PM.png",
+  "Screenshot 2026-04-07 at 3.58.45 PM.png",
+  "Screenshot 2026-04-07 at 3.58.51 PM.png",
+  "Screenshot 2026-04-07 at 3.58.59 PM.png",
+  "Screenshot 2026-04-07 at 3.59.05 PM.png",
+  "Screenshot 2026-04-07 at 3.59.14 PM.png",
+  "Screenshot 2026-04-07 at 3.59.38 PM.png",
+  "Screenshot 2026-04-07 at 3.59.49 PM.png",
+  "Screenshot 2026-04-07 at 3.59.56 PM.png",
+  "Screenshot 2026-04-07 at 4.00.03 PM.png",
+  "Screenshot 2026-04-07 at 4.00.11 PM.png",
+  "Screenshot 2026-04-07 at 4.00.19 PM.png",
+  "Screenshot 2026-04-07 at 4.00.25 PM.png",
+  "Screenshot 2026-04-07 at 4.00.33 PM.png",
+  "Screenshot 2026-04-07 at 4.00.59 PM.png",
+  "Screenshot 2026-04-07 at 4.01.08 PM.png",
+  "Screenshot 2026-04-07 at 4.01.16 PM.png",
+  "Screenshot 2026-04-07 at 4.01.26 PM.png",
+] as const
+
+export type HarpProofScreenshot = (typeof HARP_PROOF_SCREENSHOTS)[number]

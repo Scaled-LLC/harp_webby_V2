@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-03
+> **Last updated:** 2026-04-07
 
 ---
 
@@ -61,6 +61,7 @@ src/
 │       ├── IClosedWidget.tsx   # Booking calendar embed
 │       ├── ProofCarousel.tsx   # Image carousel with lightbox + touch/keyboard nav
 │       ├── TestimonialGrid.tsx # Text testimonial cards grid
+│       ├── LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage)
 │       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
 │
 ├── pages/
@@ -84,7 +85,8 @@ src/
 │   └── useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
 │
 ├── data/
-│   └── testimonials.ts         # Shared testimonial text, video IDs, proof images
+│   ├── testimonials.ts         # Shared testimonial text, video IDs, proof images
+│   └── proofScreenshots.ts     # Filenames for `public/screenshot assets Harp/*.png` (HomePage gallery)
 │
 ├── utils/
 │   ├── logger.ts               # Structured logger: createLogger(namespace) → debug/info/warn/error
@@ -149,6 +151,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
+| `LiquidGlassProofGallery` | none | Masonry column grid of proof screenshots; paths from `HARP_PROOF_SCREENSHOTS`, URLs use `encodeURIComponent` (folder + macOS screenshot names with special spaces). Used on webinar `HomePage` below “Real People” cards. |
 | `VideoTestimonialGrid` | `title?` | 3-column Wistia video grid |
 
 ### Layout Components
@@ -225,6 +228,8 @@ log.info('action_name', { key: 'value' })
 **Modal + Form:** `useState` toggle → `<Modal>` → `<OptInForm>` with variant props.
 
 **Shared testimonials:** All testimonial data lives in `src/data/testimonials.ts`. Used by `ProofCarousel`, `TestimonialGrid`, `VideoTestimonialGrid`.
+
+**Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included.
 
 ---
 

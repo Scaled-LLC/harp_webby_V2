@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router'
 import { config } from '@/config'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { CountdownTimer } from '@/components/ui/CountdownTimer'
+import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
 
@@ -524,6 +525,8 @@ export function HomePage() {
               </button>
             </div>
           </div>
+
+          <LiquidGlassProofGallery />
         </div>
       </section>
 

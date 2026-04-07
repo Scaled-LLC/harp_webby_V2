@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-08
+> **Last updated:** 2026-04-09
 
 ---
 
@@ -151,8 +151,8 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Masonry + liquid glass + lightbox. Default images: `HARP_PROOF_SCREENSHOTS`. Pass `imageSrcs` (e.g. `proofImages` from `testimonials.ts`) to reuse the same UI with other URLs — **`/watch`** uses `/assets/t1.png`…`t10.png` this way. Optional `className` overrides default top margin on the glass panel. Exports `proofScreenshotSrc()`. **Webinar `HomePage`:** below “Real People”. **`/call-confirmed`:** bottom section after interviews. |
-| `VideoTestimonialGrid` | `title?` | 3-column Wistia video grid |
+| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Liquid glass + **CSS Grid** (`1 / 2 / 3` cols) + lightbox — not CSS `columns`, so tiles pack left-to-right without odd empty column gaps. Default images: `HARP_PROOF_SCREENSHOTS`. Pass `imageSrcs` (e.g. `proofImages`) for **`/watch`**. Exports `proofScreenshotSrc()`. |
+| `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: “agency owner” + `text-gradient` on “interviews...”. Used on **`/watch`**. |
 
 ### Layout Components
 
@@ -219,7 +219,7 @@ log.info('action_name', { key: 'value' })
 
 **CMS + Defaults:** Every page uses `useSanityPage('type')`. No loading states needed — prefetched with fallbacks.
 
-**Headline structure:** `headline` + `headlineHighlight` (gold gradient via `text-gradient` class) + `headlineAfter` (optional).
+**Headline structure:** `headline` + `headlineHighlight` (gold gradient via `text-gradient` class) + `headlineAfter` (optional). Interview sections use `Check out these agency owner` + `<span className="text-gradient">interviews...</span>`; “More Proof.” uses `text-2xl sm:text-4xl` to match.
 
 **Layout → Outlet → Page:** Layouts wrap pages via React Router `<Outlet>`. HarpLayout passes `openRegModal` via outlet context.
 

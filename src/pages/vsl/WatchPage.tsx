@@ -71,7 +71,7 @@ export function WatchPage() {
       <section className='py-12 sm:py-16 bg-black/20 reveal'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           <div className='mb-6 sm:mb-8'>
-            <h2 className='text-2xl font-black text-white'>
+            <h2 className='text-2xl sm:text-4xl font-black text-white'>
               More <span className='text-gradient'>Proof.</span>
             </h2>
             <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>

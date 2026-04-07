@@ -44,14 +44,14 @@ export function LiquidGlassProofGallery({ className, imageSrcs }: LiquidGlassPro
         aria-label='Community result screenshots'
       >
         <p className='text-center text-zinc-500 text-sm mb-5 sm:mb-6'>Click an image to view it full size</p>
-        {/* Wider tiles: max 3 columns on large screens (was 4); natural aspect, no cropping */}
-        <div className='columns-1 sm:columns-2 xl:columns-3 gap-5 sm:gap-6 [column-fill:_balance]'>
+        {/* CSS Grid (not multi-column) so tiles fill left→right with no “empty” column gaps */}
+        <div className='grid w-full min-w-0 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6'>
           {resolvedSrcs.map((src, i) => (
             <button
               key={`${src}-${i}`}
               type='button'
               onClick={() => setLightbox(i)}
-              className='break-inside-avoid mb-5 sm:mb-6 w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
+              className='w-full min-w-0 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
             >
               <span className='block overflow-hidden rounded-xl bg-white shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)] border border-white/30 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_20px_56px_-12px_rgba(197,160,89,0.15)]'>
                 <img

@@ -213,8 +213,10 @@ export function CallConfirmedPage() {
 
       {/* Agency owner interviews */}
       <section className='py-12 sm:py-16 reveal'>
-        <div className='max-w-6xl mx-auto px-4 sm:px-6'>
-          <h2 className='text-2xl sm:text-4xl font-black mb-5'>Check out these agency owner interviews...</h2>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+          <h2 className='text-2xl sm:text-4xl font-black text-white mb-5'>
+            Check out these agency owner <span className='text-gradient'>interviews...</span>
+          </h2>
           <div className='grid md:grid-cols-3 gap-5'>
             {interviewVideoKeys.map(v => (
               <div key={v.key} className='embed-shell'>

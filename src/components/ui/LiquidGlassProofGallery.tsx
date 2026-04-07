@@ -8,13 +8,41 @@ export function proofScreenshotSrc(filename: string): string {
   return `/${encodeURIComponent(dir)}/${encodeURIComponent(filename)}`
 }
 
-/** Splits items into N columns (round-robin) so each column is an independent stack — avoids CSS grid row stretching. */
-function splitIntoColumnBuckets<T>(items: readonly T[], columnCount: number): T[][] {
+/**
+ * Splits items into N independent flex columns.
+ *
+ * 'round-robin' (default) — interleaves items across columns so any column imbalance
+ *   is ±1 and always falls on the FIRST column.
+ *
+ * 'sequential' — fills each column fully in order: col 0 first, col 1 next, last
+ *   column(s) get any remainder. Use when you need to control exactly which items
+ *   land in which column (e.g. put the 4 shorter cards in the right column).
+ */
+function splitIntoColumnBuckets<T>(
+  items: readonly T[],
+  columnCount: number,
+  distribution: 'round-robin' | 'sequential' = 'round-robin',
+): T[][] {
   if (columnCount <= 1) return [items.slice()]
   const buckets: T[][] = Array.from({ length: columnCount }, () => [])
-  items.forEach((item, i) => {
-    buckets[i % columnCount].push(item)
-  })
+
+  if (distribution === 'sequential') {
+    const baseCount = Math.floor(items.length / columnCount)
+    const extraCount = items.length % columnCount
+    let idx = 0
+    for (let col = 0; col < columnCount; col++) {
+      // Remainder items go to the LAST extraCount columns
+      const count = baseCount + (col >= columnCount - extraCount ? 1 : 0)
+      for (let j = 0; j < count; j++) {
+        if (idx < items.length) buckets[col].push(items[idx++])
+      }
+    }
+  } else {
+    items.forEach((item, i) => {
+      buckets[i % columnCount].push(item)
+    })
+  }
+
   return buckets
 }
 
@@ -22,13 +50,20 @@ interface LiquidGlassProofGalleryProps {
   /** Replaces default `mt-12 sm:mt-16` on the glass panel (e.g. `mt-6` when placed right under a heading). */
   className?: string
   /**
-   * Custom image URLs (e.g. `proofImages` from `@/data/testimonials` on Watch page).
+   * Custom image URLs (e.g. `proofImagesWallOrder` from `@/data/testimonials` on Watch page).
    * When omitted, uses `HARP_PROOF_SCREENSHOTS` from `public/screenshot assets Harp/`.
    */
   imageSrcs?: readonly string[]
+  /**
+   * Column fill strategy.
+   * - 'round-robin' (default): interleaves images across columns; first column may get one extra item.
+   * - 'sequential': fills columns in order; last column(s) get extra items — use with a manually
+   *   ordered `imageSrcs` to control exactly which images land in each column.
+   */
+  distribution?: 'round-robin' | 'sequential'
 }
 
-export function LiquidGlassProofGallery({ className, imageSrcs }: LiquidGlassProofGalleryProps = {}) {
+export function LiquidGlassProofGallery({ className, imageSrcs, distribution = 'round-robin' }: LiquidGlassProofGalleryProps = {}) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const columnCount = useProofWallColumnCount()
   const resolvedSrcs = useMemo(
@@ -42,7 +77,10 @@ export function LiquidGlassProofGallery({ className, imageSrcs }: LiquidGlassPro
     [resolvedSrcs],
   )
 
-  const columnBuckets = useMemo(() => splitIntoColumnBuckets(indexed, columnCount), [indexed, columnCount])
+  const columnBuckets = useMemo(
+    () => splitIntoColumnBuckets(indexed, columnCount, distribution),
+    [indexed, columnCount, distribution],
+  )
 
   useEffect(() => {
     if (lightbox === null) return

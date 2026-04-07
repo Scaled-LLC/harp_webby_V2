@@ -152,7 +152,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Liquid glass + **three independent flex columns** (round-robin from `imageSrcs` or `HARP_PROOF_SCREENSHOTS`) + lightbox. Avoids CSS grid **row** stretching so short tiles don’t leave huge gaps under tall ones. Column count from `useProofWallColumnCount` (1 / 2 / 3 at `sm` / `xl`). **`/watch`** uses `proofImagesWallOrder` (swap t7↔t9 so the 7th asset sits in the right column). Exports `proofScreenshotSrc()`. |
+| LiquidGlassProofGallery | className?, imageSrcs?, distribution? | Liquid glass + independent flex columns + lightbox. distribution=round-robin (default) interleaves items across columns; distribution=sequential fills columns in order and gives last col(s) extra items. /watch uses imageSrcs={proofImagesWallOrder} + distribution=sequential (LEFT=3, MID=3, RIGHT=4) so the 4 shorter Slack cards fill the right column gap. Column count from useProofWallColumnCount (1/2/3 at 640/1280px). Exports proofScreenshotSrc(). |
 | `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: “agency owner” + `text-gradient` on “interviews...”. Used on **`/watch`**. |
 
 ### Layout Components
@@ -233,7 +233,7 @@ log.info('action_name', { key: 'value' })
 
 **Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included. Same wall is reused on webinar home and call-confirmed (not `ProofCarousel` screenshots).
 
-**Watch `/assets/t*.png` wall:** `proofImagesWallOrder` in `testimonials.ts` is the display order for `LiquidGlassProofGallery` on **`/watch`** (t7/t9 swap so the former bottom-left slot moves into the right column). Adjust the array if you change files or want a different balance.
+**Watch `/assets/t*.png` wall:** `proofImagesWallOrder` in `testimonials.ts` is the explicit column order for `LiquidGlassProofGallery` on **`/watch`** with `distribution='sequential'`. Left col: t1,t4,t10. Mid col: t2,t5,t8. Right col: t3,t6,t7,t9 (4 items — fills the gap). Adjust the array if you change which images go where.
 
 ---
 

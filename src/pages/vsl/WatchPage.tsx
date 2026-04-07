@@ -76,7 +76,7 @@ export function WatchPage() {
             </h2>
             <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>
           </div>
-          <LiquidGlassProofGallery className='mt-0' imageSrcs={proofImagesWallOrder} />
+          <LiquidGlassProofGallery className='mt-0' imageSrcs={proofImagesWallOrder} distribution='sequential' />
         </div>
       </section>
 

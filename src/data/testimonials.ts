@@ -53,12 +53,27 @@ export const videoTestimonials = [
 export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.png`)
 
 /**
- * Order for the liquid-glass **wall** on `/watch`: round-robin into columns uses array index.
- * Swaps t7 ↔ t9 so the 7th screenshot (often tallest in col 1) lands in the **right** column’s
- * bottom slot instead of stranding whitespace. Lightbox order follows this array.
+ * Column order for the liquid-glass wall on `/watch` (use with `distribution='sequential'`).
+ *
+ * 10 images into 3 sequential columns: LEFT=3, MID=3, RIGHT=4.
+ * Positions 0-2 → left, 3-5 → mid, 6-9 → right.
+ *
+ * The 4 shorter Slack/Discord cards sit in the RIGHT column so it fills
+ * to match the taller left/mid columns — no empty gap at the bottom.
+ *
+ * Left  [0-2]: t1 (Jonas Shaw, tall iPhone chat), t4, t10 (Erik Tasker)
+ * Mid   [3-5]: t2 (Jimmy Burggraf, long text), t5, t8
+ * Right [6-9]: t3 (Parker Yeo), t6 (Christian Ely), t7 (Brandon Samuel), t9 (Cade Estes)
  */
-export const proofImagesWallOrder: readonly string[] = (() => {
-  const a = [...proofImages]
-  ;[a[6], a[8]] = [a[8], a[6]]
-  return a
-})()
+export const proofImagesWallOrder: readonly string[] = [
+  proofImages[0], // t1  – left:  Jonas Shaw (tall iPhone chat)
+  proofImages[3], // t4  – left
+  proofImages[9], // t10 – left:  Erik Tasker
+  proofImages[1], // t2  – mid:   Jimmy Burggraf (long text)
+  proofImages[4], // t5  – mid
+  proofImages[7], // t8  – mid
+  proofImages[2], // t3  – right: Parker Yeo (short)
+  proofImages[5], // t6  – right: Christian Ely
+  proofImages[6], // t7  – right: Brandon Samuel
+  proofImages[8], // t9  – right: Cade Estes (fills the empty gap)
+]

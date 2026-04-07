@@ -1,5 +1,5 @@
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
-import { ProofCarousel } from '@/components/ui/ProofCarousel'
+import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider, openCalendarLink } from '@/utils/window'
@@ -211,13 +211,10 @@ export function CallConfirmedPage() {
         </div>
       </section>
 
-      {/* Screenshot Testimonials + Video Interviews */}
+      {/* Agency owner interviews */}
       <section className='py-12 sm:py-16 reveal'>
         <div className='max-w-6xl mx-auto px-4 sm:px-6'>
-          <h2 className='text-2xl sm:text-4xl font-black mb-6'>Check out these results from The Harp Media Method...</h2>
-          <ProofCarousel />
-
-          <h3 className='text-2xl sm:text-3xl font-black mt-12 mb-5'>Check out these agency owner interviews...</h3>
+          <h2 className='text-2xl sm:text-4xl font-black mb-5'>Check out these agency owner interviews...</h2>
           <div className='grid md:grid-cols-3 gap-5'>
             {interviewVideoKeys.map(v => (
               <div key={v.key} className='embed-shell'>
@@ -225,6 +222,16 @@ export function CallConfirmedPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Proof screenshots — same liquid-glass wall as webinar HomePage */}
+      <section className='py-12 sm:py-16 bg-zinc-950/50 border-t border-white/5 reveal'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+          <h2 className='text-2xl sm:text-4xl font-black mb-6 text-center sm:text-left'>
+            Check out these results from The Harp Media Method...
+          </h2>
+          <LiquidGlassProofGallery className='mt-0' />
         </div>
       </section>
 

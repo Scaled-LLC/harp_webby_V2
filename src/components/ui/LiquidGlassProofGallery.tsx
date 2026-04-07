@@ -7,7 +7,12 @@ export function proofScreenshotSrc(filename: string): string {
   return `/${encodeURIComponent(dir)}/${encodeURIComponent(filename)}`
 }
 
-export function LiquidGlassProofGallery() {
+interface LiquidGlassProofGalleryProps {
+  /** Replaces default `mt-12 sm:mt-16` on the glass panel (e.g. `mt-6` when placed right under a heading). */
+  className?: string
+}
+
+export function LiquidGlassProofGallery({ className }: LiquidGlassProofGalleryProps = {}) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const total = HARP_PROOF_SCREENSHOTS.length
 
@@ -29,7 +34,7 @@ export function LiquidGlassProofGallery() {
   return (
     <>
       <div
-        className='mt-12 sm:mt-16 rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-10'
+        className={`${className ?? 'mt-12 sm:mt-16'} rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-10`}
         aria-label='Community result screenshots'
       >
         <p className='text-center text-zinc-500 text-sm mb-5 sm:mb-6'>Click an image to view it full size</p>

@@ -61,7 +61,7 @@ src/
 │       ├── IClosedWidget.tsx   # Booking calendar embed
 │       ├── ProofCarousel.tsx   # Image carousel with lightbox + touch/keyboard nav
 │       ├── TestimonialGrid.tsx # Text testimonial cards grid
-│       ├── LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage)
+│       ├── LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage, CallConfirmedPage)
 │       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
 │
 ├── pages/
@@ -86,7 +86,7 @@ src/
 │
 ├── data/
 │   ├── testimonials.ts         # Shared testimonial text, video IDs, proof images
-│   └── proofScreenshots.ts     # Filenames for `public/screenshot assets Harp/*.png` (HomePage gallery)
+│   └── proofScreenshots.ts     # Filenames for `public/screenshot assets Harp/*.png` (shared proof wall)
 │
 ├── utils/
 │   ├── logger.ts               # Structured logger: createLogger(namespace) → debug/info/warn/error
@@ -151,7 +151,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | none | Masonry columns (1→2→3 by breakpoint) of proof screenshots from `HARP_PROOF_SCREENSHOTS`; full-width images (`h-auto`, no crop). Click opens portaled lightbox (prev/next, Escape, same pattern as `ProofCarousel`). Exports `proofScreenshotSrc()`. Webinar `HomePage` below “Real People” cards; section uses `max-w-7xl` for gallery width. |
+| `LiquidGlassProofGallery` | `className?` | Masonry columns (1→2→3 by breakpoint) of proof screenshots from `HARP_PROOF_SCREENSHOTS`; full-width images (`h-auto`, no crop). Click opens portaled lightbox (prev/next, Escape, same pattern as `ProofCarousel`). Optional `className` overrides default top margin on the glass panel. Exports `proofScreenshotSrc()`. **Webinar `HomePage`:** below “Real People” cards (`max-w-7xl` section). **`/call-confirmed`:** bottom section after FAQ + interview videos, replaces old `ProofCarousel`. |
 | `VideoTestimonialGrid` | `title?` | 3-column Wistia video grid |
 
 ### Layout Components
@@ -229,7 +229,7 @@ log.info('action_name', { key: 'value' })
 
 **Shared testimonials:** All testimonial data lives in `src/data/testimonials.ts`. Used by `ProofCarousel`, `TestimonialGrid`, `VideoTestimonialGrid`.
 
-**Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included.
+**Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included. Same wall is reused on webinar home and call-confirmed (not `ProofCarousel` screenshots).
 
 ---
 

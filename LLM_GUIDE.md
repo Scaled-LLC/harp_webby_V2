@@ -59,7 +59,7 @@ src/
 │       ├── Modal.tsx           # Portal modal (ESC, backdrop click, scroll lock)
 │       ├── WistiaPlayer.tsx    # Lazy Wistia embed
 │       ├── IClosedWidget.tsx   # Booking calendar embed
-│       ├── ProofCarousel.tsx   # Image carousel with lightbox + touch/keyboard nav
+│       ├── ProofCarousel.tsx   # Carousel + lightbox (ConfirmationPage); Watch uses `LiquidGlassProofGallery` instead
 │       ├── TestimonialGrid.tsx # Text testimonial cards grid
 │       ├── LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage, CallConfirmedPage)
 │       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
@@ -151,7 +151,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | `className?` | Masonry columns (1→2→3 by breakpoint) of proof screenshots from `HARP_PROOF_SCREENSHOTS`; full-width images (`h-auto`, no crop). Click opens portaled lightbox (prev/next, Escape, same pattern as `ProofCarousel`). Optional `className` overrides default top margin on the glass panel. Exports `proofScreenshotSrc()`. **Webinar `HomePage`:** below “Real People” cards (`max-w-7xl` section). **`/call-confirmed`:** bottom section after FAQ + interview videos, replaces old `ProofCarousel`. |
+| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Masonry + liquid glass + lightbox. Default images: `HARP_PROOF_SCREENSHOTS`. Pass `imageSrcs` (e.g. `proofImages` from `testimonials.ts`) to reuse the same UI with other URLs — **`/watch`** uses `/assets/t1.png`…`t10.png` this way. Optional `className` overrides default top margin on the glass panel. Exports `proofScreenshotSrc()`. **Webinar `HomePage`:** below “Real People”. **`/call-confirmed`:** bottom section after interviews. |
 | `VideoTestimonialGrid` | `title?` | 3-column Wistia video grid |
 
 ### Layout Components

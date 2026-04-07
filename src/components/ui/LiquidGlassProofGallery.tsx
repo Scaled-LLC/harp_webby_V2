@@ -10,11 +10,17 @@ export function proofScreenshotSrc(filename: string): string {
 interface LiquidGlassProofGalleryProps {
   /** Replaces default `mt-12 sm:mt-16` on the glass panel (e.g. `mt-6` when placed right under a heading). */
   className?: string
+  /**
+   * Custom image URLs (e.g. `proofImages` from `@/data/testimonials` on Watch page).
+   * When omitted, uses `HARP_PROOF_SCREENSHOTS` from `public/screenshot assets Harp/`.
+   */
+  imageSrcs?: readonly string[]
 }
 
-export function LiquidGlassProofGallery({ className }: LiquidGlassProofGalleryProps = {}) {
+export function LiquidGlassProofGallery({ className, imageSrcs }: LiquidGlassProofGalleryProps = {}) {
   const [lightbox, setLightbox] = useState<number | null>(null)
-  const total = HARP_PROOF_SCREENSHOTS.length
+  const resolvedSrcs = imageSrcs ?? HARP_PROOF_SCREENSHOTS.map(proofScreenshotSrc)
+  const total = resolvedSrcs.length
 
   useEffect(() => {
     if (lightbox === null) return
@@ -40,16 +46,16 @@ export function LiquidGlassProofGallery({ className }: LiquidGlassProofGalleryPr
         <p className='text-center text-zinc-500 text-sm mb-5 sm:mb-6'>Click an image to view it full size</p>
         {/* Wider tiles: max 3 columns on large screens (was 4); natural aspect, no cropping */}
         <div className='columns-1 sm:columns-2 xl:columns-3 gap-5 sm:gap-6 [column-fill:_balance]'>
-          {HARP_PROOF_SCREENSHOTS.map((file, i) => (
+          {resolvedSrcs.map((src, i) => (
             <button
-              key={file}
+              key={`${src}-${i}`}
               type='button'
               onClick={() => setLightbox(i)}
               className='break-inside-avoid mb-5 sm:mb-6 w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
             >
               <span className='block overflow-hidden rounded-xl bg-white shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)] border border-white/30 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_20px_56px_-12px_rgba(197,160,89,0.15)]'>
                 <img
-                  src={proofScreenshotSrc(file)}
+                  src={src}
                   alt={`Client result screenshot ${i + 1}`}
                   className='w-full h-auto block'
                   loading='lazy'
@@ -89,7 +95,7 @@ export function LiquidGlassProofGallery({ className }: LiquidGlassProofGalleryPr
               <span className='material-symbols-outlined text-[24px]'>chevron_left</span>
             </button>
             <img
-              src={proofScreenshotSrc(HARP_PROOF_SCREENSHOTS[lightbox])}
+              src={resolvedSrcs[lightbox]}
               alt={`Client result screenshot ${lightbox + 1} — full size`}
               className='max-w-[min(96vw,1200px)] max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none'
               onClick={e => e.stopPropagation()}

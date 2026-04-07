@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
-import { ProofCarousel } from '@/components/ui/ProofCarousel'
+import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { TestimonialGrid } from '@/components/ui/TestimonialGrid'
+import { proofImages } from '@/data/testimonials'
 import { VideoTestimonialGrid } from '@/components/ui/VideoTestimonialGrid'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
@@ -66,17 +67,17 @@ export function WatchPage() {
       {/* video testimonials */}
       <VideoTestimonialGrid />
 
-      {/* proof carousel */}
+      {/* proof wall — same liquid glass + masonry as webinar home; same `/assets/t*.png` as old carousel */}
       <section className='py-12 sm:py-16 bg-black/20 reveal'>
-        <div className='max-w-5xl mx-auto px-4 sm:px-6'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           <div className='mb-6 sm:mb-8'>
             <h2 className='text-2xl font-black text-white'>
               More <span className='text-gradient'>Proof.</span>
             </h2>
             <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>
           </div>
+          <LiquidGlassProofGallery className='mt-0' imageSrcs={proofImages} />
         </div>
-        <ProofCarousel />
       </section>
 
       {/* final CTA */}

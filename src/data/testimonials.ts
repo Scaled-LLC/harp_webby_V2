@@ -51,3 +51,14 @@ export const videoTestimonials = [
 ]
 
 export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.png`)
+
+/**
+ * Order for the liquid-glass **wall** on `/watch`: round-robin into columns uses array index.
+ * Swaps t7 ↔ t9 so the 7th screenshot (often tallest in col 1) lands in the **right** column’s
+ * bottom slot instead of stranding whitespace. Lightbox order follows this array.
+ */
+export const proofImagesWallOrder: readonly string[] = (() => {
+  const a = [...proofImages]
+  ;[a[6], a[8]] = [a[8], a[6]]
+  return a
+})()

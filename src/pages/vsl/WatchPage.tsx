@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { TestimonialGrid } from '@/components/ui/TestimonialGrid'
-import { proofImages } from '@/data/testimonials'
+import { proofImagesWallOrder } from '@/data/testimonials'
 import { VideoTestimonialGrid } from '@/components/ui/VideoTestimonialGrid'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
@@ -76,7 +76,7 @@ export function WatchPage() {
             </h2>
             <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>
           </div>
-          <LiquidGlassProofGallery className='mt-0' imageSrcs={proofImages} />
+          <LiquidGlassProofGallery className='mt-0' imageSrcs={proofImagesWallOrder} />
         </div>
       </section>
 

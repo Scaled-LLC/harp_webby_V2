@@ -82,7 +82,8 @@ src/
 │   ├── useUtmParams.ts         # UTM parse from URL + sessionStorage persistence
 │   ├── useSanityPage.ts        # Type-safe CMS data from prefetch cache
 │   ├── usePhoneInput.ts        # intl-tel-input init, geo-IP, validation
-│   └── useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
+│   ├── useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
+│   └── useProofWallColumnCount.ts # 1 / 2 / 3 cols at 640px & 1280px for proof wall
 │
 ├── data/
 │   ├── testimonials.ts         # Shared testimonial text, video IDs, proof images
@@ -151,7 +152,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Liquid glass + **CSS Grid** (`1 / 2 / 3` cols) + lightbox — not CSS `columns`, so tiles pack left-to-right without odd empty column gaps. Default images: `HARP_PROOF_SCREENSHOTS`. Pass `imageSrcs` (e.g. `proofImages`) for **`/watch`**. Exports `proofScreenshotSrc()`. |
+| `LiquidGlassProofGallery` | `className?`, `imageSrcs?` | Liquid glass + **three independent flex columns** (round-robin from `imageSrcs` or `HARP_PROOF_SCREENSHOTS`) + lightbox. Avoids CSS grid **row** stretching so short tiles don’t leave huge gaps under tall ones. Column count from `useProofWallColumnCount` (1 / 2 / 3 at `sm` / `xl`). **`/watch`** uses `proofImagesWallOrder` (swap t7↔t9 so the 7th asset sits in the right column). Exports `proofScreenshotSrc()`. |
 | `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: “agency owner” + `text-gradient` on “interviews...”. Used on **`/watch`**. |
 
 ### Layout Components
@@ -174,6 +175,7 @@ src/
 | `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists to sessionStorage. Also exports `getUtmParams()`, `buildUtmQueryString()` |
 | `usePhoneInput()` | `{ inputRef, isValid(), getNumber(), getValidationError() }` | Wraps intl-tel-input |
 | `useRevealOnScroll()` | void (side-effect) | IntersectionObserver + MutationObserver to handle child route elements |
+| `useProofWallColumnCount()` | `1 \| 2 \| 3` | Window width breakpoints 640 / 1280 — used by `LiquidGlassProofGallery` |
 
 ---
 
@@ -230,6 +232,8 @@ log.info('action_name', { key: 'value' })
 **Shared testimonials:** All testimonial data lives in `src/data/testimonials.ts`. Used by `ProofCarousel`, `TestimonialGrid`, `VideoTestimonialGrid`.
 
 **Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included. Same wall is reused on webinar home and call-confirmed (not `ProofCarousel` screenshots).
+
+**Watch `/assets/t*.png` wall:** `proofImagesWallOrder` in `testimonials.ts` is the display order for `LiquidGlassProofGallery` on **`/watch`** (t7/t9 swap so the former bottom-left slot moves into the right column). Adjust the array if you change files or want a different balance.
 
 ---
 

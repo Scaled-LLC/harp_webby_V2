@@ -464,7 +464,7 @@ export function HomePage() {
       <section className='py-16 sm:py-24 bg-zinc-950/50 reveal relative'>
         <div className='section-glow w-[500px] h-[500px] -top-24 -left-24' />
         <div className='section-glow w-[500px] h-[500px] -bottom-24 -right-24' />
-        <div className='max-w-6xl mx-auto px-4 sm:px-6'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           <div className='text-center mb-12'>
             <h2 className='text-3xl sm:text-4xl font-black text-white mb-3'>
               These Are <span className='text-gradient'>Real People.</span> Not Actors.

@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-07
+> **Last updated:** 2026-04-08
 
 ---
 
@@ -151,7 +151,7 @@ src/
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
-| `LiquidGlassProofGallery` | none | Masonry column grid of proof screenshots; paths from `HARP_PROOF_SCREENSHOTS`, URLs use `encodeURIComponent` (folder + macOS screenshot names with special spaces). Used on webinar `HomePage` below “Real People” cards. |
+| `LiquidGlassProofGallery` | none | Masonry columns (1→2→3 by breakpoint) of proof screenshots from `HARP_PROOF_SCREENSHOTS`; full-width images (`h-auto`, no crop). Click opens portaled lightbox (prev/next, Escape, same pattern as `ProofCarousel`). Exports `proofScreenshotSrc()`. Webinar `HomePage` below “Real People” cards; section uses `max-w-7xl` for gallery width. |
 | `VideoTestimonialGrid` | `title?` | 3-column Wistia video grid |
 
 ### Layout Components

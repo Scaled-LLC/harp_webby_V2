@@ -1,29 +1,112 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { HARP_PROOF_SCREENSHOTS } from '@/data/proofScreenshots'
 
-function proofScreenshotSrc(filename: string): string {
+export function proofScreenshotSrc(filename: string): string {
   const dir = 'screenshot assets Harp'
   return `/${encodeURIComponent(dir)}/${encodeURIComponent(filename)}`
 }
 
 export function LiquidGlassProofGallery() {
+  const [lightbox, setLightbox] = useState<number | null>(null)
+  const total = HARP_PROOF_SCREENSHOTS.length
+
+  useEffect(() => {
+    if (lightbox === null) return
+    document.body.style.overflow = 'hidden'
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') setLightbox(p => Math.min((p ?? 0) + 1, total - 1))
+      if (e.key === 'ArrowLeft') setLightbox(p => Math.max((p ?? 0) - 1, 0))
+      if (e.key === 'Escape') setLightbox(null)
+    }
+    window.addEventListener('keydown', handler)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handler)
+    }
+  }, [lightbox, total])
+
   return (
-    <div
-      className='mt-12 sm:mt-16 rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-8'
-      aria-label='Community result screenshots'
-    >
-      <div className='columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4 [column-fill:_balance]'>
-        {HARP_PROOF_SCREENSHOTS.map(file => (
-          <div key={file} className='break-inside-avoid mb-3 sm:mb-4'>
-            <img
-              src={proofScreenshotSrc(file)}
-              alt='Client result screenshot'
-              className='w-full rounded-lg sm:rounded-xl bg-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] border border-white/25 object-cover'
-              loading='lazy'
-              decoding='async'
-            />
-          </div>
-        ))}
+    <>
+      <div
+        className='mt-12 sm:mt-16 rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-10'
+        aria-label='Community result screenshots'
+      >
+        <p className='text-center text-zinc-500 text-sm mb-5 sm:mb-6'>Click an image to view it full size</p>
+        {/* Wider tiles: max 3 columns on large screens (was 4); natural aspect, no cropping */}
+        <div className='columns-1 sm:columns-2 xl:columns-3 gap-5 sm:gap-6 [column-fill:_balance]'>
+          {HARP_PROOF_SCREENSHOTS.map((file, i) => (
+            <button
+              key={file}
+              type='button'
+              onClick={() => setLightbox(i)}
+              className='break-inside-avoid mb-5 sm:mb-6 w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
+            >
+              <span className='block overflow-hidden rounded-xl bg-white shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)] border border-white/30 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_20px_56px_-12px_rgba(197,160,89,0.15)]'>
+                <img
+                  src={proofScreenshotSrc(file)}
+                  alt={`Client result screenshot ${i + 1}`}
+                  className='w-full h-auto block'
+                  loading='lazy'
+                  decoding='async'
+                />
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+
+      {lightbox !== null &&
+        createPortal(
+          <div
+            className='fixed inset-0 z-[200] bg-black/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6'
+            onClick={() => setLightbox(null)}
+            role='presentation'
+          >
+            <button
+              type='button'
+              onClick={() => setLightbox(null)}
+              className='absolute top-3 right-3 sm:top-4 sm:right-4 size-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10'
+              aria-label='Close'
+            >
+              <span className='material-symbols-outlined text-[22px]'>close</span>
+            </button>
+            <button
+              type='button'
+              onClick={e => {
+                e.stopPropagation()
+                setLightbox(p => Math.max((p ?? 0) - 1, 0))
+              }}
+              disabled={lightbox === 0}
+              className='absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 size-11 rounded-xl bg-white/10 hover:bg-primary/30 border border-white/10 text-white flex items-center justify-center transition-all disabled:opacity-20 disabled:cursor-not-allowed z-10'
+              aria-label='Previous screenshot'
+            >
+              <span className='material-symbols-outlined text-[24px]'>chevron_left</span>
+            </button>
+            <img
+              src={proofScreenshotSrc(HARP_PROOF_SCREENSHOTS[lightbox])}
+              alt={`Client result screenshot ${lightbox + 1} — full size`}
+              className='max-w-[min(96vw,1200px)] max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none'
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              type='button'
+              onClick={e => {
+                e.stopPropagation()
+                setLightbox(p => Math.min((p ?? 0) + 1, total - 1))
+              }}
+              disabled={lightbox === total - 1}
+              className='absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 size-11 rounded-xl bg-white/10 hover:bg-primary/30 border border-white/10 text-white flex items-center justify-center transition-all disabled:opacity-20 disabled:cursor-not-allowed z-10'
+              aria-label='Next screenshot'
+            >
+              <span className='material-symbols-outlined text-[24px]'>chevron_right</span>
+            </button>
+            <div className='absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 text-zinc-400 text-sm font-semibold'>
+              {lightbox + 1} / {total}
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   )
 }

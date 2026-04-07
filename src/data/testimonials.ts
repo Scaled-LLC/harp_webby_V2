@@ -53,27 +53,29 @@ export const videoTestimonials = [
 export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.png`)
 
 /**
- * Column order for the liquid-glass wall on `/watch` (use with `distribution='sequential'`).
+ * Column order for the liquid-glass proof wall on `/watch`.
+ * Used with `distribution='sequential'`: positions 0-2 → LEFT col (3 items),
+ * 3-5 → MID col (3 items), 6-9 → RIGHT col (4 items).
  *
- * 10 images into 3 sequential columns: LEFT=3, MID=3, RIGHT=4.
- * Positions 0-2 → left, 3-5 → mid, 6-9 → right.
+ * Height-balanced layout (estimated px at rendered column width):
+ *   LEFT  [0-2]: t1 Jonas Shaw (~650) + t4 Christian Ely (~300) + t3 Parker Yeo (~100) ≈ 1050px
+ *   MID   [3-5]: t2 Jimmy Burggraf (~600) + t5 (~225) + t8 (~225)                       ≈ 1050px
+ *   RIGHT [6-9]: t6 (~225) + t7 Brandon Samuel (~225) + t9 Cade Estes (~300) + t10 Erik Tasker (~275) ≈ 1025px
  *
- * The 4 shorter Slack/Discord cards sit in the RIGHT column so it fills
- * to match the taller left/mid columns — no empty gap at the bottom.
- *
- * Left  [0-2]: t1 (Jonas Shaw, tall iPhone chat), t4, t10 (Erik Tasker)
- * Mid   [3-5]: t2 (Jimmy Burggraf, long text), t5, t8
- * Right [6-9]: t3 (Parker Yeo), t6 (Christian Ely), t7 (Brandon Samuel), t9 (Cade Estes)
+ * Key: t3 (Parker Yeo, tiny) moved to the BOTTOM of the left col to absorb the height it
+ * donated to the right col before. t10 (Erik Tasker) moved from left to right so that
+ * the right col's 4 medium cards roughly equal the left/mid cols that each contain one
+ * full-height iPhone/text screenshot.
  */
 export const proofImagesWallOrder: readonly string[] = [
   proofImages[0], // t1  – left:  Jonas Shaw (tall iPhone chat)
-  proofImages[3], // t4  – left
-  proofImages[9], // t10 – left:  Erik Tasker
-  proofImages[1], // t2  – mid:   Jimmy Burggraf (long text)
+  proofImages[3], // t4  – left:  Christian Ely (medium)
+  proofImages[2], // t3  – left:  Parker Yeo (tiny — at bottom of left, absorbs height diff)
+  proofImages[1], // t2  – mid:   Jimmy Burggraf (tall text)
   proofImages[4], // t5  – mid
   proofImages[7], // t8  – mid
-  proofImages[2], // t3  – right: Parker Yeo (short)
-  proofImages[5], // t6  – right: Christian Ely
+  proofImages[5], // t6  – right
   proofImages[6], // t7  – right: Brandon Samuel
-  proofImages[8], // t9  – right: Cade Estes (fills the empty gap)
+  proofImages[8], // t9  – right: Cade Estes
+  proofImages[9], // t10 – right: Erik Tasker
 ]

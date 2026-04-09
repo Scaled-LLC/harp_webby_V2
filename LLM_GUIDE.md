@@ -36,78 +36,78 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures
 
 ```
 src/
-├── main.tsx                    # Boot: prefetch CMS → init analytics → mount React
-├── App.tsx                     # <RouterProvider> + <Analytics /> (Vercel)
-├── router.tsx                  # 3 layout groups, 9 routes
-├── config.ts                   # All API keys, URLs, webhooks
-│
-├── components/
-│   ├── forms/
-│   │   ├── OptInForm.tsx       # Lead capture (name, email, phone, consent → Zapier + Supabase)
-│   │   ├── PhoneField.tsx      # intl-tel-input wrapper
-│   │   └── ConsentCheckboxes.tsx # SMS consent
-│   ├── layout/
-│   │   ├── WebinarLayout.tsx   # Webinar funnel layout: announcement bar + header + footer + reg modal
-│   │   ├── SimpleHarpLayout.tsx # Minimal layout for legal pages
-│   │   ├── VslLayout.tsx       # VSL funnel layout: no-chrome flex-col + scroll reveal
-│   │   ├── VslFooter.tsx       # Shared footer for VSL funnel pages
-│   │   ├── HarpHeader.tsx      # Sticky header: logo, webinar time, CTA
-│   │   ├── HarpFooter.tsx      # Footer: social links, legal, disclaimer
-│   │   └── AnnouncementBar.tsx # Top banner
-│   └── ui/
-│       ├── CountdownTimer.tsx  # Webinar countdown (reads useWebinarDate)
-│       ├── Modal.tsx           # Portal modal (ESC, backdrop click, scroll lock)
-│       ├── WistiaPlayer.tsx    # Lazy Wistia embed
-│       ├── IClosedWidget.tsx   # Booking calendar embed
-│       ├── ProofCarousel.tsx   # Carousel + lightbox (ConfirmationPage); Watch uses `LiquidGlassProofGallery` instead
-│       ├── TestimonialGrid.tsx # Text testimonial cards grid
-│       ├── LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage, CallConfirmedPage)
-│       └── VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
-│
-├── pages/
-│   ├── webinar/                # Webinar funnel pages
-│   │   ├── HomePage.tsx
-│   │   └── ConfirmationPage.tsx
-│   ├── vsl/                    # VSL funnel pages
-│   │   ├── TrainingPage.tsx
-│   │   ├── WatchPage.tsx
-│   │   ├── ApplyPage.tsx
-│   │   └── CallConfirmedPage.tsx
-│   ├── ContactPage.tsx
-│   ├── RefundPolicyPage.tsx
-│   └── TermsPage.tsx
-│
-├── hooks/
-│   ├── useWebinarDate.ts       # Webinar date/time from Sanity → labels + timestamp
-│   ├── useUtmParams.ts         # UTM parse from URL + sessionStorage persistence
-│   ├── useSanityPage.ts        # Type-safe CMS data from prefetch cache
-│   ├── usePhoneInput.ts        # intl-tel-input init, geo-IP, validation
-│   ├── useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
-│   └── useProofWallColumnCount.ts # 1 / 2 / 3 cols at 640px & 1280px for proof wall
-│
-├── data/
-│   ├── testimonials.ts         # Shared testimonial text, video IDs, proof images
-│   └── proofScreenshots.ts     # Filenames for `public/screenshot assets Harp/*.png` (shared proof wall)
-│
-├── utils/
-│   ├── logger.ts               # Structured logger: createLogger(namespace) → debug/info/warn/error
-│   └── window.ts               # openEmailProvider(), openCalendarLink()
-│
-├── analytics/
-│   ├── posthog.ts              # Init + trackFormSubmit + trackPageView
-│   ├── meta-pixel.ts           # Init + trackMetaEvent
-│   └── hyros.ts                # Script loader
-│
-├── sanity/
-│   ├── client.ts               # Sanity client init
-│   ├── prefetch.ts             # Boot-time fetch: cache + defaults + 3s timeout
-│   ├── queries.ts              # Single GROQ query for all singletons
-│   └── types.ts                # TS interfaces for CMS types + SanityPageMap
-│
-└── supabase/
-    ├── client.ts               # Supabase client (scaled_landings schema)
-    ├── optIn.ts                # insertOptIn() → opt_ins table
-    └── types.ts                # Auto-generated DB types
+??? main.tsx                    # Boot: prefetch CMS ? init analytics ? mount React
+??? App.tsx                     # <RouterProvider> + <Analytics /> (Vercel)
+??? router.tsx                  # 3 layout groups, 9 routes
+??? config.ts                   # All API keys, URLs, webhooks
+?
+??? components/
+?   ??? forms/
+?   ?   ??? OptInForm.tsx       # Lead capture (name, email, phone, consent ? Zapier + Supabase)
+?   ?   ??? PhoneField.tsx      # intl-tel-input wrapper
+?   ?   ??? ConsentCheckboxes.tsx # SMS consent
+?   ??? layout/
+?   ?   ??? WebinarLayout.tsx   # Webinar funnel layout: announcement bar + header + footer + reg modal
+?   ?   ??? SimpleHarpLayout.tsx # Minimal layout for legal pages
+?   ?   ??? VslLayout.tsx       # VSL funnel layout: no-chrome flex-col + scroll reveal
+?   ?   ??? VslFooter.tsx       # Shared footer for VSL funnel pages
+?   ?   ??? HarpHeader.tsx      # Sticky header: logo, webinar time, CTA
+?   ?   ??? HarpFooter.tsx      # Footer: social links, legal, disclaimer
+?   ?   ??? AnnouncementBar.tsx # Top banner
+?   ??? ui/
+?       ??? CountdownTimer.tsx  # Webinar countdown (reads useWebinarDate)
+?       ??? Modal.tsx           # Portal modal (ESC, backdrop click, scroll lock)
+?       ??? WistiaPlayer.tsx    # Lazy Wistia embed
+?       ??? IClosedWidget.tsx   # Booking calendar embed
+?       ??? ProofCarousel.tsx   # Carousel + lightbox (ConfirmationPage); Watch uses `LiquidGlassProofGallery` instead
+?       ??? TestimonialGrid.tsx # Text testimonial cards grid
+?       ??? LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage, CallConfirmedPage)
+?       ??? VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
+?
+??? pages/
+?   ??? webinar/                # Webinar funnel pages
+?   ?   ??? HomePage.tsx
+?   ?   ??? ConfirmationPage.tsx
+?   ??? vsl/                    # VSL funnel pages
+?   ?   ??? TrainingPage.tsx
+?   ?   ??? WatchPage.tsx
+?   ?   ??? ApplyPage.tsx
+?   ?   ??? CallConfirmedPage.tsx
+?   ??? ContactPage.tsx
+?   ??? RefundPolicyPage.tsx
+?   ??? TermsPage.tsx
+?
+??? hooks/
+?   ??? useWebinarDate.ts       # Webinar date/time from Sanity ? labels + timestamp
+?   ??? useUtmParams.ts         # UTM parse from URL + sessionStorage persistence
+?   ??? useSanityPage.ts        # Type-safe CMS data from prefetch cache
+?   ??? usePhoneInput.ts        # intl-tel-input init, geo-IP, validation
+?   ??? useRevealOnScroll.ts    # IntersectionObserver + MutationObserver scroll-reveal
+?   ??? useProofWallColumnCount.ts # 1 / 2 / 3 cols at 640px & 1280px for proof wall
+?
+??? data/
+?   ??? testimonials.ts         # Shared testimonial text, video IDs, proof images
+?   ??? proofScreenshots.ts     # Filenames for `public/screenshot assets Harp/*.png` (shared proof wall)
+?
+??? utils/
+?   ??? logger.ts               # Structured logger: createLogger(namespace) ? debug/info/warn/error
+?   ??? window.ts               # openEmailProvider(), openCalendarLink()
+?
+??? analytics/
+?   ??? posthog.ts              # Init + trackFormSubmit + trackPageView
+?   ??? meta-pixel.ts           # Init + trackMetaEvent
+?   ??? hyros.ts                # Script loader
+?
+??? sanity/
+?   ??? client.ts               # Sanity client init
+?   ??? prefetch.ts             # Boot-time fetch: cache + defaults + 3s timeout
+?   ??? queries.ts              # Single GROQ query for all singletons
+?   ??? types.ts                # TS interfaces for CMS types + SanityPageMap
+?
+??? supabase/
+    ??? client.ts               # Supabase client (scaled_landings schema)
+    ??? optIn.ts                # insertOptIn() ? opt_ins table
+    ??? types.ts                # Auto-generated DB types
 ```
 
 ---
@@ -127,8 +127,8 @@ src/
 | `/call-confirmed` | CallConfirmedPage | VslFunnelLayout |
 
 **Funnel flows:**
-- Webinar: `/` → `/confirmation`
-- VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`
+- Webinar: `/` ? `/confirmation`
+- VSL: `/training` ? `/watch` ? `/apply` ? `/call-confirmed`
 
 ---
 
@@ -140,7 +140,7 @@ src/
 |-----------|-------|---------|
 | `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | WebinarLayout, HomePage, TrainingPage |
 | `PhoneField` | `onPhoneReady: (getNumber, isValid) => void` | OptInForm |
-| `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange`, `showError` | OptInForm |
+| `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange?` | OptInForm ? checkboxes are optional (not required to submit) |
 
 ### UI Components
 
@@ -153,7 +153,7 @@ src/
 | `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
 | LiquidGlassProofGallery | className?, imageSrcs?, distribution? | Liquid glass + independent flex columns + lightbox. distribution=round-robin (default) interleaves items across columns; distribution=sequential fills columns in order and gives last col(s) extra items. /watch uses imageSrcs={proofImagesWallOrder} + distribution=sequential (LEFT=3, MID=3, RIGHT=4) so the 4 shorter Slack cards fill the right column gap. Column count from useProofWallColumnCount (1/2/3 at 640/1280px). Exports proofScreenshotSrc(). |
-| `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: “agency owner” + `text-gradient` on “interviews...”. Used on **`/watch`**. |
+| `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: ?agency owner? + `text-gradient` on ?interviews...?. Used on **`/watch`**. |
 
 ### Layout Components
 
@@ -175,18 +175,18 @@ src/
 | `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists to sessionStorage. Also exports `getUtmParams()`, `buildUtmQueryString()` |
 | `usePhoneInput()` | `{ inputRef, isValid(), getNumber(), getValidationError() }` | Wraps intl-tel-input |
 | `useRevealOnScroll()` | void (side-effect) | IntersectionObserver + MutationObserver to handle child route elements |
-| `useProofWallColumnCount()` | `1 \| 2 \| 3` | Window width breakpoints 640 / 1280 — used by `LiquidGlassProofGallery` |
+| `useProofWallColumnCount()` | `1 \| 2 \| 3` | Window width breakpoints 640 / 1280 ? used by `LiquidGlassProofGallery` |
 
 ---
 
 ## 7. Data Flow
 
 ### Form Submission
-1. HTML5 validation → phone validation → consent check
+1. HTML5 validation ? phone validation (consent checkboxes are optional ? values still captured in payload)
 2. Build payload (name, email, phone, consent, UTMs, page info)
-3. `posthog.identify(email)` — links anonymous user to their email
+3. `posthog.identify(email)` ? links anonymous user to their email
 4. **Parallel:** Zapier webhook (no-cors) + Supabase insert + PostHog `opt_in` event + PostHog `form_submit` event + Meta Pixel Lead
-5. 450ms delay → navigate with UTM query string
+5. 450ms delay ? navigate with UTM query string
 
 ### Analytics Events
 | Event | Trigger | Properties |
@@ -203,7 +203,7 @@ On form submission, `posthog.identify(email, {first_name, last_name, phone})` is
 1. `main.tsx` calls `fetchAllContent()` at boot
 2. Single GROQ query fetches all singletons (3s timeout)
 3. CMS data overlaid on hardcoded defaults
-4. `useSanityPage('type')` reads from cache — never null, no loading states
+4. `useSanityPage('type')` reads from cache ? never null, no loading states
 
 ### Logging
 Structured logger via `createLogger(namespace)`:
@@ -219,21 +219,21 @@ log.info('action_name', { key: 'value' })
 
 ## 8. Key Patterns
 
-**CMS + Defaults:** Every page uses `useSanityPage('type')`. No loading states needed — prefetched with fallbacks.
+**CMS + Defaults:** Every page uses `useSanityPage('type')`. No loading states needed ? prefetched with fallbacks.
 
-**Headline structure:** `headline` + `headlineHighlight` (gold gradient via `text-gradient` class) + `headlineAfter` (optional). Interview sections use `Check out these agency owner` + `<span className="text-gradient">interviews...</span>`; “More Proof.” uses `text-2xl sm:text-4xl` to match.
+**Headline structure:** `headline` + `headlineHighlight` (gold gradient via `text-gradient` class) + `headlineAfter` (optional). Interview sections use `Check out these agency owner` + `<span className="text-gradient">interviews...</span>`; ?More Proof.? uses `text-2xl sm:text-4xl` to match.
 
-**Layout → Outlet → Page:** Layouts wrap pages via React Router `<Outlet>`. HarpLayout passes `openRegModal` via outlet context.
+**Layout ? Outlet ? Page:** Layouts wrap pages via React Router `<Outlet>`. HarpLayout passes `openRegModal` via outlet context.
 
 **Scroll reveal:** Add `reveal` class to any element. Handled by `useRevealOnScroll()` in layouts. Uses MutationObserver to pick up elements added by child routes after layout mount.
 
-**Modal + Form:** `useState` toggle → `<Modal>` → `<OptInForm>` with variant props.
+**Modal + Form:** `useState` toggle ? `<Modal>` ? `<OptInForm>` with variant props.
 
 **Shared testimonials:** All testimonial data lives in `src/data/testimonials.ts`. Used by `ProofCarousel`, `TestimonialGrid`, `VideoTestimonialGrid`.
 
 **Proof screenshot gallery:** PNG list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included. Same wall is reused on webinar home and call-confirmed (not `ProofCarousel` screenshots).
 
-**Watch `/assets/t*.png` wall:** `proofImagesWallOrder` in `testimonials.ts` is the explicit column order for `LiquidGlassProofGallery` on **`/watch`** with `distribution='sequential'`. Left col: t1,t4,t10. Mid col: t2,t5,t8. Right col: t3,t6,t7,t9 (4 items — fills the gap). Adjust the array if you change which images go where.
+**Watch `/assets/t*.png` wall:** `proofImagesWallOrder` in `testimonials.ts` is the explicit column order for `LiquidGlassProofGallery` on **`/watch`** with `distribution='sequential'`. Left col: t1,t4,t10. Mid col: t2,t5,t8. Right col: t3,t6,t7,t9 (4 items ? fills the gap). Adjust the array if you change which images go where.
 
 ---
 

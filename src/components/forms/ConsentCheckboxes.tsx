@@ -3,10 +3,9 @@ import { useState } from 'react'
 interface ConsentCheckboxesProps {
   variant: 'harp'
   onConsentChange?: (transactional: boolean, promotional: boolean) => void
-  showError?: boolean
 }
 
-export function ConsentCheckboxes({ onConsentChange, showError }: ConsentCheckboxesProps) {
+export function ConsentCheckboxes({ onConsentChange }: ConsentCheckboxesProps) {
   const [transactional, setTransactional] = useState(false)
   const [promotional, setPromotional] = useState(false)
 
@@ -17,7 +16,6 @@ export function ConsentCheckboxes({ onConsentChange, showError }: ConsentCheckbo
         <label className='flex items-start gap-3 cursor-pointer group'>
           <input
             type='checkbox'
-            required
             checked={transactional}
             onChange={e => {
               setTransactional(e.target.checked)
@@ -54,9 +52,6 @@ export function ConsentCheckboxes({ onConsentChange, showError }: ConsentCheckbo
           </span>
         </label>
       </div>
-      {showError && !transactional && (
-        <span className='text-[11px] text-red-400 mt-1 block'>Please agree to transactional SMS (reminders and follow-up) to continue.</span>
-      )}
     </>
   )
 }

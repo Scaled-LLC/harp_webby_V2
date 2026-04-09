@@ -22,7 +22,6 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
   const navigate = useNavigate()
   const utms = useUtmParams()
   const [submitting, setSubmitting] = useState(false)
-  const [consentError, setConsentError] = useState(false)
   const phoneGetNumber = useRef<() => string>(() => '')
   const phoneIsValid = useRef<() => boolean>(() => false)
   const consentState = useRef({ transactional: false, promotional: false })
@@ -34,7 +33,6 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
 
   const handleConsentChange = useCallback((tx: boolean, promo: boolean) => {
     consentState.current = { transactional: tx, promotional: promo }
-    if (tx) setConsentError(false)
   }, [])
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -56,13 +54,6 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
     if (!phoneIsValid.current()) {
       log.debug('validation_failed', { reason: 'phone', variant })
       return // PhoneField shows its own error
-    }
-
-    // Consent check
-    if (!consentState.current.transactional) {
-      log.debug('validation_failed', { reason: 'consent', variant })
-      setConsentError(true)
-      return
     }
 
     setSubmitting(true)
@@ -172,7 +163,7 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
 
       <PhoneField onPhoneReady={handlePhoneReady} />
 
-      <ConsentCheckboxes variant={consentVariant} onConsentChange={handleConsentChange} showError={consentError} />
+      <ConsentCheckboxes variant={consentVariant} onConsentChange={handleConsentChange} />
 
       <button
         type='submit'

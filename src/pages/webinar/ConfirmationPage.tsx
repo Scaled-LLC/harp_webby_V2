@@ -1,5 +1,5 @@
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
-import { ProofCarousel } from '@/components/ui/ProofCarousel'
+import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider } from '@/utils/window'
@@ -456,7 +456,7 @@ export function ConfirmationPage() {
         </div>
       </section>
 
-      {/* ── Screenshot Testimonials Carousel ── */}
+      {/* ── Screenshot Proof Wall ── */}
       <section className='py-12 sm:py-16 bg-black/20 relative'>
         <div className='section-glow w-[500px] h-[500px] -top-24 -right-24' />
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
@@ -466,8 +466,8 @@ export function ConfirmationPage() {
             </h2>
             <p className='text-zinc-400 mt-1 text-sm font-light'>Real results, straight from the feed.</p>
           </div>
+          <LiquidGlassProofGallery className='mt-0' />
         </div>
-        <ProofCarousel />
       </section>
 
       {/* ── What You'll Learn ── */}

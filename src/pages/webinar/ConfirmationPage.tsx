@@ -108,19 +108,14 @@ const testimonials = [
   },
 ]
 
+const ADDEVENT_ID = 'y3lyq8w28fgb'
+const ADDEVENT_URL = `https://www.addevent.com/event/${ADDEVENT_ID}`
+
 const interviewVideoKeys = [
   { key: 'interview1Id' as const, name: 'interview-1' },
   { key: 'interview2Id' as const, name: 'interview-2' },
   { key: 'interview3Id' as const, name: 'interview-3' },
 ]
-
-function openGoogleCalendar(webinar: ReturnType<typeof useWebinarDate>) {
-  const isoStart = webinar.date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
-  const endDate = new Date(webinar.timestamp + 2 * 3600000)
-  const isoEnd = endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
-  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Harp Media Method - Live Training')}&dates=${isoStart}/${isoEnd}&details=${encodeURIComponent('Live training with Alex Harp')}`
-  window.open(gcalUrl, '_blank')
-}
 
 export function ConfirmationPage() {
   const webinar = useWebinarDate()
@@ -228,13 +223,15 @@ export function ConfirmationPage() {
               <div className='flex-1'>
                 <h3 className='font-black text-white mb-1'>Mark Your Calendar</h3>
                 <p className='text-primary text-sm font-semibold mb-3'>{webinar.fullLabel}</p>
-                <button
-                  onClick={() => openGoogleCalendar(webinar)}
+                <a
+                  href={ADDEVENT_URL}
+                  target='_blank'
+                  rel='noopener'
                   className='inline-flex items-center gap-2 bg-primary/10 hover:bg-primary hover:text-background-dark border border-primary/30 hover:border-primary text-primary font-black px-5 py-2.5 rounded-xl text-sm transition-all uppercase tracking-wider'
                 >
                   <span className='material-symbols-outlined text-[16px]'>calendar_add_on</span>
                   Add to Calendar
-                </button>
+                </a>
               </div>
             </div>
             {/* Join Live Room */}
@@ -316,13 +313,15 @@ export function ConfirmationPage() {
                   </span>
                 </div>
               </div>
-              <button
-                onClick={() => openGoogleCalendar(webinar)}
+              <a
+                href={ADDEVENT_URL}
+                target='_blank'
+                rel='noopener'
                 className='w-full py-3.5 bg-white/5 border border-white/10 text-white font-black rounded-xl hover:bg-primary hover:text-background-dark hover:border-primary transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2'
               >
                 <span className='material-symbols-outlined text-[18px]'>calendar_add_on</span>
                 Add to Calendar
-              </button>
+              </a>
             </div>
 
             {/* 03 — Check Email */}

@@ -59,7 +59,7 @@ src/
 ?       ??? Modal.tsx           # Portal modal (ESC, backdrop click, scroll lock)
 ?       ??? WistiaPlayer.tsx    # Lazy Wistia embed
 ?       ??? IClosedWidget.tsx   # Booking calendar embed
-?       ??? ProofCarousel.tsx   # Carousel + lightbox. Unused on all funnel pages — replaced by LiquidGlassProofGallery everywhere
+?       ??? ProofCarousel.tsx   # Carousel + lightbox. Unused on all funnel pages ï¿½ replaced by LiquidGlassProofGallery everywhere
 ?       ??? TestimonialGrid.tsx # Text testimonial cards grid
 ?       ??? LiquidGlassProofGallery.tsx # Glassmorphism masonry of proof PNGs (HomePage, ConfirmationPage, CallConfirmedPage)
 ?       ??? VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
@@ -74,6 +74,7 @@ src/
 ?   ?   ??? ApplyPage.tsx
 ?   ?   ??? CallConfirmedPage.tsx
 ?   ??? ContactPage.tsx
+?   ??? PrivacyPolicyPage.tsx
 ?   ??? RefundPolicyPage.tsx
 ?   ??? TermsPage.tsx
 ?
@@ -119,6 +120,7 @@ src/
 | `/` | HomePage | HarpLayout |
 | `/confirmation` | ConfirmationPage | HarpLayout |
 | `/contact` | ContactPage | SimpleHarpLayout |
+| `/privacy-policy` | PrivacyPolicyPage | SimpleHarpLayout |
 | `/refund-policy` | RefundPolicyPage | SimpleHarpLayout |
 | `/terms` | TermsPage | SimpleHarpLayout |
 | `/training` | TrainingPage | VslFunnelLayout |
@@ -150,7 +152,7 @@ src/
 | `CountdownTimer` | none | Reads `useWebinarDate()`, shows "We're Live Now!" when expired |
 | `WistiaPlayer` | `mediaId`, `name?`, `aspect?`, `className?` | Lazy-loads Wistia scripts. Auto-tracks `video_watched` PostHog events on pause/end (video_name, seconds_watched, percent_watched, duration). Uses native DOM events on `<wistia-player>` web component (not `window._wq`). |
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
-| `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox. No longer used on any funnel page — all proof sections now use `LiquidGlassProofGallery`. |
+| `ProofCarousel` | none | Reads from `data/testimonials.ts`, touch/keyboard nav, lightbox. No longer used on any funnel page ï¿½ all proof sections now use `LiquidGlassProofGallery`. |
 | `TestimonialGrid` | `ctaCard: ReactNode` | Renders text testimonials + custom CTA card |
 | LiquidGlassProofGallery | className?, imageSrcs?, distribution? | Liquid glass + independent flex columns + lightbox. distribution=round-robin (default) interleaves items across columns; distribution=sequential fills columns in order and gives last col(s) extra items. /watch uses imageSrcs={proofImagesWallOrder} + distribution=sequential (LEFT=3, MID=3, RIGHT=4) so the 4 shorter Slack cards fill the right column gap. Column count from useProofWallColumnCount (1/2/3 at 640/1280px). Exports proofScreenshotSrc(). |
 | `VideoTestimonialGrid` | none | Three interview embeds; `max-w-7xl` to align with proof sections. Headline: ?agency owner? + `text-gradient` on ?interviews...?. Used on **`/watch`**. |

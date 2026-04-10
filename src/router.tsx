@@ -7,6 +7,7 @@ import { HomePage } from '@/pages/webinar/HomePage'
 import { ConfirmationPage } from '@/pages/webinar/ConfirmationPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { RefundPolicyPage } from '@/pages/RefundPolicyPage'
+import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsPage } from '@/pages/TermsPage'
 import { TrainingPage } from '@/pages/vsl/TrainingPage'
 import { WatchPage } from '@/pages/vsl/WatchPage'
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
     children: [
       { path: 'contact', element: <ContactPage /> },
       { path: 'refund-policy', element: <RefundPolicyPage /> },
+      { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
       { path: 'terms', element: <TermsPage /> },
     ],
   },

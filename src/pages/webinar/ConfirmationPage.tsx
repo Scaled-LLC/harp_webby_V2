@@ -257,6 +257,63 @@ export function ConfirmationPage() {
         </div>
       </div>
 
+      {/* ── Old Way vs Build With You ── */}
+      <section className='py-12 sm:py-16 bg-black/20 reveal relative'>
+        <div className='section-glow w-[500px] h-[500px] -top-24 -left-24' />
+        <div className='max-w-6xl mx-auto px-4 sm:px-6'>
+          <div className='grid md:grid-cols-2 gap-6 mb-12'>
+            <div className='bg-red-950/20 border border-red-900/25 rounded-2xl p-7 sm:p-8'>
+              <div className='inline-flex items-center gap-2 bg-red-900/30 border border-red-800/40 rounded-full px-3 py-1.5 mb-5'>
+                <span className='material-symbols-outlined text-red-400 text-base'>close</span>
+                <span className='text-red-400 text-xs font-bold uppercase tracking-widest'>The Old Way</span>
+              </div>
+              <h3 className='text-xl sm:text-2xl font-black text-white mb-4'>Everyone Else Is Teaching the Old Way</h3>
+              <div className='space-y-4 text-zinc-400 text-sm leading-relaxed'>
+                <p>They sell you a course. 47 modules. A Facebook group. Maybe a weekly Q&amp;A if you're lucky. Then they disappear.</p>
+                <p>
+                  You're left alone trying to figure out what actually applies to YOUR business. No one builds anything for you. No one checks your ads. No one
+                  rewrites your offer.
+                </p>
+                <p>You paid $5K-$10K and you're basically Googling how to implement what some guru told you on a pre-recorded video from 2022.</p>
+              </div>
+            </div>
+            <div className='bg-primary/5 border border-primary/25 rounded-2xl p-7 sm:p-8'>
+              <div className='inline-flex items-center gap-2 bg-primary/15 border border-primary/30 rounded-full px-3 py-1.5 mb-5'>
+                <span className='material-symbols-outlined text-primary text-base'>check_circle</span>
+                <span className='text-primary text-xs font-bold uppercase tracking-widest'>This Isn't That</span>
+              </div>
+              <h3 className='text-xl sm:text-2xl font-black mb-4'>
+                <span className='text-gradient'>We Build It With You</span>
+              </h3>
+              <div className='space-y-4 text-zinc-400 text-sm leading-relaxed'>
+                <p>
+                  Alex's team doesn't just teach, they build alongside you. Your CRM gets set up by their tech team. Your ads get reviewed by their ads coach.
+                  Your sales calls get broken down by their closer.
+                </p>
+                <p>You get a dedicated team of specialists, 4-5 live coaching calls every week, and a 12-month roadmap built for your specific situation.</p>
+                <p>This is a done-with-you buildout, not a course you watch alone at midnight.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className='text-center'>
+            <h3 className='text-2xl sm:text-3xl font-black text-white mb-3'>
+              The Actual <span className='text-gradient'>Step-by-Step Process</span>
+            </h3>
+            <p className='text-zinc-400 mb-8 max-w-xl mx-auto'>
+              I'm going to walk you through all five steps live, and show you exactly how to apply each one to your agency.
+            </p>
+            <a
+              href='#action-steps'
+              className='btn-glow cta-btn inline-flex items-center justify-center font-black py-4 px-10 rounded-xl text-base uppercase tracking-wider shadow-xl shadow-primary/20'
+            >
+              Complete My 3 Steps
+              <span className='material-symbols-outlined text-[18px] ml-1'>arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── Action Plan ── */}
       <section className='py-12 sm:py-16 reveal relative' id='action-steps'>
         <div className='section-glow w-[450px] h-[450px] top-0 left-1/2 -translate-x-1/2' />
@@ -427,7 +484,7 @@ export function ConfirmationPage() {
                   <p className='text-gradient font-black'>Attend Live to Get Bonuses</p>
                 </div>
                 <p className='text-zinc-400 text-sm leading-relaxed mb-4'>
-                  The <strong className='text-white'>$1,497 bonus bundle</strong> and Live Q&A are only available to live attendees.
+                  The <strong className='text-white'>$497 bonus bundle</strong> and Live Q&A are only available to live attendees.
                 </p>
               </div>
               <a href='#action-steps' className='btn-glow cta-btn font-black py-3 rounded-xl text-sm text-center block mt-2 uppercase tracking-wider'>

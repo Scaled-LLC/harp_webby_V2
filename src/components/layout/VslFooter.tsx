@@ -13,9 +13,12 @@ export function VslFooter({ compact }: VslFooterProps) {
             : '*Individual results vary. The testimonials and results shared on this page are case studies and do not guarantee similar outcomes. We do not make any financial claims or guarantees of any kind. This training is for educational purposes only. This site is not affiliated with Meta, Facebook, or Instagram in any way.'}
         </p>
         <p className='text-zinc-500 text-sm'>&copy; 2026 Harp Media Company. All rights reserved.</p>
-        <div className='flex items-center justify-center gap-6 text-sm text-zinc-500'>
+        <div className='flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500'>
           <a href='/terms' className='hover:text-primary'>
             Terms of Service
+          </a>
+          <a href='/privacy-policy' className='hover:text-primary'>
+            Privacy Policy
           </a>
           <a href='/contact' className='hover:text-primary'>
             Contact

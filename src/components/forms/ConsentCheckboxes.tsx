@@ -28,6 +28,10 @@ export function ConsentCheckboxes({ onConsentChange }: ConsentCheckboxesProps) {
             varying frequency from Harp Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help.{' '}
             <a href='/terms' className='text-primary underline hover:text-[#d9b96e]'>
               Terms of Service
+            </a>{' '}
+            and{' '}
+            <a href='/privacy-policy' className='text-primary underline hover:text-[#d9b96e]'>
+              Privacy Policy
             </a>
             .
           </span>
@@ -47,6 +51,10 @@ export function ConsentCheckboxes({ onConsentChange }: ConsentCheckboxesProps) {
             Media Company. Text and data rates may apply. Reply STOP to end. Text HELP for help.{' '}
             <a href='/terms' className='text-primary underline hover:text-[#d9b96e]'>
               Terms of Service
+            </a>{' '}
+            and{' '}
+            <a href='/privacy-policy' className='text-primary underline hover:text-[#d9b96e]'>
+              Privacy Policy
             </a>
             .
           </span>

@@ -47,6 +47,9 @@ export function HarpFooter() {
           <a className='hover:text-primary transition-colors' href='/terms'>
             Terms of Service
           </a>
+          <a className='hover:text-primary transition-colors' href='/privacy-policy'>
+            Privacy Policy
+          </a>
           <a className='hover:text-primary transition-colors' href='/refund-policy'>
             Refund Policy
           </a>

@@ -185,6 +185,10 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
           Terms of Service
         </a>
         <span className='text-zinc-700 mx-1'>|</span>
+        <a href='/privacy-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
+          Privacy Policy
+        </a>
+        <span className='text-zinc-700 mx-1'>|</span>
         <a href='/refund-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
           Refund Policy
         </a>

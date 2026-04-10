@@ -32,6 +32,7 @@ async function boot() {
       <App />
     </StrictMode>,
   )
+  console.log('[Harp Webby] app_mounted')
   log.info('app_mounted', { totalBootTime: Math.round(performance.now() - bootStart) })
 }
 

@@ -39,7 +39,7 @@ export function trackOptIn(funnel: string, fields: Record<string, unknown>) {
 
 export function identifyUser(email: string, properties?: Record<string, unknown>) {
   log.info('identify', { email, ...properties })
-  posthog.identify(email, properties)
+  posthog.identify(email, { email, ...properties })
 }
 
 export function trackFunnelPageView(funnel: string, path: string) {

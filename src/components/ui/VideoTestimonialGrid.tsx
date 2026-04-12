@@ -32,11 +32,7 @@ export function VideoTestimonialGrid() {
         <div className='grid md:grid-cols-3 gap-5'>
           {videoTestimonials.map(v => (
             <div key={v.id} className='embed-shell rounded-2xl overflow-hidden border border-white/10'>
-              {visible ? (
-                <WistiaPlayer mediaId={v.id} name={v.name} />
-              ) : (
-                <div style={{ aspectRatio: '16/9' }} className='bg-zinc-900' />
-              )}
+              {visible ? <WistiaPlayer mediaId={v.id} name={v.name} /> : <div style={{ aspectRatio: '16/9' }} className='bg-zinc-900' />}
             </div>
           ))}
         </div>

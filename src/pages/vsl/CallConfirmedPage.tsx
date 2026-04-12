@@ -230,9 +230,7 @@ export function CallConfirmedPage() {
       {/* Proof screenshots — same liquid-glass wall as webinar HomePage */}
       <section className='py-12 sm:py-16 bg-zinc-950/50 border-t border-white/5 reveal'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
-          <h2 className='text-2xl sm:text-4xl font-black mb-6 text-center sm:text-left'>
-            Check out these results from The Harp Media Method...
-          </h2>
+          <h2 className='text-2xl sm:text-4xl font-black mb-6 text-center sm:text-left'>Check out these results from The Harp Media Method...</h2>
           <LiquidGlassProofGallery className='mt-0' />
         </div>
       </section>

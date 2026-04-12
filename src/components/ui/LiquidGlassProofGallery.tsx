@@ -18,11 +18,7 @@ export function proofScreenshotSrc(filename: string): string {
  *   column(s) get any remainder. Use when you need to control exactly which items
  *   land in which column (e.g. put the 4 shorter cards in the right column).
  */
-function splitIntoColumnBuckets<T>(
-  items: readonly T[],
-  columnCount: number,
-  distribution: 'round-robin' | 'sequential' = 'round-robin',
-): T[][] {
+function splitIntoColumnBuckets<T>(items: readonly T[], columnCount: number, distribution: 'round-robin' | 'sequential' = 'round-robin'): T[][] {
   if (columnCount <= 1) return [items.slice()]
   const buckets: T[][] = Array.from({ length: columnCount }, () => [])
 
@@ -66,21 +62,12 @@ interface LiquidGlassProofGalleryProps {
 export function LiquidGlassProofGallery({ className, imageSrcs, distribution = 'round-robin' }: LiquidGlassProofGalleryProps = {}) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const columnCount = useProofWallColumnCount()
-  const resolvedSrcs = useMemo(
-    () => imageSrcs ?? HARP_PROOF_SCREENSHOTS.map(proofScreenshotSrc),
-    [imageSrcs],
-  )
+  const resolvedSrcs = useMemo(() => imageSrcs ?? HARP_PROOF_SCREENSHOTS.map(proofScreenshotSrc), [imageSrcs])
   const total = resolvedSrcs.length
 
-  const indexed = useMemo(
-    () => resolvedSrcs.map((src, index) => ({ src, index })),
-    [resolvedSrcs],
-  )
+  const indexed = useMemo(() => resolvedSrcs.map((src, index) => ({ src, index })), [resolvedSrcs])
 
-  const columnBuckets = useMemo(
-    () => splitIntoColumnBuckets(indexed, columnCount, distribution),
-    [indexed, columnCount, distribution],
-  )
+  const columnBuckets = useMemo(() => splitIntoColumnBuckets(indexed, columnCount, distribution), [indexed, columnCount, distribution])
 
   useEffect(() => {
     if (lightbox === null) return
@@ -100,7 +87,9 @@ export function LiquidGlassProofGallery({ className, imageSrcs, distribution = '
   return (
     <>
       <div
-        className={`${className ?? 'mt-12 sm:mt-16'} rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-10`}
+        className={`${
+          className ?? 'mt-12 sm:mt-16'
+        } rounded-[1.75rem] sm:rounded-[2rem] border border-white/[0.12] bg-zinc-950/35 backdrop-blur-2xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.06] p-4 sm:p-6 md:p-10`}
         aria-label='Community result screenshots'
       >
         <p className='text-center text-zinc-500 text-sm mb-5 sm:mb-6'>Click an image to view it full size</p>
@@ -116,13 +105,7 @@ export function LiquidGlassProofGallery({ className, imageSrcs, distribution = '
                   className='w-full min-w-0 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
                 >
                   <span className='block overflow-hidden rounded-xl bg-white shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)] border border-white/30 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_20px_56px_-12px_rgba(197,160,89,0.15)]'>
-                    <img
-                      src={src}
-                      alt={`Client result screenshot ${i + 1}`}
-                      className='w-full h-auto block'
-                      loading='lazy'
-                      decoding='async'
-                    />
+                    <img src={src} alt={`Client result screenshot ${i + 1}`} className='w-full h-auto block' loading='lazy' decoding='async' />
                   </span>
                 </button>
               ))}

@@ -5,15 +5,9 @@ import { proofImagesWallOrder } from '@/data/testimonials'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
 
-const TestimonialGrid = lazy(() =>
-  import('@/components/ui/TestimonialGrid').then(m => ({ default: m.TestimonialGrid })),
-)
-const VideoTestimonialGrid = lazy(() =>
-  import('@/components/ui/VideoTestimonialGrid').then(m => ({ default: m.VideoTestimonialGrid })),
-)
-const LiquidGlassProofGallery = lazy(() =>
-  import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })),
-)
+const TestimonialGrid = lazy(() => import('@/components/ui/TestimonialGrid').then(m => ({ default: m.TestimonialGrid })))
+const VideoTestimonialGrid = lazy(() => import('@/components/ui/VideoTestimonialGrid').then(m => ({ default: m.VideoTestimonialGrid })))
+const LiquidGlassProofGallery = lazy(() => import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })))
 
 /* ───────────────────────── main page ──────────────────────────────── */
 

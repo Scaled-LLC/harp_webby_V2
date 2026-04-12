@@ -38,12 +38,15 @@ export function Modal({ isOpen, onClose, children, size = 'md' }: ModalProps) {
     >
       <div
         className={`w-full bg-zinc-900 border border-white/10 rounded-2xl relative shadow-2xl overflow-hidden ${
-          size === 'lg'
-            ? 'max-w-2xl'
-            : 'max-w-md p-6 sm:p-7'
+          size === 'lg' ? 'max-w-2xl' : 'max-w-md p-6 sm:p-7'
         }`}
       >
-        <button type='button' onClick={onClose} className='absolute top-3 right-3 z-10 text-zinc-500 hover:text-white bg-zinc-900/80 rounded-full p-0.5' aria-label='Close'>
+        <button
+          type='button'
+          onClick={onClose}
+          className='absolute top-3 right-3 z-10 text-zinc-500 hover:text-white bg-zinc-900/80 rounded-full p-0.5'
+          aria-label='Close'
+        >
           <span className='material-symbols-outlined'>close</span>
         </button>
         {children}

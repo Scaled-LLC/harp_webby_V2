@@ -9,8 +9,8 @@ export function PrivacyPolicyPage() {
           <strong>Last Updated:</strong> April 2026
         </p>
         <p>
-          Harp Media Company (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) respects your privacy. This Privacy Policy explains how we collect, use, and protect your personal
-          information when you register for our training, book a strategy call, or use our website.
+          Harp Media Company (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) respects your privacy. This Privacy Policy explains how we collect, use, and
+          protect your personal information when you register for our training, book a strategy call, or use our website.
         </p>
         <h2 className='text-xl font-bold text-white mt-8'>Information We Collect</h2>
         <p>

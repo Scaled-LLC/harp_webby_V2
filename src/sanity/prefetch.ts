@@ -106,10 +106,7 @@ export async function fetchAllContent(): Promise<void> {
     // Fallback to normal fetch if early fetch failed or wasn't available
     if (!data) {
       log.debug('prefetch_fallback')
-      const [{ sanityClient }, { ALL_CONTENT_QUERY }] = await Promise.all([
-        import('./client'),
-        import('./queries'),
-      ])
+      const [{ sanityClient }, { ALL_CONTENT_QUERY }] = await Promise.all([import('./client'), import('./queries')])
       const controller = new AbortController()
       const timeout = setTimeout(() => controller.abort(), 3000)
       data = await sanityClient.fetch(ALL_CONTENT_QUERY, {}, { signal: controller.signal })

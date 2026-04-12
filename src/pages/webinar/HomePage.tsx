@@ -6,9 +6,7 @@ import { CountdownTimer } from '@/components/ui/CountdownTimer'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
 
-const LiquidGlassProofGallery = lazy(() =>
-  import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })),
-)
+const LiquidGlassProofGallery = lazy(() => import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })))
 
 /* ─── SVG icons for benefit cards ─── */
 const PuzzleIcon = () => (
@@ -350,7 +348,15 @@ export function HomePage() {
           <div className='grid md:grid-cols-2 gap-10 items-start'>
             {/* Photo */}
             <div className='relative'>
-              <img src='/assets/about_photo.webp' alt='Alex Harp' width={760} height={950} loading='lazy' decoding='async' className='rounded-2xl border border-white/10 w-full object-cover' />
+              <img
+                src='/assets/about_photo.webp'
+                alt='Alex Harp'
+                width={760}
+                height={950}
+                loading='lazy'
+                decoding='async'
+                className='rounded-2xl border border-white/10 w-full object-cover'
+              />
               {/* Earnings tag */}
               <div className='absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-md border border-primary/25 rounded-xl px-4 py-3 flex items-center gap-3'>
                 <span className='material-symbols-outlined text-primary text-lg'>trending_up</span>
@@ -481,7 +487,6 @@ export function HomePage() {
               </button>
             </div>
           </div>
-
         </div>
       </section>
 

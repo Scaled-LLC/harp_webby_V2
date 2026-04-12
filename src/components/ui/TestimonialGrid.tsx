@@ -25,7 +25,9 @@ export function TestimonialGrid({ ctaCard }: TestimonialGridProps) {
                   </div>
                 ) : (
                   <div
-                    className={`size-11 rounded-full ${t.gradient} flex items-center justify-center ${t.darkText ? 'text-background-dark' : 'text-white'} font-black`}
+                    className={`size-11 rounded-full ${t.gradient} flex items-center justify-center ${
+                      t.darkText ? 'text-background-dark' : 'text-white'
+                    } font-black`}
                   >
                     {t.initial}
                   </div>

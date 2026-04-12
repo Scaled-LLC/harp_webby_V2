@@ -401,6 +401,14 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* ════════════════════ PROOF GALLERY ════════════════════ */}
+      <section className='py-16 sm:py-24 reveal relative'>
+        <div className='section-glow w-125 h-125 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' />
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+          <LiquidGlassProofGallery />
+        </div>
+      </section>
+
       {/* ════════════════════ TESTIMONIALS ════════════════════ */}
       <section className='py-16 sm:py-24 bg-zinc-950/50 reveal relative'>
         <div className='section-glow w-[500px] h-[500px] -top-24 -left-24' />
@@ -467,7 +475,6 @@ export function HomePage() {
             </div>
           </div>
 
-          <LiquidGlassProofGallery />
         </div>
       </section>
 

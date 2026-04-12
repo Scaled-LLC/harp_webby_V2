@@ -10,18 +10,17 @@
   <meta name="twitter:image" content="https://theharpmediamethod.com/assets/harp_logo.jpg" />
   <title>Free Live Training: Scale Your Agency to $30K+ Months | Harp Media Company</title>
   <link rel="icon" type="image/jpeg" href="/assets/harp_logo.jpg" />
+  <!-- Self-hosted fonts: preload critical woff2 files -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Material Symbols: load async (not render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
-  <!-- FanBasis embedded checkout SDK (loaded globally; used by BridgePage) -->
-  <script src="https://cdn.fanbasis.com/sdk/payment-checkout.js"></script>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <!-- intlTelInput CSS: loaded dynamically by usePhoneInput hook -->
+  <!-- FanBasis checkout SDK: deferred (only used by BridgePage) -->
+  <script defer src="https://cdn.fanbasis.com/sdk/payment-checkout.js"></script>
 
 
 </head>

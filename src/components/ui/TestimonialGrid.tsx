@@ -21,7 +21,7 @@ export function TestimonialGrid({ ctaCard }: TestimonialGridProps) {
               <div className='flex items-center gap-3 mb-4'>
                 {t.avatar ? (
                   <div className='size-11 rounded-full bg-zinc-700 overflow-hidden'>
-                    <img alt={t.name} className='w-full h-full object-cover' src={t.avatar} />
+                    <img alt={t.name} className='w-full h-full object-cover' src={t.avatar} loading='lazy' decoding='async' />
                   </div>
                 ) : (
                   <div

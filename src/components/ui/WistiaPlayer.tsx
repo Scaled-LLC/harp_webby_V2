@@ -1,5 +1,4 @@
 import { useEffect, useRef, useCallback } from 'react'
-import posthog from 'posthog-js'
 import { createLogger } from '@/utils/logger'
 
 interface WistiaPlayerProps {
@@ -47,7 +46,10 @@ export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: Wist
       duration: el.duration ?? 0,
     }
     log.info('video_watched', data)
-    posthog.capture('video_watched', data)
+    // Dynamic import to avoid bundling posthog-js in this chunk
+    import('@/analytics/posthog').then(({ trackFormSubmit }) => {
+      trackFormSubmit('video_watched', data)
+    })
   }, [mediaId, name])
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export function WistiaPlayer({ mediaId, name, aspect = 16 / 9, className }: Wist
   }, [trackWatch])
 
   return (
-    <div className={className}>
+    <div className={className} style={{ aspectRatio: `${aspect}` }}>
       <style>{`
         wistia-player[media-id='${mediaId}']:not(:defined) {
           background: center/contain no-repeat url('https://fast.wistia.com/embed/medias/${mediaId}/swatch');

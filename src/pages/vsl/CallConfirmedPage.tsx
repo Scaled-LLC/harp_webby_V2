@@ -86,7 +86,7 @@ export function CallConfirmedPage() {
           className='absolute inset-0 pointer-events-none'
           style={{
             backgroundImage:
-              "linear-gradient(to top, rgba(28,24,22,0.97) 0%, rgba(28,24,22,0.45) 55%, rgba(28,24,22,0.65) 100%), url('/assets/thankyoupage_bg.png')",
+              "linear-gradient(to top, rgba(28,24,22,0.97) 0%, rgba(28,24,22,0.45) 55%, rgba(28,24,22,0.65) 100%), url('/assets/thankyoupage_bg.webp')",
             backgroundSize: 'cover',
             backgroundPosition: 'center top',
           }}

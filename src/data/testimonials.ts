@@ -50,7 +50,7 @@ export const videoTestimonials = [
   { id: 'i7dwts84ut', name: 'testimonial-interview-3' },
 ]
 
-export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.png`)
+export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.webp`)
 
 /**
  * Column order for the liquid-glass proof wall on `/watch`.

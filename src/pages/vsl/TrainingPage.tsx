@@ -39,7 +39,7 @@ export function TrainingPage() {
               onClick={open}
               className='group relative w-full block rounded-2xl overflow-hidden border border-white/10 bg-black/40 shadow-2xl shadow-black/40'
             >
-              <img src='/assets/vsl-training-thumbnail.png' alt='Watch free training preview' className='w-full aspect-video object-cover' />
+              <img src='/assets/vsl-training-thumbnail.webp' alt='Watch free training preview' className='w-full aspect-video object-cover' />
               <div className='absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent' />
               <div className='absolute inset-0 flex items-center justify-center'>
                 <div className='size-16 sm:size-20 rounded-full bg-primary/95 text-[#1c1816] flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform'>

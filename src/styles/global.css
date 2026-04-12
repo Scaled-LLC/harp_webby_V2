@@ -53,7 +53,14 @@ button {
   appearance: none;
 }
 
-/* Material Symbols fallback */
+/* Material Symbols: force font-display swap (Google's CSS doesn't include it) */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/materialsymbolsoutlined/v325/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2')
+    format('woff2');
+}
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;

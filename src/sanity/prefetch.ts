@@ -116,7 +116,7 @@ export async function fetchAllContent(): Promise<void> {
 
     // Overlay CMS data on top of defaults (null fields fall back to default)
     let overlayCount = 0
-    for (const [key, value] of Object.entries(data)) {
+    for (const [key, value] of Object.entries(data ?? {})) {
       if (value) {
         const defaultVal = DEFAULTS[key as keyof SanityPageMap]
         cache.set(key, { ...defaultVal, ...value })

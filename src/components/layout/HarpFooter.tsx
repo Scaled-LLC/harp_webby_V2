@@ -4,7 +4,7 @@ export function HarpFooter() {
   return (
     <footer className='bg-[#1c1816] py-16 px-4 sm:px-6 border-t border-white/8'>
       <div className='max-w-4xl mx-auto flex flex-col items-center gap-5 text-center'>
-        <img src='/assets/Harp_Logo_tsp.png' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
+        <img src='/assets/Harp_Logo_tsp.webp' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
         <div className='flex items-center gap-6 text-zinc-400'>
           <a
             href={config.social.youtube}

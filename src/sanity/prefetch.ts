@@ -93,10 +93,26 @@ export async function fetchAllContent(): Promise<void> {
 
   try {
     log.debug('prefetch_start')
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 3000)
-    const data = await sanityClient.fetch(ALL_CONTENT_QUERY, {}, { signal: controller.signal })
-    clearTimeout(timeout)
+
+    // Use early fetch from index.html if available (started before JS bundle loaded)
+    let data: Record<string, unknown> | null = null
+    const earlyFetch = (window as unknown as { __sanityPrefetch?: Promise<{ result: Record<string, unknown> } | null> }).__sanityPrefetch
+    if (earlyFetch) {
+      log.debug('prefetch_using_early_fetch')
+      const response = await Promise.race([earlyFetch, new Promise<null>(resolve => setTimeout(() => resolve(null), 3000))])
+      if (response && 'result' in response) {
+        data = response.result
+      }
+    }
+
+    // Fallback to normal fetch if early fetch failed or wasn't available
+    if (!data) {
+      log.debug('prefetch_fallback')
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 3000)
+      data = await sanityClient.fetch(ALL_CONTENT_QUERY, {}, { signal: controller.signal })
+      clearTimeout(timeout)
+    }
 
     // Overlay CMS data on top of defaults (null fields fall back to default)
     let overlayCount = 0

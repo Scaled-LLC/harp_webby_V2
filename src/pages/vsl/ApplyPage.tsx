@@ -9,7 +9,7 @@ export function ApplyPage() {
     <>
       <header className='sticky top-0 z-40 border-b border-white/10 bg-[#1c1816]/80 backdrop-blur-xl'>
         <div className='max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between'>
-          <img src='/assets/Harp_Logo_tsp.png' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
+          <img src='/assets/Harp_Logo_tsp.webp' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
           <a href='/watch' className='text-sm text-zinc-400 hover:text-primary'>
             Back to training
           </a>

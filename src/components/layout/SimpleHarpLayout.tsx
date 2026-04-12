@@ -14,14 +14,14 @@ export function SimpleHarpLayout() {
       <header className='sticky top-0 z-50 w-full border-b border-white/10 bg-[#1c1816]/80 backdrop-blur-xl'>
         <div className='max-w-4xl mx-auto px-6 py-4'>
           <a href='/'>
-            <img src='/assets/Harp_Logo_tsp.png' alt='Harp Media Company' className='h-10 w-auto' style={{ filter: 'invert(1)' }} />
+            <img src='/assets/Harp_Logo_tsp.webp' alt='Harp Media Company' className='h-10 w-auto' style={{ filter: 'invert(1)' }} />
           </a>
         </div>
       </header>
       <Outlet />
       <footer className='border-t border-white/8 py-8 px-6'>
         <div className='max-w-4xl mx-auto flex flex-col items-center gap-4 text-center'>
-          <img src='/assets/Harp_Logo_tsp.png' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
+          <img src='/assets/Harp_Logo_tsp.webp' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
           <div className='flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium'>
             <a className='hover:text-primary transition-colors' href='/terms'>
               Terms of Service

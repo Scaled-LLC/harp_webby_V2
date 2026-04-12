@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { Modal } from '@/components/ui/Modal'
@@ -126,6 +126,20 @@ export function ConfirmationPage() {
   const page = useSanityPage('harpConfirmationPage')
   const videos = useSanityPage('videoLibrary')
   const [surveyOpen, setSurveyOpen] = useState(false)
+
+  // Inject Typeform SDK fresh each time the modal opens so the SDK always
+  // runs *after* the data-tf-live div is in the DOM. Remove it on close so
+  // the next open re-initialises from scratch.
+  useEffect(() => {
+    if (!surveyOpen) return
+    document.querySelectorAll('script[src*="typeform.com/next/embed"]').forEach(s => s.remove())
+    const script = document.createElement('script')
+    script.src = '//embed.typeform.com/next/embed.js'
+    document.body.appendChild(script)
+    return () => {
+      script.remove()
+    }
+  }, [surveyOpen])
 
   return (
     <>

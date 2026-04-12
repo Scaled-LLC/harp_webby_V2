@@ -5,9 +5,10 @@ interface ModalProps {
   isOpen: boolean
   onClose: () => void
   children: ReactNode
+  size?: 'md' | 'lg'
 }
 
-export function Modal({ isOpen, onClose, children }: ModalProps) {
+export function Modal({ isOpen, onClose, children, size = 'md' }: ModalProps) {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -35,8 +36,14 @@ export function Modal({ isOpen, onClose, children }: ModalProps) {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className='w-full max-w-md bg-zinc-900 border border-white/10 rounded-2xl p-6 sm:p-7 relative shadow-2xl'>
-        <button type='button' onClick={onClose} className='absolute top-3 right-3 text-zinc-500 hover:text-white' aria-label='Close'>
+      <div
+        className={`w-full bg-zinc-900 border border-white/10 rounded-2xl relative shadow-2xl overflow-hidden ${
+          size === 'lg'
+            ? 'max-w-2xl'
+            : 'max-w-md p-6 sm:p-7'
+        }`}
+      >
+        <button type='button' onClick={onClose} className='absolute top-3 right-3 z-10 text-zinc-500 hover:text-white bg-zinc-900/80 rounded-full p-0.5' aria-label='Close'>
           <span className='material-symbols-outlined'>close</span>
         </button>
         {children}

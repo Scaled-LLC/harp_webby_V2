@@ -1,12 +1,12 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-09
+> **Last updated:** 2026-04-10 (2)
 
 ---
 
 ## 1. Project Overview
 
-React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures leads via webinar/training opt_ins, funnels to VSL, then strategy call booking.
+React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures leads via webinar/training opt_ins, funnels to VSL, then strategy call booking. Also includes a **bridge product page** (`/bridge`) that sells directly via FanBasis embedded checkout.
 
 **No auth, no SSR, no global state, no backend API.**
 
@@ -27,6 +27,8 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures
 | Phone Input | intl-tel-input | 17.0.8 |
 | Video | Wistia | - |
 | Booking | iClosed | - |
+| Checkout | FanBasis embedded checkout SDK | - |
+| Survey | Typeform live embed | - |
 | Webhooks | Zapier | - |
 | Deploy | Vercel | - |
 
@@ -42,6 +44,7 @@ src/
 ??? config.ts                   # All API keys, URLs, webhooks
 ?
 ??? components/
+?   ??? FanbasisCheckoutButton.tsx  # FanBasis embedded checkout CTA (bridge page)
 ?   ??? forms/
 ?   ?   ??? OptInForm.tsx       # Lead capture (name, email, phone, consent ? Zapier + Supabase)
 ?   ?   ??? PhoneField.tsx      # intl-tel-input wrapper
@@ -65,6 +68,7 @@ src/
 ?       ??? VideoTestimonialGrid.tsx # Video testimonial grid (3 Wistia players)
 ?
 ??? pages/
+?   ??? BridgePage.tsx          # Bridge product page (ad ? checkout modal ? confirmation)
 ?   ??? webinar/                # Webinar funnel pages
 ?   ?   ??? HomePage.tsx
 ?   ?   ??? ConfirmationPage.tsx
@@ -127,10 +131,12 @@ src/
 | `/watch` | WatchPage | VslFunnelLayout |
 | `/apply` | ApplyPage | VslFunnelLayout |
 | `/call-confirmed` | CallConfirmedPage | VslFunnelLayout |
+| `/bridge` | BridgePage | VslFunnelLayout |
 
 **Funnel flows:**
 - Webinar: `/` ? `/confirmation`
 - VSL: `/training` ? `/watch` ? `/apply` ? `/call-confirmed`
+- Bridge: `/bridge` ? FanBasis checkout modal ? `%%FANBASIS_SUCCESS_URL%%`
 
 ---
 
@@ -148,7 +154,7 @@ src/
 
 | Component | Props | Notes |
 |-----------|-------|-------|
-| `Modal` | `isOpen`, `onClose`, `children` | Portal-based, ESC/backdrop close, scroll lock |
+| `Modal` | `isOpen`, `onClose`, `children`, `size?: 'md' \| 'lg'` | Portal-based, ESC/backdrop close, scroll lock. `md` (default) = `max-w-md` padded (opt-in forms). `lg` = `max-w-2xl` no padding (survey/embed iframes like Typeform). |
 | `CountdownTimer` | none | Reads `useWebinarDate()`, shows "We're Live Now!" when expired |
 | `WistiaPlayer` | `mediaId`, `name?`, `aspect?`, `className?` | Lazy-loads Wistia scripts. Auto-tracks `video_watched` PostHog events on pause/end (video_name, seconds_watched, percent_watched, duration). Uses native DOM events on `<wistia-player>` web component (not `window._wq`). |
 | `IClosedWidget` | `url`, `title?`, `height?`, `className?` | MutationObserver for iframe resize |
@@ -250,6 +256,7 @@ config.hyros.{scriptUrl, ph}
 config.zapier.{webinarWebhook, vslWebhook}
 config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
 config.social.{youtube, instagram, tiktok}
+config.fanbasis.{creatorId, productId, amountCents, checkoutType, successUrl}
 config.workspaceId
 ```
 
@@ -276,7 +283,7 @@ config.workspaceId
 | Type | Key Fields |
 |------|-----------|
 | `harpHomePage` | headline, headlineHighlight, headlineAfter, subheadline, announcementBarText/Mobile |
-| `harpConfirmationPage` | headline, headlineHighlight, subheadline |
+| `harpConfirmationPage` | headline, headlineHighlight, subheadline | Survey (Step 01) opens Typeform `01KKJDGT595J1XNJB6T4198GNK` in a `<Modal size="lg">`. Typeform SDK loaded globally via `index.html`. |
 | `harpTrainingPage` | headline, headlineHighlight, subheadline, subtext |
 | `harpWatchPage` | headline, headlineHighlight, headlineAfter, subheadline, ctaButtonText |
 | `harpApplyPage` | qualifierText, headline, headlineHighlight, headlineAfter, subheadline |
@@ -315,7 +322,55 @@ config.workspaceId
 
 ---
 
-## 14. Adding New Pages
+## 14. Bridge Product Page (FanBasis Checkout)
+
+The `/bridge` route is a standalone sales page that opens a **FanBasis embedded checkout modal** instead of an opt-in form.
+
+### Key files
+| File | Purpose |
+|------|---------|
+| `src/pages/BridgePage.tsx` | 8-section bridge page (nav → hero → proof bar → pitch → testimonials → pricing → FAQ → footer) |
+| `src/components/FanbasisCheckoutButton.tsx` | Reusable CTA button — fetches checkout session secret, opens `window.PaymentCheckout` modal, fires PostHog + Meta Pixel events |
+| `api/fanbasis-checkout-session.js` | Vercel serverless proxy — reads `FANBASIS_API_KEY` server-side, calls FanBasis API, returns `checkoutSessionSecret` |
+| `.env.example` | Lists all required env vars (copy to `.env` locally, set in Vercel dashboard) |
+
+### Checkout flow
+1. User clicks CTA → `FanbasisCheckoutButton` POSTs to `/api/fanbasis-checkout-session`
+2. Serverless function calls FanBasis API with server-only `FANBASIS_API_KEY`
+3. Returns `{ checkoutSessionSecret }` to the browser
+4. Browser calls `window.PaymentCheckout.create({ ... })` — modal appears
+5. On success → redirect to `config.fanbasis.successUrl`
+
+### FanBasis SDK
+Loaded globally in `index.html` via `<script src="https://cdn.fanbasis.com/sdk/payment-checkout.js"></script>`.
+Declared as `window.PaymentCheckout` in `FanbasisCheckoutButton.tsx`.
+
+### Analytics events (bridge funnel)
+| Event | When |
+|-------|------|
+| `bridge_cta_clicked` | CTA button click |
+| `bridge_checkout_opened` | After `PaymentCheckout.create` |
+| `bridge_purchase_complete` | `onSuccess` callback |
+| Meta `Lead` | Same as `bridge_cta_clicked` |
+| Meta `Purchase` | Same as `bridge_purchase_complete` |
+
+### Phase 2 checklist (copy + credentials)
+All copy tokens in `BridgePage.tsx` use `%%PLACEHOLDER%%` syntax wrapped in a yellow `<PH>` component so they're visually obvious. Replace them when final copy + product details are ready. See `BRIDGE-PRODUCT-PAGE-GUIDE.md` for the full checklist.
+
+### Env vars required
+```
+FANBASIS_API_KEY              # Server-only (Vercel env var, no VITE_ prefix)
+FANBASIS_ALLOWED_ORIGIN       # CORS origin for the proxy (optional)
+VITE_FANBASIS_CREATOR_ID
+VITE_FANBASIS_PRODUCT_ID
+VITE_FANBASIS_AMOUNT_CENTS    # Integer cents, e.g. 9700 = $97
+VITE_FANBASIS_CHECKOUT_TYPE   # e.g. standard
+VITE_FANBASIS_SUCCESS_URL     # Full URL of post-purchase confirmation page
+```
+
+---
+
+## 16. Adding New Pages
 
 1. Create component in `src/pages/`
 2. Add route in `src/router.tsx` under appropriate layout

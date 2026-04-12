@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
+import { Modal } from '@/components/ui/Modal'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider } from '@/utils/window'
+
+const TYPEFORM_ID = '01KKJDGT595J1XNJB6T4198GNK'
 
 const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/5n8x33t5a7s8sv'
 
@@ -121,9 +125,21 @@ export function ConfirmationPage() {
   const webinar = useWebinarDate()
   const page = useSanityPage('harpConfirmationPage')
   const videos = useSanityPage('videoLibrary')
+  const [surveyOpen, setSurveyOpen] = useState(false)
 
   return (
     <>
+      {/* ── Typeform Survey Modal ── */}
+      <Modal isOpen={surveyOpen} onClose={() => setSurveyOpen(false)} size='lg'>
+        <div className='p-5 pb-2 border-b border-white/8'>
+          <h2 className='text-white font-black text-lg pr-8'>Quick Survey</h2>
+          <p className='text-zinc-400 text-sm mt-0.5'>60 seconds — help Alex make the training relevant to you.</p>
+        </div>
+        <div className='h-[520px] sm:h-[580px]'>
+          <div data-tf-live={TYPEFORM_ID} style={{ width: '100%', height: '100%' }} />
+        </div>
+      </Modal>
+
       {/* ── Hero with background image ── */}
       <section className='relative overflow-hidden'>
         <div
@@ -338,7 +354,7 @@ export function ConfirmationPage() {
                 revenue-wise so I can make the training as relevant as possible to YOUR situation.
               </p>
               <button
-                onClick={() => window.open('https://forms.gle/placeholder', '_blank')}
+                onClick={() => setSurveyOpen(true)}
                 className='w-full py-3.5 bg-white/5 border border-white/10 text-white font-black rounded-xl hover:bg-primary hover:text-background-dark hover:border-primary transition-all text-sm uppercase tracking-wider'
               >
                 Take Survey

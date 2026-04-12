@@ -1,12 +1,16 @@
+import { lazy, Suspense } from 'react'
 import { RouterProvider } from 'react-router'
-import { Analytics } from '@vercel/analytics/react'
 import { router } from './router'
+
+const Analytics = lazy(() => import('@vercel/analytics/react').then(m => ({ default: m.Analytics })))
 
 export function App() {
   return (
     <>
       <RouterProvider router={router} />
-      <Analytics />
+      <Suspense fallback={null}>
+        <Analytics />
+      </Suspense>
     </>
   )
 }

@@ -1,43 +1,45 @@
 import { createBrowserRouter } from 'react-router'
 import { WebinarLayout } from '@/components/layout/WebinarLayout'
-import { SimpleHarpLayout } from '@/components/layout/SimpleHarpLayout'
-import { VslLayout } from '@/components/layout/VslLayout'
-
 import { HomePage } from '@/pages/webinar/HomePage'
-import { ConfirmationPage } from '@/pages/webinar/ConfirmationPage'
-import { ContactPage } from '@/pages/ContactPage'
-import { RefundPolicyPage } from '@/pages/RefundPolicyPage'
-import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
-import { TermsPage } from '@/pages/TermsPage'
-import { TrainingPage } from '@/pages/vsl/TrainingPage'
-import { WatchPage } from '@/pages/vsl/WatchPage'
-import { ApplyPage } from '@/pages/vsl/ApplyPage'
-import { CallConfirmedPage } from '@/pages/vsl/CallConfirmedPage'
+
+// Lazy-load every page except the landing page (HomePage) to reduce initial bundle
+const lazyPage = (loader: () => Promise<{ [key: string]: React.ComponentType }>, name: string) => ({
+  lazy: async () => {
+    const mod = await loader()
+    return { Component: mod[name] }
+  },
+})
 
 export const router = createBrowserRouter([
   {
     element: <WebinarLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'confirmation', element: <ConfirmationPage /> },
+      { path: 'confirmation', ...lazyPage(() => import('@/pages/webinar/ConfirmationPage'), 'ConfirmationPage') },
     ],
   },
   {
-    element: <SimpleHarpLayout />,
+    lazy: async () => {
+      const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
+      return { Component: SimpleHarpLayout }
+    },
     children: [
-      { path: 'contact', element: <ContactPage /> },
-      { path: 'refund-policy', element: <RefundPolicyPage /> },
-      { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
-      { path: 'terms', element: <TermsPage /> },
+      { path: 'contact', ...lazyPage(() => import('@/pages/ContactPage'), 'ContactPage') },
+      { path: 'refund-policy', ...lazyPage(() => import('@/pages/RefundPolicyPage'), 'RefundPolicyPage') },
+      { path: 'privacy-policy', ...lazyPage(() => import('@/pages/PrivacyPolicyPage'), 'PrivacyPolicyPage') },
+      { path: 'terms', ...lazyPage(() => import('@/pages/TermsPage'), 'TermsPage') },
     ],
   },
   {
-    element: <VslLayout />,
+    lazy: async () => {
+      const { VslLayout } = await import('@/components/layout/VslLayout')
+      return { Component: VslLayout }
+    },
     children: [
-      { path: 'training', element: <TrainingPage /> },
-      { path: 'watch', element: <WatchPage /> },
-      { path: 'apply', element: <ApplyPage /> },
-      { path: 'call-confirmed', element: <CallConfirmedPage /> },
+      { path: 'training', ...lazyPage(() => import('@/pages/vsl/TrainingPage'), 'TrainingPage') },
+      { path: 'watch', ...lazyPage(() => import('@/pages/vsl/WatchPage'), 'WatchPage') },
+      { path: 'apply', ...lazyPage(() => import('@/pages/vsl/ApplyPage'), 'ApplyPage') },
+      { path: 'call-confirmed', ...lazyPage(() => import('@/pages/vsl/CallConfirmedPage'), 'CallConfirmedPage') },
     ],
   },
 ])

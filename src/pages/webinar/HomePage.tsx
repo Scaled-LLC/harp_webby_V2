@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router'
 import { config } from '@/config'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { CountdownTimer } from '@/components/ui/CountdownTimer'
-import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
+
+const LiquidGlassProofGallery = lazy(() =>
+  import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })),
+)
 
 /* ─── SVG icons for benefit cards ─── */
 const PuzzleIcon = () => (
@@ -104,6 +107,8 @@ const testimonials = [
       <img
         alt='Isaiah'
         className='w-full h-full object-cover'
+        loading='lazy'
+        decoding='async'
         src='https://lh3.googleusercontent.com/aida-public/AB6AXuD4wnmWhqpU5cam7A5kDczYs9rqi2VhCYT05uMke0GDFGMlCvY5XiE4gnOnK9jE4xieinQZQvURcCONZQ9EGCUdTpNNGXYTZDqZ4SMaHWImXVlH2NfkpBvgd_l0V2emWoVlGCj27irizWFqcrXmeaOeFbW15FdJS1Oak4oqA6QtTCoHGVuQkDeL_IS9d-XMok0lrQo5ITW-WMGDUPifT0mNZtbDORhCsh80qu5F0ScOd9TOJpE0ew5irm5KgaftS1iSM61iCjd5tBsg'
       />
     ),
@@ -345,7 +350,7 @@ export function HomePage() {
           <div className='grid md:grid-cols-2 gap-10 items-start'>
             {/* Photo */}
             <div className='relative'>
-              <img src='/assets/about_photo.webp' alt='Alex Harp' width={760} height={950} className='rounded-2xl border border-white/10 w-full object-cover' />
+              <img src='/assets/about_photo.webp' alt='Alex Harp' width={760} height={950} loading='lazy' decoding='async' className='rounded-2xl border border-white/10 w-full object-cover' />
               {/* Earnings tag */}
               <div className='absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-md border border-primary/25 rounded-xl px-4 py-3 flex items-center gap-3'>
                 <span className='material-symbols-outlined text-primary text-lg'>trending_up</span>
@@ -405,7 +410,9 @@ export function HomePage() {
       <section className='py-16 sm:py-24 reveal relative'>
         <div className='section-glow w-125 h-125 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' />
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
-          <LiquidGlassProofGallery />
+          <Suspense fallback={null}>
+            <LiquidGlassProofGallery />
+          </Suspense>
         </div>
       </section>
 

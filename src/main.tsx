@@ -20,20 +20,18 @@ async function boot() {
   await Promise.race([prefetchReady, new Promise(resolve => setTimeout(resolve, 800))])
   log.info('prefetch_ready', { elapsed: Math.round(performance.now() - bootStart) })
 
-  // Initialize analytics — PostHog immediately, defer FB + Hyros to not block rendering
-  initPostHog()
-  log.info('posthog_initialized')
-
-  // Lazy-load non-critical analytics after first render
-  const deferAnalytics = () => {
+  // Defer all analytics initialization — don't block rendering
+  const deferAnalytics = async () => {
+    await initPostHog()
+    log.info('posthog_initialized')
     initMetaPixel()
     initHyros()
     log.info('deferred_analytics_initialized')
   }
   if ('requestIdleCallback' in window) {
-    requestIdleCallback(deferAnalytics, { timeout: 3000 })
+    requestIdleCallback(() => deferAnalytics(), { timeout: 3000 })
   } else {
-    setTimeout(deferAnalytics, 2000)
+    setTimeout(() => deferAnalytics(), 2000)
   }
 
   // Mount React

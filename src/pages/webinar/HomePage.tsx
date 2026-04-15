@@ -184,7 +184,7 @@ export function HomePage() {
 
       {/* ════════════════════ MID CTA ════════════════════ */}
       <section className='py-10 sm:py-14 reveal'>
-        <div className='text-center'>
+        <div className='text-center px-4 sm:px-6'>
           <CtaButton openRegModal={openRegModal} className='py-4 px-10 rounded-xl text-base shadow-xl shadow-primary/20'>
             Claim Your Spot for {webinar.shortLabel}
             <span className='material-symbols-outlined text-[18px] ml-1 align-middle hidden sm:inline'>arrow_forward</span>

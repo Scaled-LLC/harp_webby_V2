@@ -20,11 +20,19 @@ export function WebinarLayout() {
     trackFunnelPageView('webinar', location.pathname)
   }, [location.pathname])
 
+  const openRegModal = () => {
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      document.getElementById('registration-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    } else {
+      setModalOpen(true)
+    }
+  }
+
   return (
     <div className='bg-[#1c1816] text-slate-100 antialiased selection:bg-primary/30' style={{ fontFamily: "'Inter', sans-serif" }}>
       <AnnouncementBar />
-      <HarpHeader onCtaClick={() => setModalOpen(true)} />
-      <Outlet context={{ openRegModal: () => setModalOpen(true) }} />
+      <HarpHeader onCtaClick={openRegModal} />
+      <Outlet context={{ openRegModal }} />
       <HarpFooter />
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>

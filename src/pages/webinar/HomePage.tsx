@@ -1,165 +1,14 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { useOutletContext } from 'react-router'
 import { config } from '@/config'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { CountdownTimer } from '@/components/ui/CountdownTimer'
+import { CtaButton } from '@/components/ui/CtaButton'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
+import { benefits, testimonials, bonuses } from '@/data/homePageData'
 
 const LiquidGlassProofGallery = lazy(() => import('@/components/ui/LiquidGlassProofGallery').then(m => ({ default: m.LiquidGlassProofGallery })))
-
-/* ─── SVG icons for benefit cards ─── */
-const PuzzleIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M14.25 6.087c0-.355.313-.75.694-.75h.012c.381 0 .694.395.694.75v0c0 .355-.313.75-.694.75h-.012c-.381 0-.694-.395-.694-.75v0zM10 19.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 0v-3m0 0a4.5 4.5 0 01-4.5-4.5M10 16.5a4.5 4.5 0 004.5-4.5M10 16.5V10m4.5 2a4.5 4.5 0 01-4.5 4.5m4.5-4.5V6.5a2 2 0 00-2-2h-1a2 2 0 00-2 2V12m0 0a4.5 4.5 0 01-4.5 4.5M10 12V6.5a2 2 0 00-2-2H7a2 2 0 00-2 2v5.586'
-    />
-  </svg>
-)
-const DollarCircleIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-    />
-  </svg>
-)
-const ChartIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z'
-    />
-  </svg>
-)
-const PeopleIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z'
-    />
-  </svg>
-)
-const SlidersIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75'
-    />
-  </svg>
-)
-const ClockIcon = () => (
-  <svg className='size-7 text-primary' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.5}>
-    <path strokeLinecap='round' strokeLinejoin='round' d='M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z' />
-  </svg>
-)
-
-const benefits = [
-  {
-    icon: <PuzzleIcon />,
-    title: 'The Offer Fix',
-    desc: "Most agencies sell the wrong thing the wrong way. We'll recraft your offer so it sells itself — higher ticket, better margins, easier fulfillment.",
-  },
-  {
-    icon: <DollarCircleIcon />,
-    title: 'Land Clients Without Ads',
-    desc: "The exact outreach playbook that's working right now to land $3K-$10K/month retainers without spending a dollar on ads.",
-  },
-  {
-    icon: <ChartIcon />,
-    title: 'The 100% Hit Rate Ads System',
-    desc: 'Once organic is flowing, we turn on paid. The ad system that has a 100% hit rate across 200+ agencies — every single one got clients.',
-    badge: '100% Hit Rate',
-  },
-  {
-    icon: <PeopleIcon />,
-    title: 'Close Without Being Weird',
-    desc: 'The sales framework that closed $27K in 5 days — no scripts, no pressure, no weird NLP tricks. Just a real conversation that converts.',
-  },
-  {
-    icon: <SlidersIcon />,
-    title: 'Exit the Day-to-Day',
-    desc: "The hiring playbook to bring on editors, project managers, and account managers so you're not doing everything yourself.",
-  },
-  {
-    icon: <ClockIcon />,
-    title: 'The Honest Timeline',
-    desc: "30 days: first clients from free methods. 60 days: ads running, pipeline full. 90 days: team handling fulfillment, you're stepping back.",
-  },
-]
-
-const testimonials = [
-  {
-    name: 'ISAIAH',
-    tagline: 'Youth pastor. $5K/month to $30K/month in 4 months + $55K PIF.',
-    text: 'Quit his job, went all in, built a full team handling all fulfillment. Then closed a $55K paid-in-full deal on top of his best month ever.',
-    type: 'Video Production',
-    result: '$55K PIF',
-    avatar: (
-      <img
-        alt='Isaiah'
-        className='w-full h-full object-cover'
-        loading='lazy'
-        decoding='async'
-        src='https://lh3.googleusercontent.com/aida-public/AB6AXuD4wnmWhqpU5cam7A5kDczYs9rqi2VhCYT05uMke0GDFGMlCvY5XiE4gnOnK9jE4xieinQZQvURcCONZQ9EGCUdTpNNGXYTZDqZ4SMaHWImXVlH2NfkpBvgd_l0V2emWoVlGCj27irizWFqcrXmeaOeFbW15FdJS1Oak4oqA6QtTCoHGVuQkDeL_IS9d-XMok0lrQo5ITW-WMGDUPifT0mNZtbDORhCsh80qu5F0ScOd9TOJpE0ew5irm5KgaftS1iSM61iCjd5tBsg'
-      />
-    ),
-  },
-  {
-    name: 'BEN',
-    tagline: 'Freelancer. $6K/month to $30K-$40K/month consistently. Best month: $75K.',
-    text: "Clients kept dropping off and he couldn't break past the ceiling. Six months later he was stacking $30K to $40K months like clockwork. Over $500K in new deals in a year.",
-    type: 'Creative Agency',
-    result: '$500K+ / yr',
-    avatar: (
-      <span className='size-full rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-background-dark font-black text-lg'>
-        B
-      </span>
-    ),
-  },
-  {
-    name: 'MICHAEL',
-    tagline: '$27K PIF in 5 days. No ads.',
-    text: 'Used the pitch deck templates and starter offer we built for him. Closed a $27K paid-in-full deal before he ever ran a single ad.',
-    type: 'Media Company',
-    result: '$27K in 5 days',
-    avatar: (
-      <span className='size-full rounded-full bg-gradient-to-br from-stone-400 to-stone-600 flex items-center justify-center text-white font-black text-lg'>
-        M
-      </span>
-    ),
-  },
-  {
-    name: 'LUKE',
-    tagline: 'Zero to $20K/month MRR in 1 month. Sold for $60K. Did it again.',
-    text: 'Started from nothing. Built it, proved the system worked, sold the whole agency, then did the exact same thing with a new one.',
-    type: 'Video Agency',
-    result: 'Sold for $60K',
-    avatar: (
-      <span className='size-full rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-background-dark font-black text-lg'>
-        L
-      </span>
-    ),
-  },
-  {
-    name: 'JAKE',
-    tagline: 'AI agency. $45K PIF. Same system, different service.',
-    text: 'Proved the method works way beyond video. Same pitch structure. Same sales process. Different service. Same results.',
-    type: 'AI Agency',
-    result: '$45K PIF',
-    avatar: (
-      <span className='size-full rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-background-dark font-black text-lg'>
-        J
-      </span>
-    ),
-  },
-]
 
 export function HomePage() {
   const { openRegModal } = useOutletContext<{ openRegModal: () => void }>()
@@ -189,20 +38,37 @@ export function HomePage() {
 
             {/* Pills */}
             <div className='fade-in-up delay-3 flex flex-wrap gap-3 mb-6'>
-              <div className='flex items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
+              {/* Combined date+time — mobile only */}
+              <div className='flex lg:hidden items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
+                <span className='material-symbols-outlined text-primary text-base'>calendar_today</span>
+                <span className='text-white font-bold'>
+                  {webinar.dayOfWeek} · {webinar.timeLabel}
+                </span>
+              </div>
+              {/* Separate date pill — desktop only */}
+              <div className='hidden lg:flex items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
                 <span className='material-symbols-outlined text-primary text-base'>calendar_today</span>
                 <span className='text-white font-bold'>{webinar.dateLabel}</span>
               </div>
-              <div className='flex items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
+              {/* Separate time pill — desktop only */}
+              <div className='hidden lg:flex items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
                 <span className='material-symbols-outlined text-primary text-base'>schedule</span>
                 <span className='text-white font-bold'>
                   {webinar.timeLabel} {webinar.timezoneLabel}
                 </span>
               </div>
+              {/* Limited pill — always */}
               <div className='flex items-center gap-2 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm'>
                 <span className='material-symbols-outlined text-primary text-base'>group</span>
                 <span className='text-white font-bold'>Limited to 500</span>
               </div>
+            </div>
+
+            {/* Mobile CTA under pills */}
+            <div className='fade-in-up delay-4 lg:hidden mb-6'>
+              <CtaButton openRegModal={openRegModal} className='py-3 px-8 rounded-xl text-sm w-full shadow-xl shadow-primary/20'>
+                Claim Your Free Spot
+              </CtaButton>
             </div>
 
             <div className='fade-in-up delay-4 max-w-md'>
@@ -211,7 +77,10 @@ export function HomePage() {
           </div>
 
           {/* Right column — registration card */}
-          <div className='fade-in-up delay-2 relative bg-zinc-900/80 border border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-black/50'>
+          <div
+            id='registration-form'
+            className='fade-in-up delay-2 relative bg-zinc-900/80 border border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-black/50'
+          >
             {/* Gold accent bar */}
             <div className='h-1 w-full bg-primary' />
             <div className='p-6 sm:p-8'>
@@ -277,6 +146,11 @@ export function HomePage() {
               </div>
             ))}
           </div>
+          <div className='text-center mt-10'>
+            <CtaButton openRegModal={openRegModal} className='py-4 px-10 rounded-xl text-base shadow-xl shadow-primary/20'>
+              Claim Your Spot for {webinar.shortLabel}
+            </CtaButton>
+          </div>
         </div>
       </section>
 
@@ -285,41 +159,24 @@ export function HomePage() {
         <div className='max-w-6xl mx-auto px-4 sm:px-6'>
           <div className='bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl overflow-hidden relative'>
             <div className='h-1 w-full bg-primary' />
-            <div className='p-8 sm:p-12 grid md:grid-cols-2 gap-10 items-center'>
-              {/* Left — bonus list */}
-              <div>
-                <p className='text-primary text-xs font-bold uppercase tracking-widest mb-3'>Live Attendee Bonuses</p>
-                <h2 className='text-2xl sm:text-3xl font-black text-white mb-8'>
-                  Show Up Live. <span className='text-gradient'>Get Everything.</span>
-                </h2>
-                <div className='space-y-6'>
-                  {[
-                    {
-                      icon: 'route',
-                      title: 'The $0-$30K Roadmap',
-                      desc: 'The exact 12-month buildout plan our top performers follow. Step by step, month by month.',
-                    },
-                    {
-                      icon: 'menu_book',
-                      title: 'Outreach Playbook',
-                      desc: 'The word-for-word scripts and templates that land $3K-$10K retainers without ads.',
-                    },
-                    { icon: 'forum', title: 'Live Q&A With Alex', desc: 'Ask anything. Get a real answer. No pre-recorded nonsense.' },
-                  ].map(bonus => (
-                    <div key={bonus.icon} className='flex items-start gap-4'>
-                      <div className='size-11 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20'>
-                        <span className='material-symbols-outlined text-primary text-xl'>{bonus.icon}</span>
-                      </div>
-                      <div>
-                        <h4 className='font-black text-white mb-0.5'>{bonus.title}</h4>
-                        <p className='text-zinc-400 text-sm leading-relaxed'>{bonus.desc}</p>
-                      </div>
+            <div className='p-8 sm:p-12'>
+              <p className='text-primary text-xs font-bold uppercase tracking-widest mb-3'>Live Attendee Bonuses</p>
+              <h2 className='text-2xl sm:text-3xl font-black text-white mb-8'>
+                Show Up Live. <span className='text-gradient'>Get Everything.</span>
+              </h2>
+              <div className='space-y-6 max-w-2xl'>
+                {bonuses.map(bonus => (
+                  <div key={bonus.icon} className='flex items-start gap-4'>
+                    <div className='size-11 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20'>
+                      <span className='material-symbols-outlined text-primary text-xl'>{bonus.icon}</span>
                     </div>
-                  ))}
-                </div>
+                    <div>
+                      <h4 className='font-black text-white mb-0.5'>{bonus.title}</h4>
+                      <p className='text-zinc-400 text-sm leading-relaxed'>{bonus.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              {/* Right — value counter */}
-              <BonusCounter />
             </div>
           </div>
         </div>
@@ -328,13 +185,10 @@ export function HomePage() {
       {/* ════════════════════ MID CTA ════════════════════ */}
       <section className='py-10 sm:py-14 reveal'>
         <div className='text-center'>
-          <button
-            onClick={openRegModal}
-            className='btn-glow cta-btn font-black py-4 px-10 rounded-xl text-base uppercase tracking-wider shadow-xl shadow-primary/20'
-          >
+          <CtaButton openRegModal={openRegModal} className='py-4 px-10 rounded-xl text-base shadow-xl shadow-primary/20'>
             Claim Your Spot for {webinar.shortLabel}
-            <span className='material-symbols-outlined text-[18px] ml-1 align-middle'>arrow_forward</span>
-          </button>
+            <span className='material-symbols-outlined text-[18px] ml-1 align-middle hidden sm:inline'>arrow_forward</span>
+          </CtaButton>
         </div>
       </section>
 
@@ -401,13 +255,10 @@ export function HomePage() {
           </blockquote>
 
           <div className='mt-10 text-center'>
-            <button
-              onClick={openRegModal}
-              className='btn-glow cta-btn font-black py-4 px-10 rounded-xl text-base uppercase tracking-wider shadow-xl shadow-primary/20'
-            >
+            <CtaButton openRegModal={openRegModal} className='py-4 px-10 rounded-xl text-base shadow-xl shadow-primary/20'>
               Train With Alex Live This {webinar.dayOfWeek}
-              <span className='material-symbols-outlined text-[18px] ml-1 align-middle'>arrow_forward</span>
-            </button>
+              <span className='material-symbols-outlined text-[18px] ml-1 align-middle hidden sm:inline'>arrow_forward</span>
+            </CtaButton>
           </div>
         </div>
       </section>
@@ -482,9 +333,9 @@ export function HomePage() {
                   </div>
                 </div>
               </div>
-              <button onClick={openRegModal} className='btn-glow cta-btn font-black py-3 rounded-xl text-sm text-center block w-full uppercase tracking-wider'>
+              <CtaButton openRegModal={openRegModal} className='py-3 rounded-xl text-sm text-center block w-full'>
                 Join Them on {webinar.dayOfWeek}
-              </button>
+              </CtaButton>
             </div>
           </div>
         </div>
@@ -503,83 +354,13 @@ export function HomePage() {
           <p className='text-zinc-400 text-lg mb-8 max-w-xl mx-auto'>
             500 seats. One live session. Every system, framework, and template you need to scale — handed to you for free.
           </p>
-          <button
-            onClick={openRegModal}
-            className='btn-glow cta-btn font-black py-5 px-12 rounded-xl text-lg uppercase tracking-wider shadow-xl shadow-primary/20'
-          >
+          <CtaButton openRegModal={openRegModal} className='py-5 px-12 rounded-xl text-lg shadow-xl shadow-primary/20'>
             I'm In — Save My Spot
-            <span className='material-symbols-outlined text-[20px] ml-1 align-middle'>arrow_forward</span>
-          </button>
+            <span className='material-symbols-outlined text-[20px] ml-1 align-middle hidden sm:inline'>arrow_forward</span>
+          </CtaButton>
           <p className='text-zinc-500 text-xs mt-5'>100% free. No credit card required. No spam. Ever.</p>
         </div>
       </section>
     </>
-  )
-}
-
-/* ─── Bonus Counter Sub-component ─── */
-function BonusCounter() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [count, setCount] = useState(0)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    // On mobile, show final state immediately
-    const isMobile = window.innerWidth < 768
-    if (isMobile) {
-      setCount(497)
-      setVisible(true)
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-          let start = 0
-          const end = 497
-          const duration = 1200
-          const startTime = performance.now()
-          function step(now: number) {
-            const elapsed = now - startTime
-            const progress = Math.min(elapsed / duration, 1)
-            // Ease-out cubic
-            const eased = 1 - Math.pow(1 - progress, 3)
-            start = Math.floor(eased * end)
-            setCount(start)
-            if (progress < 1) requestAnimationFrame(step)
-          }
-          requestAnimationFrame(step)
-        }
-      },
-      { threshold: 0.5 },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={ref} className='flex flex-col items-center justify-center text-center'>
-      <div className='bg-black/40 border border-primary/20 rounded-2xl p-8 sm:p-10 w-full max-w-sm'>
-        <p className='text-zinc-500 text-xs font-bold uppercase tracking-widest mb-3'>Total Bonus Value</p>
-        <div className='relative inline-block mb-4'>
-          <span className={`text-5xl sm:text-6xl font-black text-zinc-500 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}>
-            ${count.toLocaleString()}
-          </span>
-          {/* Strikethrough */}
-          <span className={`bonus-strike-wrap ${visible ? 'visible' : ''} absolute left-0 right-0 top-1/2 -translate-y-1/2`}>
-            <span className={`bonus-strike-line ${visible ? 'active' : ''}`} />
-          </span>
-        </div>
-        <div className={`transition-opacity duration-500 ${visible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: '1s' }}>
-          <p className='text-green-400 font-black text-xl mb-1'>FREE</p>
-          <p className='text-zinc-400 text-sm'>for Live Attendees</p>
-        </div>
-      </div>
-    </div>
   )
 }

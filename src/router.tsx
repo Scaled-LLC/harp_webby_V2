@@ -19,6 +19,10 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    element: <WebinarLayout consentMode='text' />,
+    children: [{ path: 'b', element: <HomePage /> }],
+  },
+  {
     lazy: async () => {
       const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
       return { Component: SimpleHarpLayout }

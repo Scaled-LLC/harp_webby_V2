@@ -16,15 +16,23 @@ interface OptInFormProps {
   redirectPath: string
   buttonText?: string
   consentVariant?: 'harp'
+  consentMode?: 'checkboxes' | 'text'
 }
 
-export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm In → Save My Spot", consentVariant = 'harp' }: OptInFormProps) {
+export function OptInForm({
+  variant,
+  webhookUrl,
+  redirectPath,
+  buttonText = "I'm In → Save My Spot",
+  consentVariant = 'harp',
+  consentMode = 'checkboxes',
+}: OptInFormProps) {
   const navigate = useNavigate()
   const utms = useUtmParams()
   const [submitting, setSubmitting] = useState(false)
   const phoneGetNumber = useRef<() => string>(() => '')
   const phoneIsValid = useRef<() => boolean>(() => false)
-  const consentState = useRef({ transactional: false, promotional: false })
+  const consentState = useRef({ transactional: consentMode === 'text', promotional: consentMode === 'text' })
 
   const handlePhoneReady = useCallback((getNumber: () => string, isValid: () => boolean) => {
     phoneGetNumber.current = getNumber
@@ -163,7 +171,22 @@ export function OptInForm({ variant, webhookUrl, redirectPath, buttonText = "I'm
 
       <PhoneField onPhoneReady={handlePhoneReady} />
 
-      <ConsentCheckboxes variant={consentVariant} onConsentChange={handleConsentChange} />
+      {consentMode === 'checkboxes' ? (
+        <ConsentCheckboxes variant={consentVariant} onConsentChange={handleConsentChange} />
+      ) : (
+        <p className='text-[11px] text-zinc-400 leading-relaxed'>
+          By submitting, you agree to receive automated transactional and promotional SMS messages with varying frequency from Harp Media Company. Text and data
+          rates may apply. Reply STOP to end. Text HELP for help.{' '}
+          <a href='/terms' className='text-primary underline hover:text-[#d9b96e]'>
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a href='/privacy-policy' className='text-primary underline hover:text-[#d9b96e]'>
+            Privacy Policy
+          </a>
+          .
+        </p>
+      )}
 
       <button
         type='submit'

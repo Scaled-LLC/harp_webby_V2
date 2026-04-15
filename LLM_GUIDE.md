@@ -127,6 +127,7 @@ src/
 | Path | Page | Layout |
 |------|------|--------|
 | `/` | HomePage | WebinarLayout |
+| `/b` | HomePage | WebinarLayout (`consentMode='text'`) — single consent text instead of 2 checkboxes. Swap-ready variant. |
 | `/confirmation` | ConfirmationPage | WebinarLayout |
 | `/contact` | ContactPage | SimpleHarpLayout |
 | `/privacy-policy` | PrivacyPolicyPage | SimpleHarpLayout |
@@ -151,7 +152,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 
 | Component | Props | Used By |
 |-----------|-------|---------|
-| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?` | WebinarLayout, HomePage, TrainingPage |
+| `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?`, `consentMode?: 'checkboxes' \| 'text'` | WebinarLayout, HomePage, TrainingPage. `consentMode='text'` renders a single combined consent paragraph (no checkboxes, both consents auto-true). Used by `/b` variant. |
 | `PhoneField` | `onPhoneReady: (getNumber, isValid) => void` | OptInForm |
 | `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange?` | OptInForm — checkboxes are optional (not required to submit) |
 

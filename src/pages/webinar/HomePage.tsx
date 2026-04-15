@@ -65,6 +65,7 @@ export function HomePage() {
             </div>
 
             {/* Mobile CTA under pills */}
+
             <div className='fade-in-up delay-4 lg:hidden mb-6'>
               <CtaButton openRegModal={openRegModal} className='py-3 px-8 rounded-xl text-sm w-full shadow-xl shadow-primary/20'>
                 Claim Your Free Spot

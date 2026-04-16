@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { UtmLink } from '@/components/ui/UtmLink'
 import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { proofImagesWallOrder } from '@/data/testimonials'
@@ -46,10 +47,10 @@ export function WatchPage() {
           </div>
 
           <div className='text-center mt-8'>
-            <Link to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
+            <UtmLink to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
               {page.ctaButtonText}
               <span className='material-symbols-outlined text-[18px]'>arrow_forward</span>
-            </Link>
+            </UtmLink>
           </div>
         </div>
       </section>
@@ -68,9 +69,9 @@ export function WatchPage() {
                   The strategy call is where we map your next steps. If you're serious, secure your spot now.
                 </p>
               </div>
-              <Link to='/apply' className='btn-glow cta-btn font-black py-3 rounded-xl text-sm text-center block mt-2 uppercase tracking-wider'>
+              <UtmLink to='/apply' className='btn-glow cta-btn font-black py-3 rounded-xl text-sm text-center block mt-2 uppercase tracking-wider'>
                 Apply Now →
-              </Link>
+              </UtmLink>
             </div>
           }
         />
@@ -102,10 +103,10 @@ export function WatchPage() {
           <div className='bg-gradient-to-br from-zinc-900 to-zinc-900/60 border border-primary/25 rounded-2xl p-8 sm:p-10'>
             <h3 className='text-2xl sm:text-4xl font-black leading-tight mb-4'>Ready to install this system into your agency?</h3>
             <p className='text-zinc-300 mb-6'>Book your free scaling call and map your next move.</p>
-            <Link to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
+            <UtmLink to='/apply' className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'>
               {page.ctaButtonText}
               <span className='material-symbols-outlined text-[18px]'>arrow_forward</span>
-            </Link>
+            </UtmLink>
           </div>
         </div>
       </section>

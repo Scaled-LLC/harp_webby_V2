@@ -1,4 +1,5 @@
 import { config } from '@/config'
+import { UtmLink } from '@/components/ui/UtmLink'
 
 export function HarpFooter() {
   return (
@@ -52,18 +53,18 @@ export function HarpFooter() {
           future earnings.
         </p>
         <div className='flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium'>
-          <a className='hover:text-primary transition-colors' href='/terms'>
+          <UtmLink className='hover:text-primary transition-colors' to='/terms'>
             Terms of Service
-          </a>
-          <a className='hover:text-primary transition-colors' href='/privacy-policy'>
+          </UtmLink>
+          <UtmLink className='hover:text-primary transition-colors' to='/privacy-policy'>
             Privacy Policy
-          </a>
-          <a className='hover:text-primary transition-colors' href='/refund-policy'>
+          </UtmLink>
+          <UtmLink className='hover:text-primary transition-colors' to='/refund-policy'>
             Refund Policy
-          </a>
-          <a className='hover:text-primary transition-colors' href='/contact'>
+          </UtmLink>
+          <UtmLink className='hover:text-primary transition-colors' to='/contact'>
             Contact
-          </a>
+          </UtmLink>
         </div>
         <span className='text-sm text-zinc-600 font-medium'>Harp Media Company &copy; 2026. All rights reserved.</span>
       </div>

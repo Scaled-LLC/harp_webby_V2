@@ -2,7 +2,8 @@ import { useState, useRef, useCallback, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { PhoneField } from './PhoneField'
 import { ConsentCheckboxes } from './ConsentCheckboxes'
-import { useUtmParams, buildUtmQueryString } from '@/hooks/useUtmParams'
+import { useUtmParams, buildPersistedSearch } from '@/hooks/useUtmParams'
+import { UtmLink } from '@/components/ui/UtmLink'
 import { insertOptIn } from '@/supabase/optIn'
 import { trackFormSubmit, trackOptIn, identifyUser } from '@/analytics/posthog'
 import { trackMetaEvent } from '@/analytics/meta-pixel'
@@ -118,7 +119,7 @@ export function OptInForm({
       log.error('submit_error', { variant, error: String(err) })
     }
 
-    navigate(redirectPath + buildUtmQueryString(utms))
+    navigate(redirectPath + buildPersistedSearch())
   }
 
   return (
@@ -177,13 +178,13 @@ export function OptInForm({
         <p className='text-[11px] text-zinc-400 leading-relaxed'>
           By submitting, you agree to receive automated transactional and promotional SMS messages with varying frequency from Harp Media Company. Text and data
           rates may apply. Reply STOP to end. Text HELP for help.{' '}
-          <a href='/terms' className='text-primary underline hover:text-[#d9b96e]'>
+          <UtmLink to='/terms' className='text-primary underline hover:text-[#d9b96e]'>
             Terms of Service
-          </a>{' '}
+          </UtmLink>{' '}
           and{' '}
-          <a href='/privacy-policy' className='text-primary underline hover:text-[#d9b96e]'>
+          <UtmLink to='/privacy-policy' className='text-primary underline hover:text-[#d9b96e]'>
             Privacy Policy
-          </a>
+          </UtmLink>
           .
         </p>
       )}
@@ -204,21 +205,21 @@ export function OptInForm({
       </button>
 
       <p className='text-[10px] text-center'>
-        <a href='/terms' className='text-zinc-500 hover:text-primary underline transition-colors'>
+        <UtmLink to='/terms' className='text-zinc-500 hover:text-primary underline transition-colors'>
           Terms of Service
-        </a>
+        </UtmLink>
         <span className='text-zinc-700 mx-1'>|</span>
-        <a href='/privacy-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
+        <UtmLink to='/privacy-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
           Privacy Policy
-        </a>
+        </UtmLink>
         <span className='text-zinc-700 mx-1'>|</span>
-        <a href='/refund-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
+        <UtmLink to='/refund-policy' className='text-zinc-500 hover:text-primary underline transition-colors'>
           Refund Policy
-        </a>
+        </UtmLink>
         <span className='text-zinc-700 mx-1'>|</span>
-        <a href='/contact' className='text-zinc-500 hover:text-primary underline transition-colors'>
+        <UtmLink to='/contact' className='text-zinc-500 hover:text-primary underline transition-colors'>
           Contact
-        </a>
+        </UtmLink>
       </p>
 
       <div className='flex items-center justify-center gap-1.5'>

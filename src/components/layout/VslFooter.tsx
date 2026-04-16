@@ -1,3 +1,5 @@
+import { UtmLink } from '@/components/ui/UtmLink'
+
 interface VslFooterProps {
   compact?: boolean
 }
@@ -22,15 +24,15 @@ export function VslFooter({ compact }: VslFooterProps) {
         </p>
         <p className='text-zinc-500 text-sm'>&copy; 2026 Harp Media Company. All rights reserved.</p>
         <div className='flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500'>
-          <a href='/terms' className='hover:text-primary'>
+          <UtmLink to='/terms' className='hover:text-primary'>
             Terms of Service
-          </a>
-          <a href='/privacy-policy' className='hover:text-primary'>
+          </UtmLink>
+          <UtmLink to='/privacy-policy' className='hover:text-primary'>
             Privacy Policy
-          </a>
-          <a href='/contact' className='hover:text-primary'>
+          </UtmLink>
+          <UtmLink to='/contact' className='hover:text-primary'>
             Contact
-          </a>
+          </UtmLink>
         </div>
       </div>
     </footer>

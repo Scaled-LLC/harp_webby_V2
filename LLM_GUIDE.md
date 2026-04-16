@@ -60,6 +60,7 @@ src/
 │   ├ icons/
 │   │   └ BenefitIcons.tsx   # PuzzleIcon, DollarCircleIcon, ChartIcon, PeopleIcon, SlidersIcon, ClockIcon
 │   └ ui/
+│       ├ UtmLink.tsx         # Drop-in <Link> that auto-appends all persisted URL search params to every internal navigation
 │       ├ CtaButton.tsx       # Reusable CTA button: desktop opens modal, mobile scrolls to #registration-form
 │       ├ CountdownTimer.tsx  # Webinar countdown (reads useWebinarDate)
 │       ├ Modal.tsx           # Portal modal (ESC, backdrop click, scroll lock)
@@ -103,7 +104,7 @@ src/
 │   └ window.ts               # openEmailProvider(), openCalendarLink()
 │
 ├ analytics/
-│   ├ posthog.ts              # Init + trackFormSubmit + trackOptIn + identifyUser + trackFunnelPageView + trackPageView
+│   ├ posthog.ts              # Init + trackFormSubmit + trackOptIn + identifyUser + trackFunnelPageView + trackPageView + flushPostHog
 │   ├ meta-pixel.ts           # Init + trackMetaEvent
 │   └ hyros.ts                # Script loader
 │
@@ -164,6 +165,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 
 | Component | Props | Notes |
 |-----------|-------|-------|
+| `UtmLink` | Same as React Router `<Link>` (`to`, etc.) | Drop-in `<Link>` replacement that auto-appends all persisted URL search params (UTMs, fbclid, etc.) to every internal navigation. **Use `<UtmLink>` instead of `<Link>` or `<a href>` for all internal links.** |
 | `CtaButton` | `openRegModal`, `children`, `className?` | Desktop (>=1024px): calls `openRegModal()`. Mobile (<1024px): scrolls to `#registration-form`. Base classes: `btn-glow cta-btn font-black uppercase tracking-wider`. Pass sizing/shadow via `className`. |
 | `Modal` | `isOpen`, `onClose`, `children`, `size?: 'md' \| 'lg'` | Portal-based, ESC/backdrop close, scroll lock. `md` (default) = `max-w-md` padded (opt-in forms). `lg` = `max-w-2xl` no padding (survey/embed iframes like Typeform). |
 | `CountdownTimer` | none | Reads `useWebinarDate()`, shows "We're Live Now!" when expired |
@@ -191,7 +193,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 |------|---------|-------|
 | `useSanityPage<K>(type)` | `SanityPageMap[K]` | Always returns data (prefetch cache with defaults) |
 | `useWebinarDate()` | `{ date, dateLabel, timeLabel, timezoneLabel, fullLabel, shortLabel, dayOfWeek, timestamp }` | Also exports `getWebinarDate()` for non-React use |
-| `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists to sessionStorage. Also exports `getUtmParams()`, `buildUtmQueryString()` |
+| `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists ALL URL search params to sessionStorage (not just UTMs). Also exports `getUtmParams()`, `buildUtmQueryString()`, `buildPersistedSearch()` |
 | `usePhoneInput()` | `{ inputRef, isValid(), getNumber(), getValidationError() }` | Wraps intl-tel-input |
 | `useRevealOnScroll()` | void (side-effect) | IntersectionObserver + MutationObserver to handle child route elements. Mobile: instantly adds `.visible` class without animation. |
 | `useProofWallColumnCount()` | `1 \| 2 \| 3` | Window width breakpoints 640 / 1280 — used by `LiquidGlassProofGallery` |
@@ -257,6 +259,8 @@ log.info('action_name', { key: 'value' })
 **Proof screenshot gallery:** WebP list in `src/data/proofScreenshots.ts` must match files under `public/screenshot assets Harp/`. After adding or renaming files, update the array (or regenerate via a small Node `readdir` script) so every asset is included. Same wall is reused on webinar home, confirmation, and call-confirmed pages.
 
 **Watch `/assets/t*.webp` wall:** `proofImagesWallOrder` in `testimonials.ts` is the explicit column order for `LiquidGlassProofGallery` on **`/watch`** with `distribution='sequential'`. Left col: t1,t4,t3. Mid col: t2,t5,t8. Right col: t6,t7,t9,t10 (4 items — fills the gap). Adjust the array if you change which images go where.
+
+**URL param persistence:** All URL search params (UTMs, fbclid, gclid, etc.) are persisted in sessionStorage and auto-appended to every internal navigation. Use `<UtmLink>` for links and `buildPersistedSearch()` for programmatic `navigate()` calls. Never use bare `<a href>` or `<Link>` for internal routes — params will be lost.
 
 **Inline Sanity prefetch:** `index.html` starts the Sanity GROQ fetch in a `<script>` block before React boots, storing the promise on `window.__sanityPrefetch`. This allows CMS data to arrive in parallel with the JS bundle download.
 
@@ -334,6 +338,8 @@ Key utility classes: `text-gradient` (gold gradient text), `reveal` (scroll anim
 
 **Do:**
 - Use `useSanityPage()` for CMS content
+- Use `<UtmLink>` for all internal links (preserves URL params across navigation)
+- Use `buildPersistedSearch()` for programmatic `navigate()` calls
 - Add `reveal` class for scroll animations
 - Use `config.ts` for all external URLs/keys
 - Use named exports (no default exports)
@@ -341,6 +347,7 @@ Key utility classes: `text-gradient` (gold gradient text), `reveal` (scroll anim
 - Use `createLogger()` for structured logging
 
 **Don't:**
+- Use bare `<a href>` or `<Link>` for internal routes (URL params will be lost)
 - Add loading states for CMS content (it's prefetched)
 - Use global state libraries
 - Use default exports

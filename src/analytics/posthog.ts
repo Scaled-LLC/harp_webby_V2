@@ -24,6 +24,11 @@ export async function initPostHog() {
   log.info('init_success')
 }
 
+export function captureEvent(eventName: string, properties?: Record<string, unknown>) {
+  log.info(eventName, properties)
+  ph?.capture(eventName, properties)
+}
+
 export function trackFormSubmit(formName: string, fields: Record<string, unknown>) {
   log.info('form_submit', { formName, ...fields })
   ph?.capture('form_submit', {

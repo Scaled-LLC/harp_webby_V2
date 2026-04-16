@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-14
+> **Last updated:** 2026-04-15
 
 ---
 
@@ -39,13 +39,14 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Captures
 src/
 ├ main.tsx                    # Boot: inline prefetch → init analytics → mount React
 ├ App.tsx                     # <RouterProvider> + <Analytics /> (Vercel, lazy)
-├ router.tsx                  # 3 layout groups, 10 routes (lazyPage helper for code splitting)
+├ router.tsx                  # 3 layout groups, 11 routes (lazyPage helper for code splitting)
 ├ config.ts                   # All API keys, URLs, webhooks
 ├ vite-env.d.ts               # Vite client type declarations
 │
 ├ components/
 │   ├ forms/
 │   │   ├ OptInForm.tsx       # Lead capture (name, email, phone, consent → Zapier + Supabase)
+│   │   ├ QualifierForm.tsx   # Qualifier lead capture (name, email, phone, yes/no question). Pre-submit: PostHog identify + API call before form submit. Redirect determined by API response.
 │   │   ├ PhoneField.tsx      # intl-tel-input wrapper
 │   │   └ ConsentCheckboxes.tsx # SMS consent (optional, not required to submit)
 │   ├ layout/
@@ -72,6 +73,7 @@ src/
 ├ pages/
 │   ├ webinar/                # Webinar funnel pages
 │   │   ├ HomePage.tsx
+│   │   ├ QualifierPage.tsx   # Minimal qualifier landing — just the QualifierForm card, no hero/benefits/testimonials
 │   │   └ ConfirmationPage.tsx
 │   ├ vsl/                    # VSL funnel pages
 │   │   ├ TrainingPage.tsx
@@ -128,6 +130,7 @@ src/
 |------|------|--------|
 | `/` | HomePage | WebinarLayout |
 | `/b` | HomePage | WebinarLayout (`consentMode='text'`) — single consent text instead of 2 checkboxes. Swap-ready variant. |
+| `/c` | QualifierPage | WebinarLayout (`formType='qualifier'`, `consentMode='text'`) — Minimal page: just the QualifierForm card (no hero, benefits, testimonials). Pre-submit API call + PostHog identify before form submit. Redirect determined by API response. |
 | `/confirmation` | ConfirmationPage | WebinarLayout |
 | `/contact` | ContactPage | SimpleHarpLayout |
 | `/privacy-policy` | PrivacyPolicyPage | SimpleHarpLayout |
@@ -153,7 +156,8 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 | Component | Props | Used By |
 |-----------|-------|---------|
 | `OptInForm` | `variant`, `webhookUrl`, `redirectPath`, `buttonText?`, `consentVariant?`, `consentMode?: 'checkboxes' \| 'text'` | WebinarLayout, HomePage, TrainingPage. `consentMode='text'` renders a single combined consent paragraph (no checkboxes, both consents auto-true). Used by `/b` variant. |
-| `PhoneField` | `onPhoneReady: (getNumber, isValid) => void` | OptInForm |
+| `QualifierForm` | (none) | WebinarLayout, HomePage. Collects name, email, phone + yes/no qualifier question. **Pre-submit:** as soon as all contact fields are filled (on blur), fires PostHog `identifyUser` + mock API call (`fetchQualifierRedirect`) to determine redirect path. On submit: Zapier + Supabase + PostHog + Meta Pixel, then navigates to API-determined path. Used by `/c` variant. |
+| `PhoneField` | `onPhoneReady: (getNumber, isValid) => void`, `onPhoneBlur?` | OptInForm, QualifierForm |
 | `ConsentCheckboxes` | `variant: 'harp'`, `onConsentChange?` | OptInForm — checkboxes are optional (not required to submit) |
 
 ### UI Components
@@ -174,7 +178,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 
 | Component | Purpose |
 |-----------|---------|
-| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. |
+| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal`, `consentMode`, `formType` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. `formType='qualifier'` swaps OptInForm for QualifierForm in both hero and modal. |
 | `SimpleHarpLayout` | Minimal layout for legal pages. Tracks `funnel_pageview` with `funnel: 'site'`. |
 | `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal. Tracks `funnel_pageview` with `funnel: 'vsl'`. |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |

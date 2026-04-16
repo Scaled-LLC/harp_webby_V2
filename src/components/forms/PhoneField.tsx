@@ -3,9 +3,10 @@ import { usePhoneInput } from '@/hooks/usePhoneInput'
 
 interface PhoneFieldProps {
   onPhoneReady?: (getNumber: () => string, isValid: () => boolean) => void
+  onPhoneBlur?: () => void
 }
 
-export function PhoneField({ onPhoneReady }: PhoneFieldProps) {
+export function PhoneField({ onPhoneReady, onPhoneBlur }: PhoneFieldProps) {
   const { inputRef, isValid, getNumber, getValidationError } = usePhoneInput()
   const [error, setError] = useState('')
 
@@ -34,6 +35,7 @@ export function PhoneField({ onPhoneReady }: PhoneFieldProps) {
             if (val && !isValid()) {
               setError(getValidationError())
             }
+            onPhoneBlur?.()
           }}
           onChange={() => setError('')}
         />

@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
+import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
 import { Modal } from '@/components/ui/Modal'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
@@ -126,6 +128,12 @@ export function ConfirmationPage() {
   const page = useSanityPage('harpConfirmationPage')
   const videos = useSanityPage('videoLibrary')
   const [surveyOpen, setSurveyOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    trackFunnelPageView('webinar', location.pathname)
+    flushPostHog()
+  }, [location.pathname])
 
   // Inject Typeform SDK fresh each time the modal opens so the SDK always
   // runs *after* the data-tf-live div is in the DOM. Remove it on close so

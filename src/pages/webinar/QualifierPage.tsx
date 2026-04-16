@@ -1,6 +1,16 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import { QualifierForm } from '@/components/forms/QualifierForm'
+import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 
 export function QualifierPage() {
+  const location = useLocation()
+
+  useEffect(() => {
+    trackFunnelPageView('dm', location.pathname)
+    flushPostHog()
+  }, [location.pathname])
+
   return (
     <section className='min-h-[60vh] flex items-center justify-center py-12 sm:py-20'>
       <div className='w-full max-w-md lg:max-w-lg mx-auto px-4 sm:px-6'>

@@ -1,10 +1,20 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import { config } from '@/config'
 import { IClosedWidget } from '@/components/ui/IClosedWidget'
+import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
 
 export function ApplyPage() {
   const page = useSanityPage('harpApplyPage')
+  const location = useLocation()
+
+  useEffect(() => {
+    trackFunnelPageView('vsl', location.pathname)
+    flushPostHog()
+  }, [location.pathname])
+
   return (
     <>
       <header className='sticky top-0 z-40 border-b border-white/10 bg-[#1c1816]/80 backdrop-blur-xl'>

@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router'
 import { config } from '@/config'
+import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 import { Modal } from '@/components/ui/Modal'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { VslFooter } from '@/components/layout/VslFooter'
@@ -9,6 +11,12 @@ export function TrainingPage() {
   const [modalOpen, setModalOpen] = useState(false)
   const open = () => setModalOpen(true)
   const page = useSanityPage('harpTrainingPage')
+  const location = useLocation()
+
+  useEffect(() => {
+    trackFunnelPageView('vsl', location.pathname)
+    flushPostHog()
+  }, [location.pathname])
 
   return (
     <>

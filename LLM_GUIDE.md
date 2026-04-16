@@ -178,9 +178,9 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 
 | Component | Purpose |
 |-----------|---------|
-| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal`, `consentMode` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. |
-| `SimpleHarpLayout` | Minimal layout for legal pages. Tracks `funnel_pageview` with `funnel: 'site'`. |
-| `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal. Tracks `funnel_pageview` with `funnel: 'vsl'`. |
+| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal`, `consentMode` via outlet context. |
+| `SimpleHarpLayout` | Minimal layout for legal pages. |
+| `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal. |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |
 
 ---
@@ -210,7 +210,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 ### Analytics Events
 | Event | Trigger | Properties |
 |-------|---------|------------|
-| `funnel_pageview` | Every route change (fired by layouts) | `funnel` (webinar/vsl/site), `path` |
+| `funnel_pageview` | Page component mount (fired by each page's own `useEffect` + `flushPostHog()`) | `funnel` (webinar/vsl/site), `path` |
 | `opt_in` | Form submission | `funnel`, full form payload |
 | `form_submit` | Form submission OR video pause/end | `form_name` (variant or `video_watched`), full payload |
 

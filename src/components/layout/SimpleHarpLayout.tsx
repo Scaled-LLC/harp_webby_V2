@@ -1,14 +1,6 @@
-import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router'
-import { trackFunnelPageView } from '@/analytics/posthog'
+import { Outlet } from 'react-router'
 
 export function SimpleHarpLayout() {
-  const location = useLocation()
-
-  useEffect(() => {
-    trackFunnelPageView('site', location.pathname)
-  }, [location.pathname])
-
   return (
     <div className='bg-[#1c1816] text-slate-100 antialiased' style={{ fontFamily: "'Inter', sans-serif" }}>
       <header className='sticky top-0 z-50 w-full border-b border-white/10 bg-[#1c1816]/80 backdrop-blur-xl'>

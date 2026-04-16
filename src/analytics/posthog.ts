@@ -5,6 +5,15 @@ import { createLogger } from '@/utils/logger'
 const log = createLogger('PostHog')
 
 let ph: PostHog | null = null
+const pendingEvents: Array<{ name: string; properties?: Record<string, unknown> }> = []
+
+function capture(eventName: string, properties?: Record<string, unknown>) {
+  if (ph) {
+    ph.capture(eventName, properties)
+  } else {
+    pendingEvents.push({ name: eventName, properties })
+  }
+}
 
 export async function initPostHog() {
   if (config.posthog.apiKey.startsWith('PLACEHOLDER')) {
@@ -22,16 +31,22 @@ export async function initPostHog() {
   })
   ph = posthog
   log.info('init_success')
+
+  // Replay any events that fired before PostHog was ready
+  while (pendingEvents.length) {
+    const evt = pendingEvents.shift()!
+    ph.capture(evt.name, evt.properties)
+  }
 }
 
 export function captureEvent(eventName: string, properties?: Record<string, unknown>) {
   log.info(eventName, properties)
-  ph?.capture(eventName, properties)
+  capture(eventName, properties)
 }
 
 export function trackFormSubmit(formName: string, fields: Record<string, unknown>) {
   log.info('form_submit', { formName, ...fields })
-  ph?.capture('form_submit', {
+  capture('form_submit', {
     form_name: formName,
     ...fields,
   })
@@ -39,7 +54,7 @@ export function trackFormSubmit(formName: string, fields: Record<string, unknown
 
 export function trackOptIn(funnel: string, fields: Record<string, unknown>) {
   log.info('opt_in', { funnel, ...fields })
-  ph?.capture('opt_in', {
+  capture('opt_in', {
     funnel,
     ...fields,
   })
@@ -52,7 +67,7 @@ export function identifyUser(email: string, properties?: Record<string, unknown>
 
 export function trackFunnelPageView(funnel: string, path: string) {
   log.info('funnel_pageview', { funnel, path })
-  ph?.capture('funnel_pageview', {
+  capture('funnel_pageview', {
     funnel,
     path,
   })
@@ -60,7 +75,7 @@ export function trackFunnelPageView(funnel: string, path: string) {
 
 export function trackPageView(path: string) {
   log.info('$pageview', { path })
-  ph?.capture('$pageview', { $current_url: window.location.origin + path })
+  capture('$pageview', { $current_url: window.location.origin + path })
 }
 
 /** Flush the PostHog event queue. Call before hard redirects (window.location.href) to avoid event loss. */

@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react'
-import { useOutletContext } from 'react-router'
+import { lazy, Suspense, useEffect } from 'react'
+import { useOutletContext, useLocation } from 'react-router'
+import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
 import { config } from '@/config'
 import { OptInForm } from '@/components/forms/OptInForm'
 import { CountdownTimer } from '@/components/ui/CountdownTimer'
@@ -14,6 +15,12 @@ export function HomePage() {
   const { openRegModal, consentMode = 'checkboxes' } = useOutletContext<{ openRegModal: () => void; consentMode?: 'checkboxes' | 'text' }>()
   const webinar = useWebinarDate()
   const page = useSanityPage('harpHomePage')
+  const location = useLocation()
+
+  useEffect(() => {
+    trackFunnelPageView('webinar', location.pathname)
+    flushPostHog()
+  }, [location.pathname])
 
   return (
     <>

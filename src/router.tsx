@@ -23,8 +23,11 @@ export const router = createBrowserRouter([
     children: [{ path: 'b', element: <HomePage /> }],
   },
   {
-    element: <WebinarLayout formType='qualifier' consentMode='text' />,
-    children: [{ path: 'c', ...lazyPage(() => import('@/pages/webinar/QualifierPage'), 'QualifierPage') }],
+    lazy: async () => {
+      const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
+      return { Component: SimpleHarpLayout }
+    },
+    children: [{ path: 'dm', ...lazyPage(() => import('@/pages/webinar/QualifierPage'), 'QualifierPage') }],
   },
   {
     lazy: async () => {

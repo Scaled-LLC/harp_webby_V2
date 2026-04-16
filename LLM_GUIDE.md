@@ -130,7 +130,7 @@ src/
 |------|------|--------|
 | `/` | HomePage | WebinarLayout |
 | `/b` | HomePage | WebinarLayout (`consentMode='text'`) — single consent text instead of 2 checkboxes. Swap-ready variant. |
-| `/c` | QualifierPage | WebinarLayout (`formType='qualifier'`, `consentMode='text'`) — Minimal page: just the QualifierForm card (no hero, benefits, testimonials). Pre-submit API call + PostHog identify before form submit. Redirect determined by API response. |
+| `/dm` | QualifierPage | SimpleHarpLayout — Minimal page: just the QualifierForm card (no hero, benefits, testimonials). Pre-submit credit check API + PostHog identify before form submit. score >= 700 + "yes" → IG DM, else → /watch. |
 | `/confirmation` | ConfirmationPage | WebinarLayout |
 | `/contact` | ContactPage | SimpleHarpLayout |
 | `/privacy-policy` | PrivacyPolicyPage | SimpleHarpLayout |
@@ -178,7 +178,7 @@ All pages except `HomePage` are lazy-loaded via the `lazyPage` helper in `router
 
 | Component | Purpose |
 |-----------|---------|
-| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal`, `consentMode`, `formType` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. `formType='qualifier'` swaps OptInForm for QualifierForm in both hero and modal. |
+| `WebinarLayout` | Webinar funnel layout: announcement bar + header + footer + registration modal. Passes `openRegModal`, `consentMode` via outlet context. Tracks `funnel_pageview` with `funnel: 'webinar'`. |
 | `SimpleHarpLayout` | Minimal layout for legal pages. Tracks `funnel_pageview` with `funnel: 'site'`. |
 | `VslLayout` | VSL funnel layout: no-chrome flex-col (min-h-screen) + scroll reveal. Tracks `funnel_pageview` with `funnel: 'vsl'`. |
 | `VslFooter` | Shared Harp footer for VSL pages. `compact?` prop for shorter disclaimer. |

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { PhoneField } from './PhoneField'
 import { useUtmParams, buildUtmQueryString } from '@/hooks/useUtmParams'
 import { insertOptIn } from '@/supabase/optIn'
-import { trackFormSubmit, trackOptIn, identifyUser, captureEvent } from '@/analytics/posthog'
+import { trackFormSubmit, trackOptIn, identifyUser, captureEvent, flushPostHog } from '@/analytics/posthog'
 import { trackMetaEvent } from '@/analytics/meta-pixel'
 import { createLogger } from '@/utils/logger'
 import { config } from '@/config'
@@ -152,11 +152,13 @@ export function QualifierForm() {
     // Await ALL async work — credit check, Zapier, Supabase — before redirecting
     try {
       await Promise.all([creditCheckPromise.current, zapierPromise, supabasePromise])
-      await new Promise(r => setTimeout(r, 450))
-      log.info('submit_success', { variant: 'qualifier' })
     } catch (err) {
       log.error('submit_error', { variant: 'qualifier', error: String(err) })
     }
+
+    // Flush PostHog queue so identify + all events survive the redirect
+    await flushPostHog()
+    log.info('submit_complete', { variant: 'qualifier' })
 
     // score >= 700 + answered "yes" → Instagram DM, else → /watch
     const score = typeof creditCheckResult.current?.score === 'number' ? (creditCheckResult.current.score as number) : 0

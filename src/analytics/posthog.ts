@@ -62,3 +62,19 @@ export function trackPageView(path: string) {
   log.info('$pageview', { path })
   ph?.capture('$pageview', { $current_url: window.location.origin + path })
 }
+
+/** Flush the PostHog event queue. Call before hard redirects (window.location.href) to avoid event loss. */
+export function flushPostHog(): Promise<void> {
+  if (!ph) return Promise.resolve()
+  return new Promise(resolve => {
+    try {
+      // posthog-js exposes an internal flush — use it if available
+      const flush = (ph as any)._requestQueue?.flush ?? (ph as any).flush
+      if (typeof flush === 'function') {
+        flush.call((ph as any)._requestQueue ?? ph)
+      }
+    } catch {}
+    // Allow time for the network request to complete
+    setTimeout(resolve, 600)
+  })
+}

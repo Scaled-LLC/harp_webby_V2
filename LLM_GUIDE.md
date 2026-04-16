@@ -154,9 +154,9 @@ src/
 ### Form Submission
 1. HTML5 + phone validation (consent optional)
 2. Build payload (name, email, phone, consent, UTMs, page info)
-3. `identifyUser(email, {...})`
-4. **Parallel:** `sendToZapier()` + `insertOptIn()` + PostHog events + Meta Pixel Lead
-5. 450ms delay → `navigate(path + buildPersistedSearch())`
+3. `identifyUser(email, {...})` + queue PostHog events + Meta Pixel Lead (synchronous)
+4. **Parallel await:** `sendToZapier()` + `insertOptIn()` + `flushPostHog()`
+5. `navigate(path + buildPersistedSearch())` — **never redirect before flush completes**
 
 ### Analytics Events
 
@@ -251,9 +251,9 @@ Key classes: `text-gradient`, `reveal`, `btn-glow`, `cta-btn`, `card-hover`, `be
 
 ## 12. Do's and Don'ts
 
-**Do:** Use `<UtmLink>` for links, `buildPersistedSearch()` for navigate, `useSanityPage()` for CMS, `createLogger()` for logging, `sendToZapier()` for webhooks, `useFunnelPageTracking()` for page tracking, named exports, defaults in `prefetch.ts`.
+**Do:** Use `<UtmLink>` for links, `buildPersistedSearch()` for navigate, `await flushPostHog()` before any redirect/navigation in form handlers, `useSanityPage()` for CMS, `createLogger()` for logging, `sendToZapier()` for webhooks, `useFunnelPageTracking()` for page tracking, named exports, defaults in `prefetch.ts`.
 
-**Don't:** Bare `<Link>`/`<a>` for internal routes (params lost), loading states for CMS, global state, default exports, hardcode copy, skip `mode: 'no-cors'` on Zapier, new Supabase tables without `maintain.sh`.
+**Don't:** Bare `<Link>`/`<a>` for internal routes (params lost), navigate before `flushPostHog()` completes (events lost), loading states for CMS, global state, default exports, hardcode copy, skip `mode: 'no-cors'` on Zapier, new Supabase tables without `maintain.sh`.
 
 ---
 

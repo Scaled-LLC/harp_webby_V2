@@ -6,7 +6,7 @@ import { FormFooter } from './FormFooter'
 import { useUtmParams, buildPersistedSearch } from '@/hooks/useUtmParams'
 import { UtmLink } from '@/components/ui/UtmLink'
 import { insertOptIn } from '@/supabase/optIn'
-import { trackFormSubmit, trackOptIn, identifyUser } from '@/analytics/posthog'
+import { trackFormSubmit, trackOptIn, identifyUser, flushPostHog } from '@/analytics/posthog'
 import { trackMetaEvent } from '@/analytics/meta-pixel'
 import { sendToZapier } from '@/utils/formSubmit'
 import { createLogger } from '@/utils/logger'
@@ -97,7 +97,7 @@ export function OptInForm({
       urlParams: null,
     })
 
-    // Identify user + track events
+    // Identify user + queue tracking events (synchronous queue pushes)
     const funnel = variant === 'webinar' ? 'webinar' : 'vsl'
     identifyUser(email, { first_name: firstName, last_name: lastName, phone })
     trackOptIn(funnel, payload)
@@ -105,9 +105,8 @@ export function OptInForm({
     trackMetaEvent('Lead', { content_name: variant })
 
     try {
-      await Promise.all([zapierPromise, supabasePromise])
-      // Small delay for Zapier no-cors to complete
-      await new Promise(r => setTimeout(r, 450))
+      // Await all async work + flush PostHog queue before redirect
+      await Promise.all([zapierPromise, supabasePromise, flushPostHog()])
       log.info('submit_success', { variant, redirectPath })
     } catch (err) {
       log.error('submit_error', { variant, error: String(err) })

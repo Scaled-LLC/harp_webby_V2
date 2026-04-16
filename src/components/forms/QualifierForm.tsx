@@ -143,15 +143,12 @@ export function QualifierForm() {
     trackFormSubmit('qualifier', payload)
     trackMetaEvent('Lead', { content_name: 'qualifier' })
 
-    // Await ALL async work — credit check, Zapier, Supabase — before redirecting
+    // Await ALL async work + flush PostHog queue before redirect
     try {
-      await Promise.all([creditCheckPromise.current, zapierPromise, supabasePromise])
+      await Promise.all([creditCheckPromise.current, zapierPromise, supabasePromise, flushPostHog()])
     } catch (err) {
       log.error('submit_error', { variant: 'qualifier', error: String(err) })
     }
-
-    // Flush PostHog queue so identify + all events survive the redirect
-    await flushPostHog()
     log.info('submit_complete', { variant: 'qualifier' })
 
     // score >= 700 + answered "yes" → Instagram DM, else → /watch

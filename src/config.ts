@@ -23,9 +23,9 @@ export const config = {
     ph: '92cf587b9509720be9dbaeed5285d7fecf04fe96a5440ad81fe762bee1dfdac2',
   },
   zapier: {
-    webinarWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxpmm8f/',
-    vslWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxz1d31/',
-    dmWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uj6gks2/',
+    webinarWebhook: 'https://hooks.zapier.com/hooks/catch/26124668/uxpmm8f/',
+    vslWebhook: 'https://hooks.zapier.com/hooks/catch/26124668/uxz1d31/',
+    dmWebhook: 'https://hooks.zapier.com/hooks/catch/26124668/uj6gks2/',
   },
   iclosed: {
     harpBookingUrl: 'https://app.iclosed.io/e/harpmediamethod/harp-media-strategy-call',

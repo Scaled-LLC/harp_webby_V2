@@ -1,20 +1,13 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router'
 import { UtmLink } from '@/components/ui/UtmLink'
 import { config } from '@/config'
 import { IClosedWidget } from '@/components/ui/IClosedWidget'
-import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
+import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
 
 export function ApplyPage() {
   const page = useSanityPage('harpApplyPage')
-  const location = useLocation()
-
-  useEffect(() => {
-    trackFunnelPageView('vsl', location.pathname)
-    flushPostHog()
-  }, [location.pathname])
+  useFunnelPageTracking('vsl')
 
   return (
     <>

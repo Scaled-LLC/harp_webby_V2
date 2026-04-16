@@ -1,8 +1,6 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
-import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
+import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 import { VslFooter } from '@/components/layout/VslFooter'
 import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider, openCalendarLink } from '@/utils/window'
@@ -55,12 +53,7 @@ const interviewVideoKeys = [
 export function CallConfirmedPage() {
   const page = useSanityPage('harpCallConfirmedPage')
   const videos = useSanityPage('videoLibrary')
-  const location = useLocation()
-
-  useEffect(() => {
-    trackFunnelPageView('vsl', location.pathname)
-    flushPostHog()
-  }, [location.pathname])
+  useFunnelPageTracking('vsl')
 
   return (
     <>

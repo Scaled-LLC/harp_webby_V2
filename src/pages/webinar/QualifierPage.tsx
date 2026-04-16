@@ -1,15 +1,8 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router'
 import { QualifierForm } from '@/components/forms/QualifierForm'
-import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
+import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 
 export function QualifierPage() {
-  const location = useLocation()
-
-  useEffect(() => {
-    trackFunnelPageView('dm', location.pathname)
-    flushPostHog()
-  }, [location.pathname])
+  useFunnelPageTracking('dm')
 
   return (
     <section className='min-h-[60vh] flex items-center justify-center py-12 sm:py-20'>

@@ -1,7 +1,6 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { useLocation } from 'react-router'
+import { lazy, Suspense } from 'react'
 import { UtmLink } from '@/components/ui/UtmLink'
-import { trackFunnelPageView, flushPostHog } from '@/analytics/posthog'
+import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { proofImagesWallOrder } from '@/data/testimonials'
 import { VslFooter } from '@/components/layout/VslFooter'
@@ -16,12 +15,7 @@ const LiquidGlassProofGallery = lazy(() => import('@/components/ui/LiquidGlassPr
 export function WatchPage() {
   const page = useSanityPage('harpWatchPage')
   const videos = useSanityPage('videoLibrary')
-  const location = useLocation()
-
-  useEffect(() => {
-    trackFunnelPageView('vsl', location.pathname)
-    flushPostHog()
-  }, [location.pathname])
+  useFunnelPageTracking('vsl')
 
   return (
     <>

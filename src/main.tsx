@@ -12,7 +12,6 @@ const log = createLogger('Boot')
 
 async function boot() {
   const bootStart = performance.now()
-  console.log('[Harp Webby] boot_start')
   log.info('boot_start')
 
   // Start prefetch — don't block forever if Sanity is slow
@@ -40,7 +39,6 @@ async function boot() {
       <App />
     </StrictMode>,
   )
-  console.log('[Harp Webby] app_mounted')
   log.info('app_mounted', { totalBootTime: Math.round(performance.now() - bootStart) })
 }
 

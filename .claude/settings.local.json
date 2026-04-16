@@ -40,7 +40,9 @@
       "Bash(ffmpeg -y -i /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/public/assets/about_photo.jpg -vf scale=760:950 -quality 80 /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/public/assets/about_photo.webp)",
       "Bash(cwebp -q 80 /tmp/about_photo_resized.jpg -o /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/public/assets/about_photo.webp)",
       "Bash(cwebp -lossless /tmp/logo_resized.png -o /Users/davidrakosi/GitHub/scaled-llc/clients/harp_webby/public/assets/Harp_Logo_tsp.webp)",
-      "Bash(cwebp -q 80 public/assets/harp_logo.jpg -o public/assets/harp_logo.webp)"
+      "Bash(cwebp -q 80 public/assets/harp_logo.jpg -o public/assets/harp_logo.webp)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "Bash(./node_modules/.bin/vite build *)"
     ],
     "deny": [
       "Bash(npm *)",

@@ -6,6 +6,7 @@ const log = createLogger('PostHog')
 
 let ph: PostHog | null = null
 const pendingEvents: Array<{ name: string; properties?: Record<string, unknown> }> = []
+const IDENTITY_KEY = 'harp_identity'
 
 function capture(eventName: string, properties?: Record<string, unknown>) {
   if (ph) {
@@ -37,6 +38,8 @@ export async function initPostHog() {
     const evt = pendingEvents.shift()!
     ph.capture(evt.name, evt.properties)
   }
+
+  reidentifyFromCache()
 }
 
 export function captureEvent(eventName: string, properties?: Record<string, unknown>) {
@@ -63,6 +66,22 @@ export function trackOptIn(funnel: string, fields: Record<string, unknown>) {
 export function identifyUser(email: string, properties?: Record<string, unknown>) {
   log.info('identify', { email, ...properties })
   ph?.identify(email, { email, ...properties })
+
+  try {
+    localStorage.setItem(IDENTITY_KEY, JSON.stringify({ email, ...properties }))
+  } catch {}
+}
+
+function reidentifyFromCache() {
+  try {
+    const raw = localStorage.getItem(IDENTITY_KEY)
+    if (!raw) return
+    const { email, ...properties } = JSON.parse(raw)
+    if (email) {
+      log.info('reidentify_from_cache', { email })
+      ph?.identify(email, { email, ...properties })
+    }
+  } catch {}
 }
 
 export function trackFunnelPageView(funnel: string, path: string) {

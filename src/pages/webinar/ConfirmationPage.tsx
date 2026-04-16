@@ -9,7 +9,7 @@ import { openEmailProvider } from '@/utils/window'
 
 const TYPEFORM_ID = '01KKJDGT595J1XNJB6T4198GNK'
 
-const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/5n8x33t5a7s8sv'
+const LIVE_ROOM_URL = 'https://event.webinarjam.com/6mn399/go/live/3g0xnnipf3srs5'
 
 const faqVideosMeta = [
   {

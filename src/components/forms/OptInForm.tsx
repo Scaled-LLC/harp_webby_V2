@@ -68,7 +68,7 @@ export function OptInForm({
     }
 
     setSubmitting(true)
-    log.info('submit_start', { variant })
+    log.debug('submit_start', { variant, webhookUrl })
     const phone = phoneGetNumber.current()
 
     const payload = {
@@ -86,9 +86,15 @@ export function OptInForm({
       referrer: document.referrer || '',
       submitted_at: new Date().toISOString(),
     }
+    log.debug('submit_payload', payload)
 
-    // Fire all submissions in parallel
     const zapierPromise = sendToZapier(webhookUrl, payload)
+      .then(() => {
+        log.debug('zapier_resolved', { variant })
+      })
+      .catch(err => {
+        log.error('zapier_rejected', { variant, error: String(err) })
+      })
 
     const supabasePromise = insertOptIn({
       url: window.location.pathname,
@@ -96,18 +102,23 @@ export function OptInForm({
       utms: utms.utm_source || utms.utm_medium || utms.utm_campaign || utms.utm_content ? { ...utms } : null,
       urlParams: null,
     })
+      .then(res => {
+        log.debug('supabase_resolved', { variant, result: res })
+      })
+      .catch(err => {
+        log.error('supabase_rejected', { variant, error: String(err) })
+      })
 
-    // Identify user + queue tracking events (synchronous queue pushes)
     const funnel = variant === 'webinar' ? 'webinar' : 'vsl'
     identifyUser(email, { first_name: firstName, last_name: lastName, phone })
     trackOptIn(funnel, payload)
     trackFormSubmit(variant, payload)
     trackMetaEvent('Lead', { content_name: variant })
+    log.debug('analytics_queued', { funnel, variant })
 
     try {
-      // Await all async work + flush PostHog queue before redirect
       await Promise.all([zapierPromise, supabasePromise, flushPostHog()])
-      log.info('submit_success', { variant, redirectPath })
+      log.debug('submit_all_settled', { variant, redirectPath })
     } catch (err) {
       log.error('submit_error', { variant, error: String(err) })
     }

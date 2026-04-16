@@ -93,7 +93,7 @@ export function QualifierForm() {
     if (!phoneIsValid.current()) return
 
     setSubmitting(true)
-    log.info('submit_start', { variant: 'qualifier' })
+    log.debug('submit_start', { variant: 'qualifier', dmWebhook: config.zapier.dmWebhook })
 
     const phone = phoneGetNumber.current()
     const fn = firstName.trim()
@@ -116,9 +116,10 @@ export function QualifierForm() {
       referrer: document.referrer || '',
       submitted_at: new Date().toISOString(),
     }
+    log.debug('submit_payload', payload)
 
-    // Safety net: fire pre-submit if user submitted before blurring
     if (!preSubmitFired.current) {
+      log.debug('pre_submit_safety_net', { email: em })
       preSubmitFired.current = true
       identifyUser(em, { first_name: fn, last_name: ln, phone })
       creditCheckPromise.current = fetchCreditCheck({ first_name: fn, last_name: ln, email: em, phone })
@@ -127,10 +128,19 @@ export function QualifierForm() {
           captureEvent('highsale_credit_check', { ...result })
           return result
         })
-        .catch(() => null)
+        .catch(err => {
+          log.error('credit_check_safety_error', { error: String(err) })
+          return null
+        })
     }
 
     const zapierPromise = sendToZapier(config.zapier.dmWebhook, payload)
+      .then(() => {
+        log.debug('zapier_resolved', { variant: 'qualifier' })
+      })
+      .catch(err => {
+        log.error('zapier_rejected', { variant: 'qualifier', error: String(err) })
+      })
 
     const supabasePromise = insertOptIn({
       url: window.location.pathname,
@@ -138,18 +148,24 @@ export function QualifierForm() {
       utms: utms.utm_source || utms.utm_medium || utms.utm_campaign || utms.utm_content ? { ...utms } : null,
       urlParams: null,
     })
+      .then(res => {
+        log.debug('supabase_resolved', { variant: 'qualifier', result: res })
+      })
+      .catch(err => {
+        log.error('supabase_rejected', { variant: 'qualifier', error: String(err) })
+      })
 
     trackOptIn('webinar', payload)
     trackFormSubmit('qualifier', payload)
     trackMetaEvent('Lead', { content_name: 'qualifier' })
+    log.debug('analytics_queued', { variant: 'qualifier' })
 
-    // Await ALL async work + flush PostHog queue before redirect
     try {
       await Promise.all([creditCheckPromise.current, zapierPromise, supabasePromise, flushPostHog()])
     } catch (err) {
       log.error('submit_error', { variant: 'qualifier', error: String(err) })
     }
-    log.info('submit_complete', { variant: 'qualifier' })
+    log.debug('submit_all_settled', { variant: 'qualifier', qualifierAnswer })
 
     // score >= 700 + answered "yes" → Instagram DM, else → /watch
     const score = typeof creditCheckResult.current?.score === 'number' ? (creditCheckResult.current.score as number) : 0

@@ -7,7 +7,10 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
   error: 3,
 }
 
-const MIN_LEVEL: LogLevel = import.meta.env.DEV ? 'debug' : 'error'
+const debugOverride =
+  typeof window !== 'undefined' && (new URLSearchParams(window.location.search).has('debug') || localStorage.getItem('harp_debug') === 'true')
+
+const MIN_LEVEL: LogLevel = import.meta.env.DEV || debugOverride ? 'debug' : 'error'
 
 function shouldLog(level: LogLevel): boolean {
   return LEVEL_PRIORITY[level] >= LEVEL_PRIORITY[MIN_LEVEL]

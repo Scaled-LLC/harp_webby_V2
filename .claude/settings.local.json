@@ -2,6 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(bun *)",
+      "Bash(bun install *)",
+      "Bash(bun run *)",
       "Bash(git *)",
       "Bash(ls *)",
       "Bash(cat *)",

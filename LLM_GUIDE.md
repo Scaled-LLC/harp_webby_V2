@@ -46,7 +46,7 @@ src/
 ├ components/
 │   ├ forms/
 │   │   ├ OptInForm.tsx       # Lead capture → Zapier + Supabase + PostHog + Meta
-│   │   ├ QualifierForm.tsx   # Qualifier + pre-submit credit check → conditional redirect
+│   │   ├ QualifierForm.tsx   # Qualifier + pre-submit credit check → dmWebhook + Supabase + PostHog + Meta → conditional redirect
 │   │   ├ PhoneField.tsx      # intl-tel-input wrapper
 │   │   ├ ConsentCheckboxes.tsx # Optional SMS consent
 │   │   └ FormFooter.tsx      # Shared legal links + SSL badge (used by both forms)
@@ -199,7 +199,7 @@ config.sanity.{projectId, dataset, apiVersion, useCdn}
 config.posthog.{apiKey, apiHost, uiHost}
 config.metaPixel.pixelId
 config.hyros.{scriptUrl, ph}
-config.zapier.{webinarWebhook, vslWebhook}
+config.zapier.{webinarWebhook, vslWebhook, dmWebhook}
 config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
 config.social.{youtube, instagram, tiktok}
 config.workspaceId                               # 88

@@ -25,6 +25,7 @@ export const config = {
   zapier: {
     webinarWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxpmm8f/',
     vslWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uxz1d31/',
+    dmWebhook: 'https://hooks.zapier.com/hooks/catch/14986572/uj6gks2/',
   },
   iclosed: {
     harpBookingUrl: 'https://app.iclosed.io/e/harpmediamethod/harp-media-strategy-call',

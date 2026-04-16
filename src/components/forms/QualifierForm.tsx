@@ -130,7 +130,7 @@ export function QualifierForm() {
         .catch(() => null)
     }
 
-    const zapierPromise = sendToZapier(config.zapier.webinarWebhook, payload)
+    const zapierPromise = sendToZapier(config.zapier.dmWebhook, payload)
 
     const supabasePromise = insertOptIn({
       url: window.location.pathname,

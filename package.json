@@ -13,6 +13,7 @@
     "@sanity/client": "^6.24.1",
     "@supabase/supabase-js": "^2.49.1",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
     "intl-tel-input": "^17.0.8",
     "posthog-js": "^1.194.0",
     "react": "^19.0.0",

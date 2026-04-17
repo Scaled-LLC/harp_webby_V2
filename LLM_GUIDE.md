@@ -24,7 +24,7 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Leads �
 | Styling | Tailwind CSS | 4.1.3 |
 | CMS | Sanity | 6.24.1 |
 | Database | Supabase | 2.49.1 |
-| Analytics | PostHog, Meta Pixel, Hyros, Vercel Analytics | - |
+| Analytics | PostHog, Meta Pixel, Hyros, Vercel Analytics, Vercel Speed Insights | - |
 | Phone Input | intl-tel-input | 17.0.8 |
 | Video | Wistia | - |
 | Booking | iClosed | - |
@@ -39,7 +39,7 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Leads �
 ```
 src/
 ├ main.tsx                    # Boot: prefetch → analytics → mount
-├ App.tsx                     # RouterProvider + Vercel Analytics (lazy)
+├ App.tsx                     # RouterProvider + Vercel Analytics + Speed Insights (both lazy)
 ├ router.tsx                  # 3 layout groups, 11 routes (lazyPage helper)
 ├ config.ts                   # All API keys, URLs, webhooks
 │

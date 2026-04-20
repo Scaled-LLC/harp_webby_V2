@@ -33,6 +33,9 @@ export const config = {
     embedUrl: 'https://app.iclosed.io/embed',
   },
   dmQualifier: {
+    // Flip to `true` to show the yes/no qualifier question on /dm and combine its answer with the credit score via `relation`.
+    // When `false`: question UI is hidden, `qualifier_answer` is sent as null, and the DM gate uses credit score only.
+    questionEnabled: false,
     minScore: 620,
     relation: 'and' as 'and' | 'or',
   },

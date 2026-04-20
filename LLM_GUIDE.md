@@ -46,7 +46,7 @@ src/
 ├ components/
 │   ├ forms/
 │   │   ├ OptInForm.tsx       # Lead capture → Zapier + Supabase + PostHog + Meta
-│   │   ├ QualifierForm.tsx   # Qualifier + pre-submit credit check → dmWebhook + Supabase + PostHog + Meta → conditional redirect
+│   │   ├ QualifierForm.tsx   # Contact fields + pre-submit credit check → dmWebhook + Supabase + PostHog + Meta → conditional redirect. Yes/no qualifier question gated behind `config.dmQualifier.questionEnabled` (currently off).
 │   │   ├ PhoneField.tsx      # intl-tel-input wrapper
 │   │   ├ ConsentCheckboxes.tsx # Optional SMS consent
 │   │   └ FormFooter.tsx      # Shared legal links + SSL badge (used by both forms)
@@ -124,7 +124,7 @@ src/
 |------|------|--------|-------|
 | `/` | HomePage | WebinarLayout | Eager-loaded |
 | `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes) |
-| `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. Gate = `score >= config.dmQualifier.minScore` combined with qualifier="yes" via `config.dmQualifier.relation` (`'and'` or `'or'`) → IG DM, else → /watch (VSL funnel). |
+| `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. Gate = `score >= config.dmQualifier.minScore` → IG DM, else → /watch (VSL funnel). Yes/no qualifier question is currently disabled via `config.dmQualifier.questionEnabled`; when flipped back on, the gate combines score + answer="yes" via `config.dmQualifier.relation` (`'and'`\|`'or'`). |
 | `/confirmation` | ConfirmationPage | WebinarLayout | Lazy |
 | `/bridge` | BridgePage | VslLayout | Lazy |
 | `/training` | TrainingPage | VslLayout | Lazy |
@@ -203,7 +203,7 @@ config.metaPixel.pixelId
 config.hyros.{scriptUrl, ph}
 config.zapier.{webinarWebhook, vslWebhook, dmWebhook}
 config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
-config.dmQualifier.{minScore, relation}          # DM funnel gate: minScore (e.g. 700) combined with qualifier='yes' via relation ('and' | 'or')
+config.dmQualifier.{questionEnabled, minScore, relation}  # DM funnel gate. `questionEnabled` toggles the yes/no qualifier UI (currently false → score-only gate). When true, gate combines score + answer via `relation` ('and' | 'or').
 config.social.{youtube, instagram, tiktok}
 config.workspaceId                               # 88
 ```

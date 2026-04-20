@@ -13,6 +13,9 @@ import { config } from '@/config'
 
 const log = createLogger('QualifierForm')
 
+// Toggle lives in `config.dmQualifier.questionEnabled`.
+const QUALIFIER_ENABLED = config.dmQualifier.questionEnabled
+
 const QUALIFIER_QUESTION =
   'Are you ready to install the exact systems that agency owners are using to go from stuck at $5K to $10K a month to consistently hitting $30K to $50K months... without working more hours or chasing referrals?'
 
@@ -171,7 +174,7 @@ export function QualifierForm() {
     const score = typeof creditCheckResult.current?.score === 'number' ? (creditCheckResult.current.score as number) : 0
     const scorePass = score >= config.dmQualifier.minScore
     const answerPass = qualifierAnswer === 'yes'
-    const qualifies = config.dmQualifier.relation === 'or' ? scorePass || answerPass : scorePass && answerPass
+    const qualifies = QUALIFIER_ENABLED ? (config.dmQualifier.relation === 'or' ? scorePass || answerPass : scorePass && answerPass) : scorePass
     if (qualifies) {
       window.location.href = HIGH_SCORE_REDIRECT
     } else {
@@ -238,28 +241,30 @@ export function QualifierForm() {
 
       <PhoneField onPhoneReady={handlePhoneReady} onPhoneBlur={tryPreSubmit} />
 
-      {/* Qualifier question */}
-      <div>
-        <p className='text-sm font-semibold text-slate-300 mb-3'>{QUALIFIER_QUESTION}</p>
-        <div className='flex gap-3'>
-          <label
-            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border cursor-pointer transition-all text-sm font-bold ${
-              qualifierAnswer === 'yes' ? 'bg-primary/15 border-primary text-primary' : 'bg-zinc-800/80 border-zinc-600/60 text-zinc-400 hover:border-zinc-500'
-            }`}
-          >
-            <input type='radio' name='qualifier' value='yes' required className='sr-only' onChange={() => setQualifierAnswer('yes')} />
-            Yes
-          </label>
-          <label
-            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border cursor-pointer transition-all text-sm font-bold ${
-              qualifierAnswer === 'no' ? 'bg-primary/15 border-primary text-primary' : 'bg-zinc-800/80 border-zinc-600/60 text-zinc-400 hover:border-zinc-500'
-            }`}
-          >
-            <input type='radio' name='qualifier' value='no' required className='sr-only' onChange={() => setQualifierAnswer('no')} />
-            No
-          </label>
+      {/* Qualifier question — toggled via QUALIFIER_ENABLED at top of file */}
+      {QUALIFIER_ENABLED && (
+        <div>
+          <p className='text-sm font-semibold text-slate-300 mb-3'>{QUALIFIER_QUESTION}</p>
+          <div className='flex gap-3'>
+            <label
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border cursor-pointer transition-all text-sm font-bold ${
+                qualifierAnswer === 'yes' ? 'bg-primary/15 border-primary text-primary' : 'bg-zinc-800/80 border-zinc-600/60 text-zinc-400 hover:border-zinc-500'
+              }`}
+            >
+              <input type='radio' name='qualifier' value='yes' required className='sr-only' onChange={() => setQualifierAnswer('yes')} />
+              Yes
+            </label>
+            <label
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border cursor-pointer transition-all text-sm font-bold ${
+                qualifierAnswer === 'no' ? 'bg-primary/15 border-primary text-primary' : 'bg-zinc-800/80 border-zinc-600/60 text-zinc-400 hover:border-zinc-500'
+              }`}
+            >
+              <input type='radio' name='qualifier' value='no' required className='sr-only' onChange={() => setQualifierAnswer('no')} />
+              No
+            </label>
+          </div>
         </div>
-      </div>
+      )}
 
       <p className='text-[11px] text-zinc-400 leading-relaxed'>
         By submitting, you agree to receive automated transactional and promotional SMS messages with varying frequency from Harp Media Company. Text and data

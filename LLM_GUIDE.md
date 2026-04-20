@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-16
+> **Last updated:** 2026-04-20
 
 ---
 
@@ -40,7 +40,7 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Leads �
 src/
 ├ main.tsx                    # Boot: prefetch → analytics → mount
 ├ App.tsx                     # RouterProvider + Vercel Analytics + Speed Insights (both lazy)
-├ router.tsx                  # 3 layout groups, 11 routes (lazyPage helper)
+├ router.tsx                  # 3 layout groups, 13 routes (lazyPage helper)
 ├ config.ts                   # All API keys, URLs, webhooks
 │
 ├ components/
@@ -69,7 +69,7 @@ src/
 │       ├ IClosedWidget.tsx   # Booking calendar (MutationObserver resize)
 │       ├ TestimonialGrid.tsx # Text testimonials + CTA card
 │       ├ LiquidGlassProofGallery.tsx # Masonry proof wall + lightbox
-│       └ VideoTestimonialGrid.tsx    # 3 Wistia interview embeds
+│       └ VideoTestimonialGrid.tsx    # 12 named client testimonial Wistia videos; IntersectionObserver lazy-render; title shown per card. Shared by WatchPage + ConfirmationPage.
 │
 ├ pages/
 │   ├ webinar/{HomePage,QualifierPage,ConfirmationPage}.tsx
@@ -87,7 +87,7 @@ src/
 │
 ├ data/
 │   ├ homePageData.tsx        # Benefits, testimonials, bonuses arrays
-│   ├ testimonials.ts         # Text/video testimonials, proof images, wall order
+│   ├ testimonials.ts         # textTestimonials, videoTestimonials { id, name, title }[], proofImages, proofImagesWallOrder
 │   └ proofScreenshots.ts     # WebP filenames for public/screenshot assets Harp/
 │
 ├ utils/
@@ -125,6 +125,7 @@ src/
 | `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes) |
 | `/dm` | QualifierPage | SimpleHarpLayout | Pre-submit credit check. score >= 700 + "yes" → IG DM, else → /watch |
 | `/confirmation` | ConfirmationPage | WebinarLayout | Lazy |
+| `/bridge` | BridgePage | VslLayout | Lazy |
 | `/training` | TrainingPage | VslLayout | Lazy |
 | `/watch` | WatchPage | VslLayout | Lazy |
 | `/apply` | ApplyPage | VslLayout | Lazy |

@@ -53,7 +53,7 @@ export const router = createBrowserRouter([
       { path: 'watch', ...lazyPage(() => import('@/pages/vsl/WatchPage'), 'WatchPage') },
       { path: 'apply', ...lazyPage(() => import('@/pages/vsl/ApplyPage'), 'ApplyPage') },
       { path: 'call-confirmed', ...lazyPage(() => import('@/pages/vsl/CallConfirmedPage'), 'CallConfirmedPage') },
-      { path: 'bridge', ...lazyPage(() => import('@/pages/BridgePage'), 'BridgePage') },
+      // { path: 'bridge', ...lazyPage(() => import('@/pages/BridgePage'), 'BridgePage') },
     ],
   },
 ])

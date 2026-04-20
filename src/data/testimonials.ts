@@ -45,9 +45,18 @@ export const textTestimonials = [
 ]
 
 export const videoTestimonials = [
-  { id: '07glrx95lp', name: 'testimonial-interview-1' },
-  { id: 'uflp867pdl', name: 'testimonial-interview-2' },
-  { id: 'i7dwts84ut', name: 'testimonial-interview-3' },
+  { id: 'wum4kuzexz', name: 'testimonial-ben',      title: 'How Ben Went From $8K-$10K/Month to Over $70K in a Single Month in 6 Months' },
+  { id: 'gxhgnl9c5l', name: 'testimonial-branden',  title: 'How Branden Went From $2,800/Month Freelancing to $10K+ Months in Under 3 Months' },
+  { id: 'rencuq3lmi', name: 'testimonial-christian', title: 'How Christian Closed a $38K Paid-in-Full Deal and Did $58K in His First Month' },
+  { id: '8xq8fuxbsw', name: 'testimonial-cooper',   title: 'How Cooper Went From Random $2K Freelance Gigs to Building a Full Retainer Agency in 12 Months' },
+  { id: 'alt7dyy593', name: 'testimonial-davis',    title: 'How Davis Went From Zero Systems to 4 New Retainer Clients Totaling $13K/Month in Recurring Revenue' },
+  { id: 'xrn1tn8l9t', name: 'testimonial-elijah',   title: 'How Elijah Went From $8K/Month to $20K+/Month in Retainer Clients in 3 Months' },
+  { id: 'pdvd9qqzro', name: 'testimonial-erik',     title: 'How Erik Closed 3 Retainer Deals Worth $7K/Month on Annual Contracts Within Weeks of Executing' },
+  { id: 'tnmib6b512', name: 'testimonial-isaac',    title: 'How Isaac Went From Grinding on Tiny Gigs With No Time Left to Landing Retainer Clients in Hawaii' },
+  { id: 'u5szyko3vg', name: 'testimonial-isaiah',   title: 'How Isaiah Went From Worship Pastor Making $5K/Month to $30K/Month + a $55K Deal in 4 Months' },
+  { id: 'y75qfsotss', name: 'testimonial-luke',     title: 'How Luke Went From Zero Experience to $15K in Deals in 3 Weeks — Then Sold His Business for $40K in Month One' },
+  { id: 'wbwy0wjcio', name: 'testimonial-michael',  title: 'How Michael Closed a $27K Paid-in-Full Deal 5 Days Into the Program With No Ads' },
+  { id: 'zqkxepyzob', name: 'testimonial-parker',   title: 'How Parker Went From Failed Startups and No Clients to Closing a $24K Paid-in-Full Deal' },
 ]
 
 export const proofImages = Array.from({ length: 10 }, (_, i) => `/assets/t${i + 1}.webp`)

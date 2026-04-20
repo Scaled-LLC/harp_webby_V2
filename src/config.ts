@@ -37,5 +37,12 @@ export const config = {
     instagram: 'https://www.instagram.com/alexharp/',
     tiktok: 'https://www.tiktok.com/@alex_harp',
   },
+  fanbasis: {
+    creatorId:    import.meta.env.VITE_FANBASIS_CREATOR_ID    ?? '',
+    productId:    import.meta.env.VITE_FANBASIS_PRODUCT_ID    ?? '',
+    amountCents:  Number(import.meta.env.VITE_FANBASIS_AMOUNT_CENTS  ?? 0),
+    checkoutType: import.meta.env.VITE_FANBASIS_CHECKOUT_TYPE ?? 'standard',
+    successUrl:   import.meta.env.VITE_FANBASIS_SUCCESS_URL   ?? '/bridge-confirmation',
+  },
   workspaceId: 88,
 } as const

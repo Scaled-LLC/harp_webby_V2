@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 import { LiquidGlassProofGallery } from '@/components/ui/LiquidGlassProofGallery'
@@ -6,6 +6,10 @@ import { Modal } from '@/components/ui/Modal'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
 import { useSanityPage } from '@/hooks/useSanityPage'
 import { openEmailProvider } from '@/utils/window'
+
+const VideoTestimonialGrid = lazy(() =>
+  import('@/components/ui/VideoTestimonialGrid').then(m => ({ default: m.VideoTestimonialGrid })),
+)
 
 const TYPEFORM_ID = '01KKJDGT595J1XNJB6T4198GNK'
 
@@ -116,11 +120,6 @@ const testimonials = [
 const ADDEVENT_ID = 'y3lyq8w28fgb'
 const ADDEVENT_URL = `https://www.addevent.com/event/${ADDEVENT_ID}`
 
-const interviewVideoKeys = [
-  { key: 'interview1Id' as const, name: 'interview-1' },
-  { key: 'interview2Id' as const, name: 'interview-2' },
-  { key: 'interview3Id' as const, name: 'interview-3' },
-]
 
 export function ConfirmationPage() {
   const webinar = useWebinarDate()
@@ -528,21 +527,9 @@ export function ConfirmationPage() {
       </section>
 
       {/* ── Video Testimonials ── */}
-      <section className='py-12 sm:py-16 reveal'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
-          <h2 className='text-2xl sm:text-4xl font-black text-white mb-2'>
-            Check out these agency owner <span className='text-gradient'>interviews...</span>
-          </h2>
-          <p className='text-zinc-400 mb-6 font-light'>Real agency owners sharing their results with The Harp Media Method.</p>
-          <div className='grid md:grid-cols-3 gap-5'>
-            {interviewVideoKeys.map(v => (
-              <div key={v.key} className='embed-shell'>
-                <WistiaPlayer mediaId={videos[v.key]} name={v.name} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <VideoTestimonialGrid />
+      </Suspense>
 
       {/* ── Screenshot Proof Wall ── */}
       <section className='py-12 sm:py-16 bg-black/20 relative'>

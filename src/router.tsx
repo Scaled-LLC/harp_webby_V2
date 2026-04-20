@@ -1,9 +1,11 @@
 import { createBrowserRouter } from 'react-router'
+import type { ComponentType } from 'react'
 import { WebinarLayout } from '@/components/layout/WebinarLayout'
 import { HomePage } from '@/pages/webinar/HomePage'
 
 // Lazy-load every page except the landing page (HomePage) to reduce initial bundle
-const lazyPage = (loader: () => Promise<{ [key: string]: React.ComponentType }>, name: string) => ({
+type LazyModule = Record<string, ComponentType>
+const lazyPage = (loader: () => Promise<LazyModule>, name: string) => ({
   lazy: async () => {
     const mod = await loader()
     return { Component: mod[name] }
@@ -51,6 +53,7 @@ export const router = createBrowserRouter([
       { path: 'watch', ...lazyPage(() => import('@/pages/vsl/WatchPage'), 'WatchPage') },
       { path: 'apply', ...lazyPage(() => import('@/pages/vsl/ApplyPage'), 'ApplyPage') },
       { path: 'call-confirmed', ...lazyPage(() => import('@/pages/vsl/CallConfirmedPage'), 'CallConfirmedPage') },
+      { path: 'bridge', ...lazyPage(() => import('@/pages/BridgePage'), 'BridgePage') },
     ],
   },
 ])

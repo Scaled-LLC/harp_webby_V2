@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-19
+> **Last updated:** 2026-04-20
 
 ---
 
@@ -124,7 +124,7 @@ src/
 |------|------|--------|-------|
 | `/` | HomePage | WebinarLayout | Eager-loaded |
 | `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes) |
-| `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. score >= 700 + "yes" → IG DM, else → /watch (VSL funnel). |
+| `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. Gate = `score >= config.dmQualifier.minScore` combined with qualifier="yes" via `config.dmQualifier.relation` (`'and'` or `'or'`) → IG DM, else → /watch (VSL funnel). |
 | `/confirmation` | ConfirmationPage | WebinarLayout | Lazy |
 | `/bridge` | BridgePage | VslLayout | Lazy |
 | `/training` | TrainingPage | VslLayout | Lazy |
@@ -203,6 +203,7 @@ config.metaPixel.pixelId
 config.hyros.{scriptUrl, ph}
 config.zapier.{webinarWebhook, vslWebhook, dmWebhook}
 config.iclosed.{harpBookingUrl, widgetScript, embedUrl}
+config.dmQualifier.{minScore, relation}          # DM funnel gate: minScore (e.g. 700) combined with qualifier='yes' via relation ('and' | 'or')
 config.social.{youtube, instagram, tiktok}
 config.workspaceId                               # 88
 ```

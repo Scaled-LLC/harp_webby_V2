@@ -167,9 +167,12 @@ export function QualifierForm() {
     }
     log.debug('submit_all_settled', { variant: 'dm-qualifier', qualifierAnswer })
 
-    // score >= 700 + answered "yes" → Instagram DM, else → /watch
+    // Qualification gate → Instagram DM, else → /watch. Threshold + relation from config.dmQualifier.
     const score = typeof creditCheckResult.current?.score === 'number' ? (creditCheckResult.current.score as number) : 0
-    if (score >= 700 && qualifierAnswer === 'yes') {
+    const scorePass = score >= config.dmQualifier.minScore
+    const answerPass = qualifierAnswer === 'yes'
+    const qualifies = config.dmQualifier.relation === 'or' ? scorePass || answerPass : scorePass && answerPass
+    if (qualifies) {
       window.location.href = HIGH_SCORE_REDIRECT
     } else {
       navigate('/watch' + buildPersistedSearch())

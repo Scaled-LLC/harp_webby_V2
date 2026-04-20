@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
       const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
       return { Component: SimpleHarpLayout }
     },
-    children: [{ path: 'dm', ...lazyPage(() => import('@/pages/webinar/QualifierPage'), 'QualifierPage') }],
+    children: [{ path: 'dm', ...lazyPage(() => import('@/pages/dm-qualifier/QualifierPage'), 'QualifierPage') }],
   },
   {
     lazy: async () => {

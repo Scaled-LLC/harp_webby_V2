@@ -2,7 +2,7 @@ import { QualifierForm } from '@/components/forms/QualifierForm'
 import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 
 export function QualifierPage() {
-  useFunnelPageTracking('dm')
+  useFunnelPageTracking('dm-qualifier')
 
   return (
     <section className='min-h-[60vh] flex items-center justify-center py-12 sm:py-20'>

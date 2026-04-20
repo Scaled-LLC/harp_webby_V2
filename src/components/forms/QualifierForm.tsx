@@ -93,7 +93,7 @@ export function QualifierForm() {
     if (!phoneIsValid.current()) return
 
     setSubmitting(true)
-    log.debug('submit_start', { variant: 'qualifier', dmWebhook: config.zapier.dmWebhook })
+    log.debug('submit_start', { variant: 'dm-qualifier', dmWebhook: config.zapier.dmWebhook })
 
     const phone = phoneGetNumber.current()
     const fn = firstName.trim()
@@ -136,10 +136,10 @@ export function QualifierForm() {
 
     const zapierPromise = sendToZapier(config.zapier.dmWebhook, payload)
       .then(() => {
-        log.debug('zapier_resolved', { variant: 'qualifier' })
+        log.debug('zapier_resolved', { variant: 'dm-qualifier' })
       })
       .catch(err => {
-        log.error('zapier_rejected', { variant: 'qualifier', error: String(err) })
+        log.error('zapier_rejected', { variant: 'dm-qualifier', error: String(err) })
       })
 
     const supabasePromise = insertOptIn({
@@ -149,23 +149,23 @@ export function QualifierForm() {
       urlParams: null,
     })
       .then(res => {
-        log.debug('supabase_resolved', { variant: 'qualifier', result: res })
+        log.debug('supabase_resolved', { variant: 'dm-qualifier', result: res })
       })
       .catch(err => {
-        log.error('supabase_rejected', { variant: 'qualifier', error: String(err) })
+        log.error('supabase_rejected', { variant: 'dm-qualifier', error: String(err) })
       })
 
-    trackOptIn('webinar', payload)
-    trackFormSubmit('qualifier', payload)
-    trackMetaEvent('Lead', { content_name: 'qualifier' })
-    log.debug('analytics_queued', { variant: 'qualifier' })
+    trackOptIn('dm-qualifier', payload)
+    trackFormSubmit('dm-qualifier', payload)
+    trackMetaEvent('Lead', { content_name: 'dm-qualifier' })
+    log.debug('analytics_queued', { variant: 'dm-qualifier' })
 
     try {
       await Promise.all([creditCheckPromise.current, zapierPromise, supabasePromise, flushPostHog()])
     } catch (err) {
-      log.error('submit_error', { variant: 'qualifier', error: String(err) })
+      log.error('submit_error', { variant: 'dm-qualifier', error: String(err) })
     }
-    log.debug('submit_all_settled', { variant: 'qualifier', qualifierAnswer })
+    log.debug('submit_all_settled', { variant: 'dm-qualifier', qualifierAnswer })
 
     // score >= 700 + answered "yes" → Instagram DM, else → /watch
     const score = typeof creditCheckResult.current?.score === 'number' ? (creditCheckResult.current.score as number) : 0

@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-20
+> **Last updated:** 2026-04-19
 
 ---
 
@@ -72,7 +72,8 @@ src/
 │       └ VideoTestimonialGrid.tsx    # 12 named client testimonial Wistia videos; IntersectionObserver lazy-render; title shown per card. Shared by WatchPage + ConfirmationPage.
 │
 ├ pages/
-│   ├ webinar/{HomePage,QualifierPage,ConfirmationPage}.tsx
+│   ├ webinar/{HomePage,ConfirmationPage}.tsx
+│   ├ dm-qualifier/QualifierPage.tsx            # Standalone DM-funnel qualifier (credit-check gated)
 │   ├ vsl/{TrainingPage,WatchPage,ApplyPage,CallConfirmedPage}.tsx
 │   └ {ContactPage,PrivacyPolicyPage,RefundPolicyPage,TermsPage}.tsx
 │
@@ -123,7 +124,7 @@ src/
 |------|------|--------|-------|
 | `/` | HomePage | WebinarLayout | Eager-loaded |
 | `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes) |
-| `/dm` | QualifierPage | SimpleHarpLayout | Pre-submit credit check. score >= 700 + "yes" → IG DM, else → /watch |
+| `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. score >= 700 + "yes" → IG DM, else → /watch (VSL funnel). |
 | `/confirmation` | ConfirmationPage | WebinarLayout | Lazy |
 | `/bridge` | BridgePage | VslLayout | Lazy |
 | `/training` | TrainingPage | VslLayout | Lazy |
@@ -132,7 +133,7 @@ src/
 | `/call-confirmed` | CallConfirmedPage | VslLayout | Lazy |
 | `/contact`, `/privacy-policy`, `/refund-policy`, `/terms` | Legal pages | SimpleHarpLayout | Lazy |
 
-**Funnel flows:** Webinar: `/` → `/confirmation`. VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`.
+**Funnel flows:** Webinar: `/` → `/confirmation`. VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`. DM-qualifier: `/dm` → IG DM **or** `/watch` (feeds VSL funnel).
 
 ---
 

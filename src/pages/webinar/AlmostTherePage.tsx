@@ -2,17 +2,14 @@ import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { useFunnelPageTracking } from '@/hooks/useFunnelPageTracking'
 import { useWebinarDate } from '@/hooks/useWebinarDate'
-import { useSanityPage } from '@/hooks/useSanityPage'
 import { buildPersistedSearch } from '@/hooks/useUtmParams'
 import { UtmLink } from '@/components/ui/UtmLink'
-import { WistiaPlayer } from '@/components/ui/WistiaPlayer'
 
 const FANBASIS_EMBED_ORIGIN = 'https://scaled-srv01.vercel.app'
 const FANBASIS_EMBED_PATH = '/api/fanbasis-embed/88'
 
 export function AlmostTherePage() {
   const webinar = useWebinarDate()
-  const videos = useSanityPage('videoLibrary')
   const navigate = useNavigate()
   useFunnelPageTracking('webinar')
 
@@ -86,17 +83,12 @@ export function AlmostTherePage() {
           </p>
 
           {/* Subtext */}
-          <p className='fade-in-up delay-3 text-center text-zinc-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10'>
+          <p className='fade-in-up delay-3 text-center text-zinc-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto'>
             <span className='underline underline-offset-4 decoration-primary/60'>Before {webinar.dayOfWeek}</span>, you need to know exactly what's holding your agency back.
             <br className='hidden sm:block' />
             <span className='sm:hidden'> </span>
             Not a guess. Not generic advice. <span className='text-white font-bold'>YOUR</span> specific bottleneck.
           </p>
-
-          {/* Video embed */}
-          <div className='fade-in-up delay-4 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60 max-w-4xl mx-auto'>
-            <WistiaPlayer mediaId={videos.harpConfirmationVideoId} name='almost-there-video' />
-          </div>
         </div>
       </section>
 

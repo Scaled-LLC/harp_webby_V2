@@ -33,7 +33,7 @@ export function WebinarLayout({ consentMode = 'checkboxes' as 'checkboxes' | 'te
         <div className='h-1 w-full bg-primary rounded-t-xl absolute top-0 left-0' />
         <h2 className='text-2xl font-black text-center mt-3 mb-1'>Secure Your Spot</h2>
         <p className='text-primary text-sm font-bold text-center mb-7'>{webinar.fullLabel}</p>
-        <OptInForm variant='webinar' webhookUrl={config.zapier.webinarWebhook} redirectPath='/almost-there' consentMode={consentMode} />
+        <OptInForm variant='webinar' webhookUrl={config.zapier.webinarWebhook} redirectPath='/confirmation' consentMode={consentMode} />
       </Modal>
     </div>
   )

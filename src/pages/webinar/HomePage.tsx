@@ -98,7 +98,7 @@ export function HomePage() {
               <h2 className='text-2xl font-black text-white text-center mb-1'>Secure Your Spot</h2>
               <p className='text-primary text-sm font-bold text-center mb-6'>{webinar.fullLabel}</p>
 
-              <OptInForm variant='webinar' webhookUrl={config.zapier.webinarWebhook} redirectPath='/almost-there' consentMode={consentMode} />
+              <OptInForm variant='webinar' webhookUrl={config.zapier.webinarWebhook} redirectPath='/confirmation' consentMode={consentMode} />
 
               {/* Trust row */}
               <div className='mt-5 flex items-center justify-center gap-5 text-[11px] text-zinc-500 font-medium'>

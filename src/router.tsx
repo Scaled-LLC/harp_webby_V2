@@ -17,6 +17,7 @@ export const router = createBrowserRouter([
     element: <WebinarLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'almost-there', ...lazyPage(() => import('@/pages/webinar/AlmostTherePage'), 'AlmostTherePage') },
       { path: 'confirmation', ...lazyPage(() => import('@/pages/webinar/ConfirmationPage'), 'ConfirmationPage') },
     ],
   },

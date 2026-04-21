@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-21
+> **Last updated:** 2026-04-21 (added § 14 Production Infrastructure + sitemap build)
 
 ---
 
@@ -114,6 +114,9 @@ src/
 │
 └ styles/
     └ global.css              # Theme vars, animations, utility classes
+
+scripts/
+└ generate-sitemap.ts         # Post-build: writes dist/sitemap.xml + dist/robots.txt. Route list hardcoded — keep in sync with router.tsx (see § 13, § 14).
 ```
 
 ---
@@ -269,3 +272,63 @@ Key classes: `text-gradient`, `reveal`, `btn-glow`, `cta-btn`, `card-hover`, `be
 4. Add GROQ fields to `sanity/queries.ts`
 5. Add defaults in `sanity/prefetch.ts`
 6. Add Sanity schema in `sanity/schemas/` + register in `index.ts`
+7. **Add the path to `scripts/generate-sitemap.ts`** so it's included in `sitemap.xml` (uptime pinger consumes this — forgetting this step means the new route isn't monitored)
+
+---
+
+## 14. Production Infrastructure
+
+**Do not touch these without confirming with the user first.** If the live site 404s on every route, the cause is almost always here — **not** in the code.
+
+### Hosting (Vercel)
+
+| | |
+|---|---|
+| Project | `harp-webby` |
+| Project ID | `prj_SLWaYGWhRKshiHM26o9THoL94NQs` |
+| Team | Scaled LLC (`team_HrDPMYM5E8Ub7AJwj0QP3xxB`, slug `scaled-llc-org`) |
+| Framework | Vite |
+| Production branch | `main` (auto-deploy on push) |
+| Output | static SPA — SPA rewrite in `vercel.json` routes all paths to `/index.html` |
+
+Default Vercel URLs (always attached, always live):
+- `harp-webby-beta.vercel.app`
+- `harp-webby-scaled-llc-org.vercel.app`
+- `harp-webby-git-main-scaled-llc-org.vercel.app` (main branch alias — may be SSO-gated)
+
+### Production domain
+
+| | |
+|---|---|
+| Apex | `harpmediamethod.com` |
+| WWW | `www.harpmediamethod.com` |
+| Registrar | Cloudflare |
+| DNS host | Cloudflare (nameservers: `braden.ns.cloudflare.com`, `love.ns.cloudflare.com`) |
+
+**Required DNS records (Cloudflare):**
+- `@` → A `76.76.21.21` (Vercel)
+- `www` → CNAME `cname.vercel-dns.com`
+- Cloudflare proxy: **off** (grey cloud) — Vercel handles TLS
+
+**Required Vercel domain attachments:** both `harpmediamethod.com` and `www.harpmediamethod.com` must be listed in `harp-webby` → Settings → Domains.
+
+### Triage: "site is down" / "every route 404s"
+
+Work the list in order — first one that's broken is the cause:
+
+1. **DNS resolves?** `dig harpmediamethod.com +short` should return `76.76.21.21`. If empty → Cloudflare DNS records were removed. Check **Cloudflare → zone → Audit Log** for who/when.
+2. **Domain attached to Vercel project?** Check `harp-webby` → Settings → Domains. Check **Vercel team Activity Log** for "Domain Removed" events.
+3. **Latest deployment is `READY`?** If `ERROR`, check build logs — could be a TS failure from `tsc -b`.
+4. **Deployments serve routes?** Hit `https://harp-webby-beta.vercel.app/watch` (or any route). 200 = Vercel/SPA fine, problem is upstream (1 or 2). Non-200 = code regression.
+5. **`vercel.json` still has the SPA rewrite?** `{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}` — without this, every non-root path 404s.
+
+**Never "fix" this by force-deploying, rolling back, or editing `vercel.json` without first confirming which of the 5 above is actually broken.** The code is rarely the problem.
+
+### Sitemap + uptime monitoring
+
+Every production build writes `dist/sitemap.xml` + `dist/robots.txt` via `scripts/generate-sitemap.ts` (wired into `package.json` `build`). The sitemap is the canonical list of live routes — **any uptime pinger / smoke test should fetch `/sitemap.xml` and GET every `<loc>`**; a non-200 on any of them means the deploy is broken.
+
+- **Route list source:** `scripts/generate-sitemap.ts` — hardcoded array (kept manually in sync with `router.tsx`; see § 13 step 7).
+- **Base URL:** defaults to `https://harpmediamethod.com`, override with `SITE_URL` env var.
+- **Served at:** `/sitemap.xml` and `/robots.txt` on the deployed origin. Vercel serves static files from the build output before applying rewrites, so these bypass the SPA `(.*) → /index.html` rule automatically.
+- **If sitemap is missing after deploy:** the build step didn't run — check that `package.json` `build` still ends with `bun scripts/generate-sitemap.ts`.

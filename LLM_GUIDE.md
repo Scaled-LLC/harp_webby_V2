@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-21 (staged `/almost-there` — HomePage now redirects straight to `/confirmation`; OTO page kept live but out of funnel)
+> **Last updated:** 2026-04-22 (re-inserted `/almost-there` OTO page into webinar funnel — HomePage opt-in now routes to `/almost-there`, which then routes to `/confirmation` via "No Thank You" link or Fanbasis checkout success)
 
 ---
 
@@ -125,10 +125,10 @@ scripts/
 
 | Path | Page | Layout | Notes |
 |------|------|--------|-------|
-| `/` | HomePage | WebinarLayout | Eager-loaded. Opt-in redirects to `/confirmation`. |
-| `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes). Opt-in redirects to `/confirmation`. |
+| `/` | HomePage | WebinarLayout | Eager-loaded. Opt-in redirects to `/almost-there`. |
+| `/b` | HomePage | WebinarLayout | `consentMode='text'` (single consent paragraph, no checkboxes). Opt-in redirects to `/almost-there`. |
 | `/dm` | QualifierPage | SimpleHarpLayout | **`dm-qualifier` funnel.** Pre-submit credit check. Gate = `score >= config.dmQualifier.minScore` → IG DM, else → /watch (VSL funnel). Yes/no qualifier question is currently disabled via `config.dmQualifier.questionEnabled`; when flipped back on, the gate combines score + answer="yes" via `config.dmQualifier.relation` (`'and'`\|`'or'`). |
-| `/almost-there` | AlmostTherePage | WebinarLayout | Lazy. **Staged in production — live at the route but NOT in the funnel flow.** The webinar opt-in now routes straight to `/confirmation`; nothing currently links here from the main funnel. **OTO upsell** ($27 Bottleneck Analysis + 3 Pitch Decks). Hero = gold gradient headline + `cta-btn`-filled "Almost There" progress bar (~55%) + OTO headline ($97 anchor → $27) + "Before {dayOfWeek}..." subtext emphasizing personalized bottleneck diagnosis (video removed 2026-04-21). "Here's What You're Getting" section: 3-card grid (Bottleneck Analysis / 3 Done-For-You Pitch Deck Templates / Pre-Training Clarity) → centered pricing card below grid ($27, YES CTA `href='#checkout'` scrolls to iframe) → prominent gold `cta-btn` "NO THANK YOU" button (routes to `/confirmation` via `<UtmLink>`). Embeds Fanbasis checkout iframe (`scaled-srv01.vercel.app/api/fanbasis-embed/88`, height 800px) with persisted URL params appended via `buildPersistedSearch()`. Listens for `postMessage({type:'fanbasis:success'})` from the iframe origin → `navigate('/confirmation')` with params preserved. Copy hardcoded (not Sanity-backed). |
+| `/almost-there` | AlmostTherePage | WebinarLayout | Lazy. **In the funnel flow** — webinar opt-in redirects here; exits to `/confirmation` via "No Thank You" link or Fanbasis checkout success. **OTO upsell** ($27 Bottleneck Analysis + 3 Pitch Decks). Hero = gold gradient headline + `cta-btn`-filled "Almost There" progress bar (~55%) + OTO headline ($97 anchor → $27) + "Before {dayOfWeek}..." subtext emphasizing personalized bottleneck diagnosis (video removed 2026-04-21). "Here's What You're Getting" section: 3-card grid (Bottleneck Analysis / 3 Done-For-You Pitch Deck Templates / Pre-Training Clarity) → centered pricing card below grid ($27, YES CTA `href='#checkout'` scrolls to iframe) → prominent gold `cta-btn` "NO THANK YOU" button (routes to `/confirmation` via `<UtmLink>`). Embeds Fanbasis checkout iframe (`scaled-srv01.vercel.app/api/fanbasis-embed/88`, height 800px) with persisted URL params appended via `buildPersistedSearch()`. Listens for `postMessage({type:'fanbasis:success'})` from the iframe origin → `navigate('/confirmation')` with params preserved. Copy hardcoded (not Sanity-backed). |
 | `/confirmation` | ConfirmationPage | WebinarLayout | Lazy |
 | `/bridge` | BridgePage | VslLayout | Lazy |
 | `/training` | TrainingPage | VslLayout | Lazy |
@@ -137,7 +137,7 @@ scripts/
 | `/call-confirmed` | CallConfirmedPage | VslLayout | Lazy |
 | `/contact`, `/privacy-policy`, `/refund-policy`, `/terms` | Legal pages | SimpleHarpLayout | Lazy |
 
-**Funnel flows:** Webinar: `/` (or `/b`) → `/confirmation` (opt-in now skips the OTO — `/almost-there` is staged live but out of the flow). VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`. DM-qualifier: `/dm` → IG DM **or** `/watch` (feeds VSL funnel).
+**Funnel flows:** Webinar: `/` (or `/b`) → `/almost-there` → `/confirmation`. VSL: `/training` → `/watch` → `/apply` → `/call-confirmed`. DM-qualifier: `/dm` → IG DM **or** `/watch` (feeds VSL funnel).
 
 ---
 

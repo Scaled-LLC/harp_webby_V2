@@ -26,7 +26,7 @@ export function TrainingPage() {
           <div className='text-center space-y-4 sm:space-y-5'>
             <p className='fade-in-up inline-flex items-center gap-2 bg-primary/10 border border-primary/25 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest text-primary'>
               <span className='size-2 rounded-full bg-primary' />
-              Free Training Reveals...
+              {page.eyebrow}
             </p>
             <h1 className='fade-in-up delay-1 text-3xl sm:text-5xl font-black leading-tight'>
               {page.headline} <span className='text-gradient'>{page.headlineHighlight}</span>
@@ -57,7 +57,7 @@ export function TrainingPage() {
               onClick={open}
               className='btn-glow cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black uppercase tracking-wider text-sm'
             >
-              Watch The Free Training Now
+              {page.ctaButtonText}
               <span className='material-symbols-outlined text-[18px]'>arrow_forward</span>
             </button>
           </div>
@@ -68,13 +68,13 @@ export function TrainingPage() {
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
         <div className='h-1 w-full bg-primary rounded-t-xl absolute top-0 left-0' />
-        <h2 className='text-2xl font-black text-center mt-3 mb-1'>Get Instant Access</h2>
-        <p className='text-primary text-sm font-semibold text-center mb-6'>Watch the free training now</p>
+        <h2 className='text-2xl font-black text-center mt-3 mb-1'>{page.modalTitle}</h2>
+        <p className='text-primary text-sm font-semibold text-center mb-6'>{page.modalSubtext}</p>
         <OptInForm
           variant='vsl-training'
           webhookUrl={config.zapier.vslWebhook}
           redirectPath='/watch'
-          buttonText='Watch The Free Training Now'
+          buttonText={page.ctaButtonText}
           consentVariant='harp'
         />
       </Modal>

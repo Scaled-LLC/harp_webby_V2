@@ -1,6 +1,6 @@
 # Harp Webby - LLM Guide
 
-> **Last updated:** 2026-04-21 (staged `/almost-there` — HomePage now redirects straight to `/confirmation`; OTO page kept live but out of funnel)
+> **Last updated:** 2026-04-21 (wired all substantive marketing copy to Sanity + enabled Presentation Tool visual editing on prod)
 
 ---
 
@@ -22,7 +22,8 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Leads �
 | Runtime/PM | Bun | - |
 | Routing | React Router | 7.1.1 |
 | Styling | Tailwind CSS | 4.1.3 |
-| CMS | Sanity | 6.24.1 |
+| CMS | Sanity (+ Presentation Tool) | 6.24.1 |
+| Visual editing | @sanity/visual-editing | 5.3.4 |
 | Database | Supabase | 2.49.1 |
 | Analytics | PostHog, Meta Pixel, Hyros, Vercel Analytics, Vercel Speed Insights | - |
 | Phone Input | intl-tel-input | 17.0.8 |
@@ -40,7 +41,7 @@ React SPA marketing funnel for **Harp Media Method** (agency coaching). Leads �
 src/
 ├ main.tsx                    # Boot: prefetch → analytics → mount
 ├ App.tsx                     # RouterProvider + Vercel Analytics + Speed Insights (both lazy)
-├ router.tsx                  # 3 layout groups, 13 routes (lazyPage helper)
+├ router.tsx                  # RootLayout wrapping 4 layout groups, 13 routes (lazyPage helper)
 ├ config.ts                   # All API keys, URLs, webhooks
 │
 ├ components/
@@ -51,13 +52,14 @@ src/
 │   │   ├ ConsentCheckboxes.tsx # Optional SMS consent
 │   │   └ FormFooter.tsx      # Shared legal links + SSL badge (used by both forms)
 │   ├ layout/
-│   │   ├ WebinarLayout.tsx   # Announcement bar + header + footer + reg modal
+│   │   ├ RootLayout.tsx      # Top-level route wrapper. Lazy-loads `@sanity/visual-editing` inside the Studio iframe only.
+│   │   ├ WebinarLayout.tsx   # Announcement bar + header + footer + reg modal (reg modal title from `harpSiteLayout`)
 │   │   ├ SimpleHarpLayout.tsx # Minimal layout for legal pages
 │   │   ├ VslLayout.tsx       # No-chrome flex-col + scroll reveal
-│   │   ├ VslFooter.tsx       # Shared VSL footer (compact? prop)
-│   │   ├ HarpHeader.tsx      # Sticky header: logo, countdown, CTA
-│   │   ├ HarpFooter.tsx      # Footer: social, legal, disclaimer
-│   │   └ AnnouncementBar.tsx # Top banner from Sanity
+│   │   ├ VslFooter.tsx       # Shared VSL footer — `compact?` prop swaps disclaimer. All copy from `harpSiteLayout`.
+│   │   ├ HarpHeader.tsx      # Sticky header: logo, countdown, CTA. Labels from `harpSiteLayout`.
+│   │   ├ HarpFooter.tsx      # Footer: social, legal, disclaimer, copyright — all from `harpSiteLayout`.
+│   │   └ AnnouncementBar.tsx # Top banner from `harpHomePage.announcementBar*`
 │   ├ icons/
 │   │   └ BenefitIcons.tsx    # 6 SVG icons for benefits section
 │   └ ui/
@@ -87,13 +89,13 @@ src/
 │   └ useProofWallColumnCount.ts # 1/2/3 cols at 640/1280px
 │
 ├ data/
-│   ├ homePageData.tsx        # Benefits, testimonials, bonuses arrays
-│   ├ testimonials.ts         # textTestimonials, videoTestimonials { id, name, title }[], proofImages, proofImagesWallOrder
+│   ├ testimonials.ts         # videoTestimonials { id, name, title }[], proofImages, proofImagesWallOrder (home-page testimonials/bonuses/benefits moved to Sanity)
 │   └ proofScreenshots.ts     # WebP filenames for public/screenshot assets Harp/
 │
 ├ utils/
 │   ├ logger.ts               # createLogger(namespace) → debug/info/warn/error
 │   ├ formSubmit.ts           # sendToZapier(url, payload) — shared no-cors webhook
+│   ├ tokens.ts               # withTokens(text, { day }) — replaces {day} in Sanity copy with webinar day-of-week
 │   └ window.ts               # openEmailProvider(), openCalendarLink()
 │
 ├ analytics/
@@ -102,9 +104,9 @@ src/
 │   └ hyros.ts                # Script loader
 │
 ├ sanity/
-│   ├ client.ts               # Sanity client
-│   ├ prefetch.ts             # Boot-time fetch: cache + defaults + 3s timeout
-│   ├ queries.ts              # Single GROQ query for all singletons
+│   ├ client.ts               # Sanity client. Detects Studio iframe (`window.self !== window.top`) → stega + useCdn:false; otherwise stega off + CDN on.
+│   ├ prefetch.ts             # Boot-time fetch: cache + defaults + 3s timeout. Public path uses early inline fetch; iframe preview skips it to force stega-encoded reads.
+│   ├ queries.ts              # Single GROQ query for all singletons. Must stay in sync with the inline fetch in `index.html`.
 │   └ types.ts                # SanityPageMap + CMS type interfaces
 │
 ├ supabase/
@@ -186,7 +188,8 @@ Boot-time prefetch via `index.html` inline script → `fetchAllContent()` (800ms
 | Pattern | Detail |
 |---------|--------|
 | **URL param persistence** | ALL search params (UTMs, fbclid, gclid) persisted in sessionStorage. Use `<UtmLink>` for links, `buildPersistedSearch()` for `navigate()`. Never use bare `<Link>` or `<a>`. |
-| **CMS + defaults** | `useSanityPage()` — no loading states needed. Prefetched with fallbacks. |
+| **CMS + defaults** | `useSanityPage()` — no loading states needed. Prefetched with fallbacks. Every field has a default in `prefetch.ts` so the site renders correctly even if the Sanity doc is empty. |
+| **Token replacement** | `{day}` in Sanity strings → webinar day-of-week via `withTokens(text, { day: webinar.dayOfWeek })`. Editors write "Claim Your Spot for {day}" and the render substitutes at runtime. |
 | **Headline structure** | `headline` + `headlineHighlight` (gold `text-gradient`) + `headlineAfter` (optional) |
 | **Scroll reveal** | Add `reveal` class. `useRevealOnScroll()` in layouts handles IntersectionObserver. |
 | **CTA (mobile vs desktop)** | `<CtaButton>`: >=1024px opens modal, <1024px scrolls to `#registration-form` |
@@ -230,16 +233,78 @@ config.workspaceId                               # 88
 
 ## 10. Sanity CMS Types
 
-| Type | Key Fields |
-|------|-----------|
-| `harpHomePage` | headline, headlineHighlight, headlineAfter, subheadline, announcementBarText/MobileText |
-| `harpConfirmationPage` | headline, headlineHighlight, subheadline |
-| `harpTrainingPage` | headline, headlineHighlight, subheadline, subtext |
-| `harpWatchPage` | headline, headlineHighlight, headlineAfter, subheadline, ctaButtonText |
-| `harpApplyPage` | qualifierText, headline, headlineHighlight, headlineAfter, subheadline |
-| `harpCallConfirmedPage` | headline, headlineHighlight, subheadline |
+Every substantive marketing string on the site lives in Sanity. Hero copy, section headings, eyebrows, body paragraphs, CTA labels, benefits/bonuses/testimonials/FAQs arrays, instructor bio, footer disclaimers — all of it. Structural UI labels ("100% Free" trust badges, form field labels, small inline icon-button text) remain hardcoded on purpose.
+
+Canonical copy source: `src/sanity/prefetch.ts` DEFAULTS. Any field missing from a Sanity doc falls back to its default, so the site renders correctly before editors touch anything. Sanity overrides win on publish.
+
+| Singleton | Scope of content |
+|-----------|------------------|
+| `harpHomePage` | Full /` and /b page: hero + reg card + benefits[] + bonuses[] + instructor bio/quote + testimonials[] + final CTA + announcement bar |
+| `harpConfirmationPage` | Full /confirmation: hero + pre-VSL section + Don't Forget cards + Old Way/Build Together + action plan (3 steps) + faqVideos[] + textFaqs[] + testimonials[] + urgency card + more-proof + learn-live items + survey modal |
+| `harpTrainingPage` | Eyebrow, headline, subheadline, subtext, CTA + opt-in modal title/subtext |
+| `harpWatchPage` | Hero + urgency card + proof section + final CTA card (single `ctaButtonText` drives both buttons) |
+| `harpApplyPage` | Back link, qualifier italic, headline, subheadline |
+| `harpCallConfirmedPage` | Hero + header buttons + step 1 (video) + 3 next-step cards (02/03/04) + Come Prepared + faqVideos[] + interviews heading + proof heading |
+| `harpAlmostTherePage` | OTO hero + kit items[] + pricing card + No-Thanks link + checkout section |
+| `harpDmQualifierPage` | Headline + subtext (minimal — /dm form is mostly UI) |
+| `harpSiteLayout` | Shared across layouts: header CTA labels + "Next Session:" prefix, reg modal title, footer brand/email/disclaimer/copyright, VSL footer full/compact disclaimers + copyright |
 | `harpSettings` | webinarDate, webinarTime, webinarTimezone, iClosedBookingUrl |
 | `videoLibrary` | harpVslVideoId, harpPreCallVideoId, harpConfirmationVideoId, interview1-3Id, faq1-6Id |
+
+### Token replacement in CMS strings
+
+Many CTA/section strings contain `{day}` (webinar day-of-week, e.g. "Thursday") so editors can write naturally and keep dates dynamic. The page wraps those strings in `withTokens(str, { day: webinar.dayOfWeek })` from `src/utils/tokens.ts`. Example defaults: `"Claim Your Spot for {day}"`, `"Train With Alex Live This {day}"`, `"Before {day}"`.
+
+### FAQ/testimonial arrays are position-linked to videoLibrary
+
+On `/confirmation` and `/call-confirmed`, the `faqVideos[]` array from the page doc pairs 1:1 with `videoLibrary.faq1Id..faq6Id` by array index. Editors can freely edit the question/description text, but reordering the array will swap the videos. If you add/remove an FAQ, update the `FAQ_VIDEO_KEYS` constant in the page component and the schema array max length.
+
+---
+
+## 10a. Visual Editing (Sanity Presentation Tool)
+
+Non-technical editors open the Studio at **`https://scaled-harp.sanity.studio`** → Presentation view → production site loads in an iframe → click any text → right-pane editor opens on the correct field → edit → Publish → change propagates to prod (≤60s with `useCdn: true`).
+
+**No draft mode.** This is a pure Vite SPA with no server, so we don't implement the draft-mode enable/disable endpoints from the Sanity docs. Editors see *published* content in preview and click-to-edit overlays work on top of it. The workflow is: edit → publish → refresh iframe.
+
+### How it's wired
+
+1. **Studio config** (`sanity/sanity.config.ts`) adds `presentationTool` with `previewUrl: { origin: 'https://harpmediamethod.com', preview: '/' }` and `defineDocuments` mapping each route to its singleton. `allowOrigins` whitelists prod + localhost.
+2. **Sanity client** (`src/sanity/client.ts`) detects `window.self !== window.top` (Studio iframe) → switches to `stega: { enabled: true, studioUrl: 'https://scaled-harp.sanity.studio' }` + `useCdn: false`. Public users get stega off + CDN on — zero runtime overhead, zero extra bytes.
+3. **Prefetch** (`src/sanity/prefetch.ts`) skips the `index.html` early-fetch path in preview mode so the client's stega-encoded fetch actually runs (the early fetch is a plain CDN GET with no stega).
+4. **Visual editing overlay** — `RootLayout.tsx` conditionally lazy-imports `@sanity/visual-editing/react-router`'s `<VisualEditing />` when `isPreview`. The component sits inside the RouterProvider context so Studio navigation syncs with react-router's `useNavigate`. Public bundles don't include the 670KB overlay chunk.
+5. **Route resolution** — `defineDocuments` in Studio maps `/confirmation → harpConfirmationPage`, `/training → harpTrainingPage`, etc. When editors navigate the iframe, the right-pane auto-opens the matching singleton.
+
+### CORS origins required
+
+Configured at manage.sanity.io → project `q4fk2d2r` → API → CORS Origins (all with "Allow credentials: ✅"):
+- `https://harpmediamethod.com` + `https://www.harpmediamethod.com` (prod)
+- `https://scaled-harp.sanity.studio` (Studio)
+- `http://localhost:5173` (Vite dev)
+- `http://localhost:3333` (Studio dev)
+
+### Deploying the Studio
+
+```bash
+cd sanity
+bun install
+bunx sanity deploy       # prompts for hostname → "scaled-harp"
+```
+
+Re-run after any schema change. The Studio at `scaled-harp.sanity.studio` pulls the latest deploy automatically.
+
+### Performance tradeoffs we took
+
+- `useCdn: true` for public (~60s publish lag, fast reads from CDN edge). Editors in iframe get `useCdn: false` for instant publish-preview.
+- Stega encoding adds a handful of invisible zero-width chars per string **only for editors** — public HTML stays clean.
+- `@sanity/visual-editing` chunk (671 KB / 218 KB gzip) is lazy-loaded only when framed by Studio. Verify in the bundle output: look for `renderVisualEditing-*.js` and confirm it's not in the initial `index-*.js` chunk.
+
+### "Click-to-edit doesn't show overlays"
+
+1. Open the prod site directly (not via Studio) — confirm you do NOT see stega markers in view-source. If you do, the iframe detection is broken.
+2. Open the site via Studio → Presentation. In devtools network panel look for `api.sanity.io/v*/data/query` (not `apicdn`) with `stega=true` query param. If missing, client isn't detecting iframe correctly.
+3. Check CORS origins include the Studio origin with `Allow credentials`. Without it, the stega-encoded query fails silently.
+4. Verify `allowOrigins` in `sanity.config.ts` includes the frontend origin (both www and apex) — otherwise Comlink `postMessage` gets blocked.
 
 ---
 

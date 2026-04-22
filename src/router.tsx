@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import type { ComponentType } from 'react'
 import { WebinarLayout } from '@/components/layout/WebinarLayout'
 import { HomePage } from '@/pages/webinar/HomePage'
+import { RootLayout } from '@/components/layout/RootLayout'
 
 // Lazy-load every page except the landing page (HomePage) to reduce initial bundle
 type LazyModule = Record<string, ComponentType>
@@ -14,47 +15,51 @@ const lazyPage = (loader: () => Promise<LazyModule>, name: string) => ({
 
 export const router = createBrowserRouter([
   {
-    element: <WebinarLayout />,
+    Component: RootLayout,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'almost-there', ...lazyPage(() => import('@/pages/webinar/AlmostTherePage'), 'AlmostTherePage') },
-      { path: 'confirmation', ...lazyPage(() => import('@/pages/webinar/ConfirmationPage'), 'ConfirmationPage') },
-    ],
-  },
-  {
-    element: <WebinarLayout consentMode='text' />,
-    children: [{ path: 'b', element: <HomePage /> }],
-  },
-  {
-    lazy: async () => {
-      const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
-      return { Component: SimpleHarpLayout }
-    },
-    children: [{ path: 'dm', ...lazyPage(() => import('@/pages/dm-qualifier/QualifierPage'), 'QualifierPage') }],
-  },
-  {
-    lazy: async () => {
-      const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
-      return { Component: SimpleHarpLayout }
-    },
-    children: [
-      { path: 'contact', ...lazyPage(() => import('@/pages/ContactPage'), 'ContactPage') },
-      { path: 'refund-policy', ...lazyPage(() => import('@/pages/RefundPolicyPage'), 'RefundPolicyPage') },
-      { path: 'privacy-policy', ...lazyPage(() => import('@/pages/PrivacyPolicyPage'), 'PrivacyPolicyPage') },
-      { path: 'terms', ...lazyPage(() => import('@/pages/TermsPage'), 'TermsPage') },
-    ],
-  },
-  {
-    lazy: async () => {
-      const { VslLayout } = await import('@/components/layout/VslLayout')
-      return { Component: VslLayout }
-    },
-    children: [
-      { path: 'training', ...lazyPage(() => import('@/pages/vsl/TrainingPage'), 'TrainingPage') },
-      { path: 'watch', ...lazyPage(() => import('@/pages/vsl/WatchPage'), 'WatchPage') },
-      { path: 'apply', ...lazyPage(() => import('@/pages/vsl/ApplyPage'), 'ApplyPage') },
-      { path: 'call-confirmed', ...lazyPage(() => import('@/pages/vsl/CallConfirmedPage'), 'CallConfirmedPage') },
-      // { path: 'bridge', ...lazyPage(() => import('@/pages/BridgePage'), 'BridgePage') },
+      {
+        element: <WebinarLayout />,
+        children: [
+          { index: true, element: <HomePage /> },
+          { path: 'almost-there', ...lazyPage(() => import('@/pages/webinar/AlmostTherePage'), 'AlmostTherePage') },
+          { path: 'confirmation', ...lazyPage(() => import('@/pages/webinar/ConfirmationPage'), 'ConfirmationPage') },
+        ],
+      },
+      {
+        element: <WebinarLayout consentMode='text' />,
+        children: [{ path: 'b', element: <HomePage /> }],
+      },
+      {
+        lazy: async () => {
+          const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
+          return { Component: SimpleHarpLayout }
+        },
+        children: [{ path: 'dm', ...lazyPage(() => import('@/pages/dm-qualifier/QualifierPage'), 'QualifierPage') }],
+      },
+      {
+        lazy: async () => {
+          const { SimpleHarpLayout } = await import('@/components/layout/SimpleHarpLayout')
+          return { Component: SimpleHarpLayout }
+        },
+        children: [
+          { path: 'contact', ...lazyPage(() => import('@/pages/ContactPage'), 'ContactPage') },
+          { path: 'refund-policy', ...lazyPage(() => import('@/pages/RefundPolicyPage'), 'RefundPolicyPage') },
+          { path: 'privacy-policy', ...lazyPage(() => import('@/pages/PrivacyPolicyPage'), 'PrivacyPolicyPage') },
+          { path: 'terms', ...lazyPage(() => import('@/pages/TermsPage'), 'TermsPage') },
+        ],
+      },
+      {
+        lazy: async () => {
+          const { VslLayout } = await import('@/components/layout/VslLayout')
+          return { Component: VslLayout }
+        },
+        children: [
+          { path: 'training', ...lazyPage(() => import('@/pages/vsl/TrainingPage'), 'TrainingPage') },
+          { path: 'watch', ...lazyPage(() => import('@/pages/vsl/WatchPage'), 'WatchPage') },
+          { path: 'apply', ...lazyPage(() => import('@/pages/vsl/ApplyPage'), 'ApplyPage') },
+          { path: 'call-confirmed', ...lazyPage(() => import('@/pages/vsl/CallConfirmedPage'), 'CallConfirmedPage') },
+        ],
+      },
     ],
   },
 ])

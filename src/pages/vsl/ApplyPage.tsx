@@ -15,7 +15,7 @@ export function ApplyPage() {
         <div className='max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between'>
           <img src='/assets/Harp_Logo_tsp.webp' alt='Harp Media Company' className='h-9 w-auto' style={{ filter: 'invert(1)' }} />
           <UtmLink to='/watch' className='text-sm text-zinc-400 hover:text-primary'>
-            Back to training
+            {page.backLink}
           </UtmLink>
         </div>
       </header>

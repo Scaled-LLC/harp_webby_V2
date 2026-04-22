@@ -1,4 +1,5 @@
 import { useWebinarDate } from '@/hooks/useWebinarDate'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 interface HarpHeaderProps {
   onCtaClick: () => void
@@ -6,6 +7,7 @@ interface HarpHeaderProps {
 
 export function HarpHeader({ onCtaClick }: HarpHeaderProps) {
   const webinar = useWebinarDate()
+  const layout = useSanityPage('harpSiteLayout')
   return (
     <header className='sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-xl'>
       <div className='max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between'>
@@ -25,14 +27,14 @@ export function HarpHeader({ onCtaClick }: HarpHeaderProps) {
               <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75' />
               <span className='relative inline-flex rounded-full h-2 w-2 bg-red-500' />
             </span>
-            Next Session: {webinar.shortLabel}
+            {layout.headerNextLabelPrefix} {webinar.shortLabel}
           </div>
           <button onClick={onCtaClick} className='btn-glow cta-btn px-6 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider'>
-            I'm In &rarr; Save My Spot
+            {layout.headerCtaDesktop}
           </button>
         </div>
         <button onClick={onCtaClick} className='md:hidden cta-btn px-4 py-2 rounded-lg font-black text-xs uppercase'>
-          Save My Spot
+          {layout.headerCtaMobile}
         </button>
       </div>
     </header>

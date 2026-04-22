@@ -1,7 +1,9 @@
 import { config } from '@/config'
 import { UtmLink } from '@/components/ui/UtmLink'
+import { useSanityPage } from '@/hooks/useSanityPage'
 
 export function HarpFooter() {
+  const layout = useSanityPage('harpSiteLayout')
   return (
     <footer className='bg-[#1c1816] py-16 px-4 sm:px-6 border-t border-white/8'>
       <div className='max-w-4xl mx-auto flex flex-col items-center gap-5 text-center'>
@@ -43,15 +45,11 @@ export function HarpFooter() {
             TikTok
           </a>
         </div>
-        <p className='text-zinc-500 text-sm'>Alex Harp | Harp Media Company</p>
-        <a href='mailto:contact@harpmediacompany.com' className='text-primary text-sm hover:underline'>
-          contact@harpmediacompany.com
+        <p className='text-zinc-500 text-sm'>{layout.footerBrandName}</p>
+        <a href={`mailto:${layout.footerEmail}`} className='text-primary text-sm hover:underline'>
+          {layout.footerEmail}
         </a>
-        <p className='text-xs text-zinc-600 leading-relaxed max-w-2xl'>
-          *Individual results will vary. The testimonials and results shared on this page are from real clients and do not guarantee similar outcomes.
-          Individual earnings depend on effort, experience, and market conditions. This training is for educational purposes only and does not promise or imply
-          future earnings.
-        </p>
+        <p className='text-xs text-zinc-600 leading-relaxed max-w-2xl'>{layout.footerDisclaimer}</p>
         <div className='flex flex-wrap justify-center gap-6 text-sm text-zinc-500 font-medium'>
           <UtmLink className='hover:text-primary transition-colors' to='/terms'>
             Terms of Service
@@ -66,7 +64,7 @@ export function HarpFooter() {
             Contact
           </UtmLink>
         </div>
-        <span className='text-sm text-zinc-600 font-medium'>Harp Media Company &copy; 2026. All rights reserved.</span>
+        <span className='text-sm text-zinc-600 font-medium'>{layout.footerCopyright}</span>
       </div>
     </footer>
   )

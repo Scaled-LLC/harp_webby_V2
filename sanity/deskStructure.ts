@@ -11,6 +11,7 @@ export const deskStructure = (S: StructureBuilder) =>
             .title('Global Settings')
             .items([
               S.listItem().title('Harp Settings').id('harpSettings').child(S.document().schemaType('harpSettings').documentId('harpSettings')),
+              S.listItem().title('Site Layout').id('harpSiteLayout').child(S.document().schemaType('harpSiteLayout').documentId('harpSiteLayout')),
               S.listItem().title('Video Library').id('videoLibrary').child(S.document().schemaType('videoLibrary').documentId('videoLibrary')),
             ]),
         ),
@@ -23,6 +24,14 @@ export const deskStructure = (S: StructureBuilder) =>
             .items([
               S.listItem().title('Home Page (/)').id('harpHomePage').child(S.document().schemaType('harpHomePage').documentId('harpHomePage')),
               S.listItem()
+                .title('Almost There (/almost-there)')
+                .id('harpAlmostTherePage')
+                .child(S.document().schemaType('harpAlmostTherePage').documentId('harpAlmostTherePage')),
+              S.listItem()
+                .title('Confirmation Page (/confirmation)')
+                .id('harpConfirmationPage')
+                .child(S.document().schemaType('harpConfirmationPage').documentId('harpConfirmationPage')),
+              S.listItem()
                 .title('Training Page (/training)')
                 .id('harpTrainingPage')
                 .child(S.document().schemaType('harpTrainingPage').documentId('harpTrainingPage')),
@@ -33,9 +42,9 @@ export const deskStructure = (S: StructureBuilder) =>
                 .id('harpCallConfirmedPage')
                 .child(S.document().schemaType('harpCallConfirmedPage').documentId('harpCallConfirmedPage')),
               S.listItem()
-                .title('Confirmation Page (/confirmation)')
-                .id('harpConfirmationPage')
-                .child(S.document().schemaType('harpConfirmationPage').documentId('harpConfirmationPage')),
+                .title('DM Qualifier (/dm)')
+                .id('harpDmQualifierPage')
+                .child(S.document().schemaType('harpDmQualifierPage').documentId('harpDmQualifierPage')),
             ]),
         ),
     ])

@@ -11,7 +11,7 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-const BASE_URL = process.env.SITE_URL ?? 'https://harpmediamethod.com'
+const BASE_URL = process.env.SITE_URL ?? 'https://theharpmediamethod.com'
 const OUT_DIR = 'dist'
 
 type Route = { path: string; changefreq: string; priority: number }

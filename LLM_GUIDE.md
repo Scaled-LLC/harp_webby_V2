@@ -270,7 +270,7 @@ Non-technical editors open the Studio at **`https://scaled-harp.sanity.studio`**
 
 ### How it's wired
 
-1. **Studio config** (`sanity/sanity.config.ts`) adds `presentationTool` with `previewUrl: { origin: 'https://harpmediamethod.com', preview: '/' }` and `defineDocuments` mapping each route to its singleton. `allowOrigins` whitelists prod + localhost.
+1. **Studio config** (`sanity/sanity.config.ts`) adds `presentationTool` with `previewUrl: { origin: 'https://theharpmediamethod.com', preview: '/' }` and `defineDocuments` mapping each route to its singleton. `allowOrigins` whitelists prod + localhost.
 2. **Sanity client** (`src/sanity/client.ts`) detects `window.self !== window.top` (Studio iframe) → switches to `stega: { enabled: true, studioUrl: 'https://scaled-harp.sanity.studio' }` + `useCdn: false`. Public users get stega off + CDN on — zero runtime overhead, zero extra bytes.
 3. **Prefetch** (`src/sanity/prefetch.ts`) skips the `index.html` early-fetch path in preview mode so the client's stega-encoded fetch actually runs (the early fetch is a plain CDN GET with no stega).
 4. **Visual editing overlay** — `RootLayout.tsx` conditionally lazy-imports `@sanity/visual-editing/react-router`'s `<VisualEditing />` when `isPreview`. The component sits inside the RouterProvider context so Studio navigation syncs with react-router's `useNavigate`. Public bundles don't include the 670KB overlay chunk.
@@ -279,7 +279,7 @@ Non-technical editors open the Studio at **`https://scaled-harp.sanity.studio`**
 ### CORS origins required
 
 Configured at manage.sanity.io → project `q4fk2d2r` → API → CORS Origins (all with "Allow credentials: ✅"):
-- `https://harpmediamethod.com` + `https://www.harpmediamethod.com` (prod)
+- `https://theharpmediamethod.com` + `https://www.theharpmediamethod.com` (prod)
 - `https://scaled-harp.sanity.studio` (Studio)
 - `http://localhost:5173` (Vite dev)
 - `http://localhost:3333` (Studio dev)
@@ -366,8 +366,8 @@ Default Vercel URLs (always attached, always live):
 
 | | |
 |---|---|
-| Apex | `harpmediamethod.com` |
-| WWW | `www.harpmediamethod.com` |
+| Apex | `theharpmediamethod.com` |
+| WWW | `www.theharpmediamethod.com` |
 | Registrar | Cloudflare |
 | DNS host | Cloudflare (nameservers: `braden.ns.cloudflare.com`, `love.ns.cloudflare.com`) |
 
@@ -376,13 +376,13 @@ Default Vercel URLs (always attached, always live):
 - `www` → CNAME `cname.vercel-dns.com`
 - Cloudflare proxy: **off** (grey cloud) — Vercel handles TLS
 
-**Required Vercel domain attachments:** both `harpmediamethod.com` and `www.harpmediamethod.com` must be listed in `harp-webby` → Settings → Domains.
+**Required Vercel domain attachments:** both `theharpmediamethod.com` and `www.theharpmediamethod.com` must be listed in `harp-webby` → Settings → Domains.
 
 ### Triage: "site is down" / "every route 404s"
 
 Work the list in order — first one that's broken is the cause:
 
-1. **DNS resolves?** `dig harpmediamethod.com +short` should return `76.76.21.21`. If empty → Cloudflare DNS records were removed. Check **Cloudflare → zone → Audit Log** for who/when.
+1. **DNS resolves?** `dig theharpmediamethod.com +short` should return `76.76.21.21`. If empty → Cloudflare DNS records were removed. Check **Cloudflare → zone → Audit Log** for who/when.
 2. **Domain attached to Vercel project?** Check `harp-webby` → Settings → Domains. Check **Vercel team Activity Log** for "Domain Removed" events.
 3. **Latest deployment is `READY`?** If `ERROR`, check build logs — could be a TS failure from `tsc -b`.
 4. **Deployments serve routes?** Hit `https://harp-webby-beta.vercel.app/watch` (or any route). 200 = Vercel/SPA fine, problem is upstream (1 or 2). Non-200 = code regression.
@@ -395,6 +395,6 @@ Work the list in order — first one that's broken is the cause:
 Every production build writes `dist/sitemap.xml` + `dist/robots.txt` via `scripts/generate-sitemap.ts` (wired into `package.json` `build`). The sitemap is the canonical list of live routes — **any uptime pinger / smoke test should fetch `/sitemap.xml` and GET every `<loc>`**; a non-200 on any of them means the deploy is broken.
 
 - **Route list source:** `scripts/generate-sitemap.ts` — hardcoded array (kept manually in sync with `router.tsx`; see § 13 step 7).
-- **Base URL:** defaults to `https://harpmediamethod.com`, override with `SITE_URL` env var.
+- **Base URL:** defaults to `https://theharpmediamethod.com`, override with `SITE_URL` env var.
 - **Served at:** `/sitemap.xml` and `/robots.txt` on the deployed origin. Vercel serves static files from the build output before applying rewrites, so these bypass the SPA `(.*) → /index.html` rule automatically.
 - **If sitemap is missing after deploy:** the build step didn't run — check that `package.json` `build` still ends with `bun scripts/generate-sitemap.ts`.

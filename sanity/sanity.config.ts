@@ -5,7 +5,7 @@ import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemas'
 import { deskStructure } from './deskStructure'
 
-const PREVIEW_URL = 'https://harpmediamethod.com'
+const PREVIEW_URL = 'https://theharpmediamethod.com'
 
 const mainDocuments = defineDocuments([
   { route: '/', filter: `_type == "harpHomePage"` },
@@ -30,7 +30,7 @@ export default defineConfig({
         origin: PREVIEW_URL,
         preview: '/',
       },
-      allowOrigins: ['http://localhost:*', 'https://harpmediamethod.com', 'https://www.harpmediamethod.com'],
+      allowOrigins: ['http://localhost:*', 'https://theharpmediamethod.com', 'https://www.theharpmediamethod.com'],
       resolve: { mainDocuments },
     }),
     structureTool({ structure: deskStructure }),

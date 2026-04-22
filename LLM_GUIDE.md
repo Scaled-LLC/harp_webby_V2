@@ -147,7 +147,7 @@ scripts/
 |------|---------|------------|
 | `useFunnelPageTracking(funnel)` | void | Fires `funnel_pageview` + `flushPostHog()` on mount/path change. Used by all page components. |
 | `useSanityPage(type)` | Typed CMS data | Never null — prefetched with defaults |
-| `useWebinarDate()` | `{ dateLabel, timeLabel, fullLabel, shortLabel, dayOfWeek, ... }` | Also exports non-hook `getWebinarDate()` |
+| `useWebinarDate()` | `{ dateLabel, timeLabel, fullLabel, shortLabel, dayOfWeek, timezoneLabel, timestamp, ... }` | Also exports non-hook `getWebinarDate()`. **DST-safe**: Sanity timezone abbreviations (EST/EDT/CST/CDT/MST/MDT/PST/PDT) are resolved to IANA zones (`America/New_York` etc.) and the offset is computed per webinar date via `Intl.DateTimeFormat` — never hardcode a UTC offset. The displayed `timezoneLabel` is also derived from the webinar date, so "EST" auto-flips to "EDT" in summer. |
 | `useUtmParams()` | `{ utm_source, utm_medium, utm_campaign, utm_content }` | Persists ALL URL params to sessionStorage. Also exports `getUtmParams()`, `buildPersistedSearch()` |
 | `usePhoneInput()` | `{ inputRef, isValid(), getNumber(), getValidationError() }` | intl-tel-input with geo-IP |
 | `useRevealOnScroll()` | void | MutationObserver catches child-route elements. Mobile: instant `.visible` |

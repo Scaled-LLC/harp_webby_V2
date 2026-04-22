@@ -2,18 +2,44 @@ import { useMemo } from 'react'
 import { fetchSingleton } from '@/sanity/prefetch'
 
 /**
- * Maps timezone abbreviations the user sets in Sanity
- * to IANA timezone IDs (for Date computation) and UTC offsets.
+ * Maps timezone abbreviations the user sets in Sanity to IANA zone IDs.
+ * We intentionally treat EST/EDT (and siblings) as the same IANA zone so
+ * DST is always applied automatically for the webinar date — users
+ * colloquially write "EST" year-round and expect it to mean "Eastern time".
  */
-const TZ_MAP: Record<string, { iana: string; offset: string }> = {
-  EST: { iana: 'America/New_York', offset: '-05:00' },
-  EDT: { iana: 'America/New_York', offset: '-04:00' },
-  CST: { iana: 'America/Chicago', offset: '-06:00' },
-  CDT: { iana: 'America/Chicago', offset: '-05:00' },
-  MST: { iana: 'America/Denver', offset: '-07:00' },
-  MDT: { iana: 'America/Denver', offset: '-06:00' },
-  PST: { iana: 'America/Los_Angeles', offset: '-08:00' },
-  PDT: { iana: 'America/Los_Angeles', offset: '-07:00' },
+const TZ_MAP: Record<string, string> = {
+  EST: 'America/New_York',
+  EDT: 'America/New_York',
+  CST: 'America/Chicago',
+  CDT: 'America/Chicago',
+  MST: 'America/Denver',
+  MDT: 'America/Denver',
+  PST: 'America/Los_Angeles',
+  PDT: 'America/Los_Angeles',
+}
+
+/**
+ * Returns the UTC timestamp for the instant when the wall-clock in `iana`
+ * reads the given date + time. Handles DST correctly for any date.
+ */
+function zonedWallClockToTimestamp(dateStr: string, hours: number, minutes: number, iana: string): number {
+  const [y, mo, d] = dateStr.split('-').map(Number)
+  const naiveUtc = Date.UTC(y, mo - 1, d, hours, minutes, 0)
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: iana,
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(new Date(naiveUtc))
+  const p = Object.fromEntries(parts.map(x => [x.type, x.value])) as Record<string, string>
+  const hour = p.hour === '24' ? 0 : Number(p.hour)
+  const zonedAsUtc = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), hour, Number(p.minute), Number(p.second))
+  const offsetMs = zonedAsUtc - naiveUtc
+  return naiveUtc - offsetMs
 }
 
 export interface WebinarDateInfo {
@@ -23,7 +49,7 @@ export interface WebinarDateInfo {
   dateLabel: string
   /** e.g. "7:00 PM" — exactly what the user typed in Sanity */
   timeLabel: string
-  /** e.g. "EST" — exactly what the user set */
+  /** e.g. "EST" or "EDT" — derived from the webinar date so DST flips automatically */
   timezoneLabel: string
   /** e.g. "Sunday, April 5 at 7:00 PM EST" */
   fullLabel: string
@@ -44,7 +70,7 @@ function buildWebinarDate(
   timeStr: string, // "7:00 PM"
   tzAbbr: string, // "EST"
 ): WebinarDateInfo {
-  const tz = TZ_MAP[tzAbbr] ?? TZ_MAP.EST
+  const iana = TZ_MAP[tzAbbr] ?? TZ_MAP.EST
 
   // Parse "7:00 PM" → 24h
   const match = timeStr.match(/^(\d{1,2}):(\d{2})\s?(AM|PM)$/i)
@@ -58,27 +84,26 @@ function buildWebinarDate(
     minutes = parseInt(match[2], 10)
   }
 
-  // Build ISO string with the correct offset
-  const h = String(hours).padStart(2, '0')
-  const m = String(minutes).padStart(2, '0')
-  const iso = `${dateStr}T${h}:${m}:00${tz.offset}`
-  const date = new Date(iso)
+  const timestamp = zonedWallClockToTimestamp(dateStr, hours, minutes, iana)
+  const date = new Date(timestamp)
 
-  // Format the date label in the webinar's timezone
   const dateLabel = date.toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
-    timeZone: tz.iana,
+    timeZone: iana,
   })
 
   const dayOfWeek = date.toLocaleDateString('en-US', {
     weekday: 'long',
-    timeZone: tz.iana,
+    timeZone: iana,
   })
 
   const timeLabel = timeStr // Show exactly what the user typed: "7:00 PM"
-  const timezoneLabel = tzAbbr // Show exactly: "EST"
+  // Derive the abbreviation from the webinar date itself, so EST/EDT flips
+  // automatically across DST boundaries regardless of what the user typed.
+  const tzParts = new Intl.DateTimeFormat('en-US', { timeZone: iana, timeZoneName: 'short' }).formatToParts(date)
+  const timezoneLabel = tzParts.find(p => p.type === 'timeZoneName')?.value ?? tzAbbr
 
   return {
     date,
@@ -88,7 +113,7 @@ function buildWebinarDate(
     fullLabel: `${dateLabel} at ${timeLabel} ${timezoneLabel}`,
     shortLabel: `${dayOfWeek} @ ${timeLabel} ${timezoneLabel}`,
     dayOfWeek,
-    timestamp: date.getTime(),
+    timestamp,
   }
 }
 

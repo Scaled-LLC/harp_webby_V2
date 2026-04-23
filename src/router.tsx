@@ -1,7 +1,9 @@
 import { createBrowserRouter } from 'react-router'
 import type { ComponentType } from 'react'
 import { WebinarLayout } from '@/components/layout/WebinarLayout'
+import { EvergreenWebinarLayout } from '@/components/layout/EvergreenWebinarLayout'
 import { HomePage } from '@/pages/webinar/HomePage'
+import { EgHomePage } from '@/pages/evergreen/EgHomePage'
 import { RootLayout } from '@/components/layout/RootLayout'
 
 // Lazy-load every page except the landing page (HomePage) to reduce initial bundle
@@ -28,6 +30,15 @@ export const router = createBrowserRouter([
       {
         element: <WebinarLayout consentMode='text' />,
         children: [{ path: 'b', element: <HomePage /> }],
+      },
+      {
+        path: 'eg',
+        element: <EvergreenWebinarLayout />,
+        children: [
+          { index: true, element: <EgHomePage /> },
+          { path: 'almost-there', ...lazyPage(() => import('@/pages/evergreen/EgAlmostTherePage'), 'EgAlmostTherePage') },
+          { path: 'confirmation', ...lazyPage(() => import('@/pages/evergreen/EgConfirmationPage'), 'EgConfirmationPage') },
+        ],
       },
       {
         lazy: async () => {

@@ -54,6 +54,11 @@ export interface KitItem {
 
 // --- Page types ---
 
+export interface HomeLearnItem {
+  icon: string
+  text: string
+}
+
 export interface HarpHomePage {
   // Hero
   heroBadgeLabel: string
@@ -66,29 +71,35 @@ export interface HarpHomePage {
   // Reg Card
   regCardBadge: string
   regCardTitle: string
-  // Benefits
+  // What You'll Learn
+  learnHeading: string
+  learnHeadingHighlight: string
+  learnItems: HomeLearnItem[]
+  // For You / Not For You
+  forYouHeading: string
+  forYouItems: string[]
+  notForYouHeading: string
+  notForYouItems: string[]
+  // Instructor
+  instructorEyebrow: string
+  instructorName: string
+  instructorBio: string[]
+  // Legacy fields (kept for evergreen page compatibility)
   benefitsHeading: string
   benefitsHeadingHighlight: string
   benefitsSubheading: string
   benefits: HomeBenefitItem[]
   benefitsCtaText: string
-  // Mid CTA
   midCtaText: string
-  // Bonuses
   bonusesEyebrow: string
   bonusesHeading: string
   bonusesHeadingHighlight: string
   bonuses: HomeBonusItem[]
-  // Instructor
-  instructorEyebrow: string
-  instructorName: string
   instructorPhotoCaptionLabel: string
   instructorPhotoCaptionValue: string
-  instructorBio: string[]
   instructorQuote: string
   instructorQuoteAuthor: string
   instructorCtaText: string
-  // Testimonials
   testimonialsHeading: string
   testimonialsHeadingHighlight: string
   testimonialsHeadingAfter: string
